@@ -8,15 +8,17 @@ since the group sizes differ by an order of magnitude; the group sum and
 the per-feature median are reported alongside it.
 """
 import argparse
+import json
 import sys
 from pathlib import Path
-import json
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from utilities.reporting.manifest import save_manifest
+
 sys.path.insert(0, str(Path(__file__).parent))
+from physics_groups import PHYSICS_FAMILIES
 from prepare_10_enhanced_shap_analysis import COOKED, MODEL_PKL, output_dir
 
 
@@ -75,17 +77,17 @@ def main():
             'label': f'Number of features classified into the {group} group',
         }
     metrics['n_features_physics_informed_total'] = {
-        'value': int(counts[['Effective Decay', 'Detuning', 'Microphonics', 'RF Mismatch',
-                              'Modulator Command', 'Phase Stability', 'RF Power Flow']].sum()),
+        'value': int(counts[PHYSICS_FAMILIES].sum()),
         'fmt': None,
         'label': 'Total features across the seven named physics-informed families combined',
     }
 
+    version = COOKED.name.replace('cooked_data', '').lstrip('_')
     save_manifest(
         phase=phase,
         metrics=metrics,
         pipeline_run={
-            'dataset_version': (lambda _n: _n.upper() if _n else 'V2')(COOKED.name.replace('cooked_data', '').lstrip('_')),
+            'dataset_version': version.upper() if version else 'V2',
             'dataset_path': str(COOKED / 'features_engineered.pkl'),
             'script': f'pipeline/00_scripts/prepare_10_enhanced_shap_analysis.py --step {step}',
         },
@@ -93,7 +95,7 @@ def main():
             'grouping_method': (
                 "Exact-name / prefix / suffix classification by the actual "
                 "engineer_features() code section that produced each feature "
-                "(effective decay, detuning, microphonics, RF mismatch, "
+                "(effective decay, cavity-phase rate, microphonics, RF mismatch, "
                 "modulator command, phase stability, RF power flow: the "
                 "seven families in Appendix A; plus Statistical, Temporal, "
                 "Metadata/Status, Other), with no "
@@ -102,7 +104,7 @@ def main():
             ),
             'primary_metric_is_per_feature_mean': (
                 "The seven physics-informed families total only "
-                f"{int(counts[['Effective Decay','Detuning','Microphonics','RF Mismatch','Modulator Command','Phase Stability','RF Power Flow']].sum())} "
+                f"{int(counts[PHYSICS_FAMILIES].sum())} "
                 f"features combined, versus {int(counts['Statistical'])} Statistical and {int(counts['Temporal'])} Temporal -- "
                 "a group-SUM comparison structurally favors the larger groups "
                 "regardless of per-feature informativeness, so the per-feature "

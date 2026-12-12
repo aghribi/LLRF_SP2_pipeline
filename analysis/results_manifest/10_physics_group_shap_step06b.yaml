@@ -1,13 +1,13 @@
 phase: 10_physics_group_shap_step06b
-generated_at: '2026-12-03T22:59:46.756112+00:00'
+generated_at: '2026-12-12T12:41:28.306246+00:00'
 pipeline_run:
   dataset_version: V8
   dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
   script: pipeline/00_scripts/prepare_10_enhanced_shap_analysis.py --step 06b
   code_branch: main
-  code_version: v7.1-66-g5571358-dirty
-  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
-  slurm_job: '65710329'
+  code_version: v7.1-117-g21c742e-dirty
+  code_commit: 21c742ea657b35b46e33cc33f531ccad12c2e657
+  slurm_job: '66884957'
   dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
 metrics:
   rf_authorization_absent_top_group:
@@ -291,10 +291,10 @@ metrics:
     fmt: null
     label: Number of features classified into the Effective Decay group
     display: '0'
-  n_features_detuning:
+  n_features_cavity-phase_rate:
     value: 0
     fmt: null
-    label: Number of features classified into the Detuning group
+    label: Number of features classified into the Cavity-Phase Rate group
     display: '0'
   n_features_microphonics:
     value: 0
@@ -348,10 +348,10 @@ metrics:
     display: '0'
 meta:
   grouping_method: 'Exact-name / prefix / suffix classification by the actual engineer_features()
-    code section that produced each feature (effective decay, detuning, microphonics,
+    code section that produced each feature (effective decay, cavity-phase rate, microphonics,
     RF mismatch, modulator command, phase stability, RF power flow: the seven families
     in Appendix A; plus Statistical, Temporal, Metadata/Status, Other), with no ''Other''
-    fallback (get_physics_group() in prepare_10_enhanced_shap_analysis.py).'
+    fallback (get_physics_group() in physics_groups.py).'
   primary_metric_is_per_feature_mean: The seven physics-informed families total only
     0 features combined, versus 0 Statistical and 409 Temporal -- a group-SUM comparison
     structurally favors the larger groups regardless of per-feature informativeness,
@@ -361,7 +361,7 @@ meta:
   full_mean_table_pct:
     RF authorization absent:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -373,7 +373,7 @@ meta:
       Other: 0.0
     Cavity quench/breakdown:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -385,7 +385,7 @@ meta:
       Other: 0.0
     Fast external cutoff:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -397,7 +397,7 @@ meta:
       Other: 0.0
     RF safety threshold exceeded:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -409,7 +409,7 @@ meta:
       Other: 0.0
     Normal:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -421,7 +421,7 @@ meta:
       Other: 0.0
     RF regulation out of tolerance:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -433,7 +433,7 @@ meta:
       Other: 0.0
     Vacuum threshold:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -445,7 +445,7 @@ meta:
       Other: 0.0
     Pickup threshold:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -458,7 +458,7 @@ meta:
   full_sum_table_pct:
     RF authorization absent:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -470,7 +470,7 @@ meta:
       Other: 0.0
     Cavity quench/breakdown:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -482,7 +482,7 @@ meta:
       Other: 0.0
     Fast external cutoff:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -494,7 +494,7 @@ meta:
       Other: 0.0
     RF safety threshold exceeded:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -506,7 +506,7 @@ meta:
       Other: 0.0
     Normal:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -518,7 +518,7 @@ meta:
       Other: 0.0
     RF regulation out of tolerance:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -530,7 +530,7 @@ meta:
       Other: 0.0
     Vacuum threshold:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -542,7 +542,7 @@ meta:
       Other: 0.0
     Pickup threshold:
       Effective Decay: 0.0
-      Detuning: 0.0
+      Cavity-Phase Rate: 0.0
       Microphonics: 0.0
       RF Mismatch: 0.0
       Modulator Command: 0.0
@@ -554,7 +554,7 @@ meta:
       Other: 0.0
   feature_counts_per_group:
     Effective Decay: 0
-    Detuning: 0
+    Cavity-Phase Rate: 0
     Microphonics: 0
     RF Mismatch: 0
     Modulator Command: 0

@@ -28,7 +28,7 @@ PHYSICS_FAMILY_EXACT = {
     'llrf_loop_closed': 'Metadata/Status', 'rf_drive_on': 'Metadata/Status',
 }
 PHYSICS_FAMILY_PREFIX = {
-    'detuning_': 'Detuning', 'microphonics_': 'Microphonics',
+    'detuning_': 'Cavity-Phase Rate', 'microphonics_': 'Microphonics',
     'mod_amplitude_': 'Modulator Command', 'mod_phase_': 'Modulator Command',
     'meta_': 'Metadata/Status',
 }
@@ -62,5 +62,10 @@ def get_physics_group(feature_name):
     return 'Other'
 
 
-GROUP_NAMES = ['Effective Decay', 'Detuning', 'Microphonics', 'RF Mismatch', 'Modulator Command',
-               'Phase Stability', 'RF Power Flow', 'Statistical', 'Temporal', 'Metadata/Status', 'Other']
+# detuning_* features are the time derivative of the regulated cavity
+# phase, not the detuning (that needs Q_L per cavity, Appendix A).
+PHYSICS_FAMILIES = ['Effective Decay', 'Cavity-Phase Rate', 'Microphonics',
+                    'RF Mismatch', 'Modulator Command', 'Phase Stability',
+                    'RF Power Flow']
+GROUP_NAMES = PHYSICS_FAMILIES + ['Statistical', 'Temporal',
+                                  'Metadata/Status', 'Other']

@@ -15,21 +15,18 @@ Our work differs by employing an ensemble of unsupervised methods (Isolation For
 
 Particle accelerators present unique challenges for fault diagnosis due to their complexity, safety-critical nature, and operational constraints~\cite{accelerator_ml_review, ghribi2025artificial}. Early work focused on rule-based expert systems~\cite{malandain1987} and model-based diagnostics~\cite{sayyar2010optimal}.
 
-Recent research has explored machine learning for accelerator fault diagnosis. At CERN, neural networks have been applied to detect beam loss events~\cite{valentino2018} and classify magnet quenches~\cite{mertik2016}. Fermilab researchers developed random forest classifiers for cavity fault prediction in superconducting linacs~\cite{peters2021}. At Jefferson Lab, C100 cavity faults were classified from LLRF waveforms with random forests on autoregressive features~\cite{tennant2020}, then with recurrent and convolutional networks~\cite{vidyaratne2022}. At CAFe2, an expert-feature classifier of SRF cavity faults was trained on LLRF signals~\cite{yang2025cafe2}.
+Recent research has explored machine learning for accelerator fault diagnosis. At CERN, neural networks have been applied to detect beam loss events~\cite{valentino2018} and classify magnet quenches~\cite{mertik2016}. Fermilab researchers developed random forest classifiers for cavity fault prediction in superconducting linacs~\cite{peters2021}. At Jefferson Lab, C100 cavity faults were classified from LLRF waveforms with random forests on autoregressive features~\cite{tennant2020}, then with recurrent and convolutional networks~\cite{vidyaratne2022}. At CAFe2, an expert-feature classifier of SRF cavity faults was trained on LLRF signals~\cite{yang2025cafe2}. % MANUAL[00]: C100 is the Jefferson Lab cryomodule name
 
 However, these studies primarily address single-fault classification or fault detection, without tackling root cause identification or systematic precursor detection with lead-time quantification. Our work brings:
 \begin{itemize}
-    \item Adoption of a multi-label classification architecture so the pipeline generalizes to co-occurring faults, though the current dataset contains none (Sec.~\ref{sec:system_description})
-    \item Identification of the primary (root cause) fault, trained against a deterministic-argmax target; no independently labeled physical root cause exists yet (Sec.~\ref{sec:methodology})
+    \item Identification of the root cause category of each fault event, trained on the ground-truth label; no independently labeled physical root cause exists yet (Sec.~\ref{sec:methodology})
     \item Detection of fault onset ahead of the interlock trip, with a measured but right-censored lower bound on the detection lead time (Sec.~\ref{sec:results})
-    \item Discovery of fault subtypes through unsupervised clustering
+    \item A search for fault subtypes through unsupervised clustering
 \end{itemize}
 
-\subsection{Multi-Label Classification and Root Cause Analysis}
+\subsection{Root Cause Analysis}
 
-Multi-label classification~\cite{multilabel_survey} extends traditional classification to scenarios where instances can belong to multiple classes simultaneously. Approaches include problem transformation methods (Binary Relevance, Classifier Chains~\cite{classifier_chains}, Label Powerset) and algorithm adaptation methods (ML-kNN~\cite{mlknn}, ML-DT~\cite{mldt}).
-
-Root cause analysis (RCA) in multi-fault scenarios is a broader research area spanning IT systems, manufacturing, and process industries, commonly built on causal inference methods~\cite{pearl_causality} or Bayesian networks. These approaches typically require extensive domain knowledge encoding or large datasets with labeled root causes -- a requirement this pipeline's own root-cause task does not yet meet (Sec.~\ref{sec:methodology}), which is why we do not claim to have implemented causal inference here.
+Root cause analysis (RCA) is a broader research area spanning IT systems, manufacturing, and process industries, commonly built on causal inference methods~\cite{pearl_causality} or Bayesian networks. These approaches typically require extensive domain knowledge encoding or large datasets with labeled root causes -- a requirement this pipeline's own root-cause task does not yet meet (Sec.~\ref{sec:methodology}), which is why we do not claim to have implemented causal inference here.
 
 \subsection{Explainability in Critical Systems}
 

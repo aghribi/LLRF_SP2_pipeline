@@ -23,7 +23,7 @@ For each of the 27 signals (14 recorded channels and 13 calibrated or derived si
     \item \textbf{Lag-1 Autocorrelation}: $\text{corr}(x_{1:N-1}, x_{2:N})$  % MANUAL[1;2]: mathematical notation / signal count, not a result number
 \end{enumerate}
 
-These whole-signal statistics are the single largest feature group (17 statistics $\times$ 27 signals); % MANUAL[17;27]: real signal/statistic counts, already tagged in Sec. 3/4
+These whole-signal statistics form the Statistical group (\MetricOneZeroPhysicsGroupShapNFeaturesStatistical{} features after filtering), second in size to the Temporal group (\MetricOneZeroPhysicsGroupShapNFeaturesTemporal{});
 by unnormalized group-sum, this size advantage makes the broader Statistical/Temporal groups look dominant for most fault categories -- but the count-normalized picture is materially different (Sec.~\ref{sec:explainability}).
 
 \subsection{Physics Features}
