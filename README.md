@@ -207,4 +207,4 @@ ls archive/testing_scripts/
 
 ## License
 
-Internal GANIL/M4CAST project - Not for public distribution
+Code: MIT (`LICENSE`). The `epics/` folder, the Slurm scripts and the site configs stay in the private repository and are not part of the public export. Foundation-model weights (TabPFN, TabICL, EpICL) are not redistributed: each comes under its own licence from its publisher.
