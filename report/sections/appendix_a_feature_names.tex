@@ -1,0 +1,27 @@
+% Appendix A, feature names (full version only, \input from appendix_a_features.tex)
+\subsection{Feature Names}
+\label{appendix:feature_names}
+
+Per-signal features are named \texttt{<signal>\_<statistic>}, e.g.\ \texttt{MODP\_segment\_early\_std} is the standard deviation of the modulator-command phase in the earliest segment of the pre-trigger window. Signals are those returned by \texttt{PyPostMortem}'s \texttt{Read\_Signals}: every raw channel is kept as \texttt{<channel> binary} (ADC counts as stored in the file), and calibrated or derived signals are computed from these counts.
+
+\begin{description}
+    \item[\texttt{<channel> binary}] raw channel in ADC counts: I/Q of the cavity (\texttt{Ucav}), reference (\texttt{Fref}) and incident (\texttt{Uci}) signals, reflected (\texttt{A Ucr}) and amplifier (\texttt{A Uamp}) amplitudes, I/Q modulator command, vacuum (\texttt{vide}), pickup current (\texttt{courant pickup}), DSTF frequency, commands
+    \item[\texttt{A Ucr}, \texttt{A Uamp}] reflected and amplifier-output levels in dBm at the LLRF card input (\texttt{Read\_Signals} returns \texttt{A Ucr} in mW; the pipeline converts it back)
+    \item[\texttt{I modulateur}, \texttt{Q modulateur}] modulator command I/Q, scaled
+    \item[\texttt{vide}, \texttt{courant pickup}] coupler vacuum pressure and pickup current, calibrated
+    \item[\texttt{Ucav}] cavity voltage amplitude, $\sqrt{I^2+Q^2}$ of the cavity signal, cavity-type coefficient  % MANUAL[2;2]: exponents, not results
+    \item[\texttt{Uci}] incident signal amplitude, $\sqrt{I^2+Q^2}$ of the incident signal up to the cavity-type coefficient (\texttt{Read\_Signals} returns its square; the pipeline takes the root)  % MANUAL[2;2]: exponents, not results
+    \item[\texttt{PhaseCav}, \texttt{PhaseUci}] phase of the cavity and incident signals (degrees, $\mathrm{atan2}(Q,I)$ minus the header reference, wrapped)
+    \item[\texttt{DPCI}] cavity minus incident phase, minus the header offset, wrapped
+    \item[\texttt{IQ}, \texttt{MODP}] modulator command amplitude and phase
+\end{description}
+
+Statistic suffixes:
+\begin{itemize}
+    \item whole record: \texttt{mean}, \texttt{std}, \texttt{skewness}, \texttt{kurtosis}, \texttt{min}, \texttt{max}, \texttt{range}, \texttt{median}, \texttt{q1}, \texttt{q3}, \texttt{iqr}, \texttt{rms}, \texttt{crest\_factor}, \texttt{peak\_count}, \texttt{energy}, \texttt{n\_zero\_crossings}, \texttt{autocorr\_lag1};
+    \item first and second time derivatives: \texttt{velocity\_\{mean,std,max\}}, \texttt{accel\_\{mean,std,max\}};
+    \item pre-trigger window: \texttt{trend\_slope}, \texttt{trend\_acceleration}, \texttt{cusum\_\{max,min\}}, \texttt{early\_late\_\{diff,ratio\}}, \texttt{var\_ratio\_late\_early};
+    \item segments of the pre-trigger window: \texttt{segment\_<s>\_\{mean,std,slope\}}, with \texttt{<s>} one of \texttt{early}, \texttt{mid\_early}, \texttt{mid}, \texttt{mid\_late}, \texttt{late} (earliest to closest to the trigger).
+\end{itemize}
+
+Features without a signal prefix are the physics features of the subsections above (\texttt{effective\_decay\_*}, \texttt{decay\_*}, \texttt{detuning\_*}, \texttt{microphonics\_*}, \texttt{rf\_mismatch\_*}, \texttt{control\_*}, \texttt{mod\_amplitude\_*}, \texttt{mod\_phase\_*}, \texttt{phase\_*}, \texttt{amp\_rms\_*}, \texttt{*\_power\_*}), state flags (\texttt{rf\_drive\_on}, \texttt{llrf\_loop\_closed}, \texttt{feed\_forward\_enabled}, \texttt{valid\_decay\_window}) and header fields (\texttt{meta\_<FIELD>}).

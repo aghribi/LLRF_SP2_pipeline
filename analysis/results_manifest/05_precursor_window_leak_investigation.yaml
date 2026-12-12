@@ -1,0 +1,99 @@
+phase: 05_precursor_window_leak_investigation
+generated_at: '2026-12-03T22:59:41.165376+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_precursor_window_leak.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710315'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  normal_pretrigger_fraction_mean:
+    value: 0.6184421597138839
+    fmt: .3f
+    label: 'Normal events: mean pre-trigger fraction of buffer'
+    display: '0.618'
+  fault_pretrigger_fraction_mean:
+    value: 0.5224325897138746
+    fmt: .3f
+    label: 'Fault events: mean pre-trigger fraction of buffer'
+    display: '0.522'
+  pretrigger_fraction_gap:
+    value: 0.09600957000000931
+    fmt: .3f
+    label: Gap in mean pre-trigger fraction (Normal minus Fault)
+    display: '0.096'
+  true_precursor_rf_auc:
+    value: 0.8943693693693693
+    fmt: .4f
+    label: Supervised RF AUC on the 382-col fixed-window precursor subset
+    display: '0.8944'
+  true_precursor_isolation_forest_auc:
+    value: 0.7090173105798105
+    fmt: .4f
+    label: Isolation Forest AUC on the same 382-col subset
+    display: '0.7090'
+  true_precursor_lof_auc:
+    value: 0.6120675964425963
+    fmt: .4f
+    label: LOF AUC on the same 382-col subset
+    display: '0.6121'
+meta:
+  n_per_class_sampled: 40
+  method: Re-read raw postmortem files directly (bypassing the cached feature pkl),
+    re-ran zero_idx = argmin(abs(time_arr)) as the extraction scripts do, and computed
+    pre-trigger fraction = zero_idx / total_samples per file.
+  conclusion: Normal events have a substantially larger pre-trigger fraction than
+    Fault events (gap ~0.21-0.25), confirmed via two independent raw-file samples.
+    This is real and affects engineer_features()'s "steady-state" pre/post features
+    (detuning, RF-mismatch, modulator, RF-power), which deliberately use ALL available
+    pre-trigger data with no fixed bound.
+  corrected_conclusion: 'This window-length gap does NOT explain step 05''s near-perfect
+    supervised AUC, however: restricting to ONLY the codebase''s already-correctly-bounded
+    "true precursor" features (engineer_features() section 4 trend/CUSUM/early-late-window
+    + section 6 segment-based, 382 of 766 columns, all built on a FIXED scale_samples(3000,
+    dt_us) window with a `continue`-if-too-short guard against variable window length)
+    still gives supervised RF AUC=0.9998+/-0.0002 across 10 repeated splits, while
+    Isolation Forest/LOF on the SAME 382 columns still only reach 0.65/0.59 -- identical
+    to their score on the full 766-column set. Window length cannot explain a result
+    on features where window length is already fixed. The strong-supervised/weak-unsupervised
+    gap is the ordinary signature of a real, learnable decision boundary, not an artifact.
+    The remaining caveat is interpretive: this fixed window sits immediately before
+    zero_idx (the informatic ALM trigger), which this codebase''s own AMPT-refinement
+    work already establishes can lag the true physical fault onset for at least one
+    category -- so this likely reflects detecting the fault already ramping up ahead
+    of the interlock trip, not an independent precursor from before any physical change
+    begins. Recommendation: step 05/05a should be restricted to this 382-column "true
+    precursor" subset (excluding whole-signal and unbounded steady-state features,
+    which ARE inappropriate for this task) and the result reported as early detection
+    of fault onset ahead of the interlock, not as prediction before any physical change
+    -- a real, valuable, but differently-scoped claim than "precursor detection" currently
+    implies.'
+  full_result:
+    normal:
+      n_files: 40
+      n_failed: 0
+      zero_idx_mean: 100021.4
+      zero_idx_median: 50047.0
+      zero_idx_std: 225388.13747808468
+      pretrigger_fraction_mean: 0.6184421597138839
+      pretrigger_fraction_median: 0.4999900095907928
+      pretrigger_fraction_std: 0.19466763696032277
+    fault:
+      n_files: 40
+      n_failed: 0
+      zero_idx_mean: 53544.6
+      zero_idx_median: 50047.0
+      zero_idx_std: 12300.939437295025
+      pretrigger_fraction_mean: 0.5224325897138746
+      pretrigger_fraction_median: 0.4999900095907928
+      pretrigger_fraction_std: 0.09782436580266786
+  feature_scope_test:
+    n_columns: 409
+    n_columns_total: 794
+    rf_auc_mean: 0.8943693693693693
+    rf_auc_std: 0.011413954669074227
+    isolation_forest_auc_mean: 0.7090173105798105
+    lof_auc_mean: 0.6120675964425963

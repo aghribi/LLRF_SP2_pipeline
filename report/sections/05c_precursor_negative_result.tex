@@ -1,0 +1,109 @@
+% Precursor or early detection: a negative result (workstream L-D)
+% Author: Adnan Ghribi
+
+\label{sec:precursor_negative}
+
+The early fault-onset result of Sec.~\ref{sec:results} leaves one question open.
+The separability before the trigger can be a precursor, information that a trip is coming, or early detection of a fault already under way.
+This section reports four analyses of the postmortem waveforms that tried to separate the two.
+Each had a design note with its question, metric and decision rule written before the run, and each rule is applied as written.
+None separates a precursor from early detection.
+
+\subsection{Windows, Models and Splits}
+\label{sec:precursor_negative_data}
+
+Each event gives six windows of 34~ms ending before its onset, where the onset is the earlier of the interlock trigger and the AMPT onset recorded in the postmortem file. % MANUAL[34]: window width, the step 05 pre-trigger window (Sec. 4)
+The table holds \MetricLDOneWindowsNRows{} windows from \MetricLDOneWindowsNFaultEvents{} fault and \MetricLDOneWindowsNNormalEvents{} \textit{Normal} events, with \MetricLDOneWindowsNFeatures{} step 05 features per window; \MetricLDOneWindowsNExcluded{} events are excluded because their buffer is too short. % MANUAL[05]: pipeline step number
+The time to onset $t$ is measured from the end of each window.
+Every analysis runs on two arms, the high-pass filtered signals of Sec.~\ref{sec:methodology} and the unfiltered ones.
+\textit{Normal} events serve as a placebo, with pseudo-onsets at the same offsets and matched buffer lengths.
+Models are evaluated on \MetricLDSummaryDTwoNSplits{} splits grouped by event.
+
+The predictive models are EpICL~\cite{braun2026epicl}, a tabular foundation model that returns a full predictive distribution with its epistemic part, and TabPFN-3.5, a member of the TabPFN family~\cite{hollmann2025tabpfn} (package \texttt{tabpfn} 10.3.0), both used with their defaults. % MANUAL[3.5;10.3;0]: model and package version names
+Baselines are the marginal distribution of $t$ (no features) and a design baseline that sees only the sampling interval and the buffer length.
+On category labels, EpICL put a probability below $10^{-6}$ on the true category for \MetricLDZerobEpiclFloorsEpiclAMainNTrueTailTotal{} test events spread over \MetricLDZerobEpiclFloorsEpiclAMainSplitsWithTail{} splits, against \MetricLDZerobEpiclFloorsTabpfnThreeFiveMainNTrueTailTotal{} for TabPFN-3.5. % MANUAL[10;6;3.5]: probability floor 1e-6 fixed in the design; model name
+Log-likelihood is therefore a secondary metric; the continuous ranked probability score (CRPS)~\cite{gneiting2007scoring} is primary.
+
+\subsection{Time to Trip}
+\label{sec:precursor_negative_ttt}
+
+The first analysis asks whether a window predicts $t$ with a calibrated distribution.
+The target is $\log_{10}(t/\mathrm{ms}+1)$, with every window normalised against a fixed reference at the start of the record. % MANUAL[10;1]: target transform of the design
+Four criteria were fixed before the run: beat both baselines in CRPS; 90\,\% interval coverage between 0.85 and 0.95 in each stratum of $t$; no gain on the placebo; more skill on $t$ than on the window's position in the buffer. % MANUAL[90;0.85;0.95]: interval level and coverage band fixed in the design
+On the filtered arm, EpICL reaches a CRPS of \MetricLDOneTimeToTripEpiclMainFilteredCrpsMean{} against \MetricLDOneTimeToTripMarginalMainFilteredCrpsMean{} for the marginal and \MetricLDOneTimeToTripDesignMainFilteredCrpsMean{} for the design baseline, so the first criterion is met.
+The three others fail.
+Coverage leaves the band in at least one stratum.
+On the placebo, the features also help: \MetricLDOneTimeToTripEpiclPlaceboFilteredCrpsMean{} against \MetricLDOneTimeToTripMarginalPlaceboFilteredCrpsMean{} for the marginal.
+The same features predict the window's position in the buffer (\MetricLDOneTimeToTripEpiclPositionFilteredCrpsMean{} against \MetricLDOneTimeToTripMarginalPositionFilteredCrpsMean{}) with more relative skill than they predict $t$.
+TabPFN-3.5 and the unfiltered arm give the same pattern. % MANUAL[3.5]: model name
+Windows measured against a fixed reference carry slow drift and buffer position more than time to trip.
+
+A follow-up scored the gain per stratum of the true $t$.
+That test is not valid: strata defined by the outcome reward a predictive distribution shifted towards short $t$ even when it holds no information on $t$.
+It is withdrawn, and its replacement score is the one used next.
+
+\subsection{Local Reference}
+\label{sec:precursor_negative_local}
+
+The second analysis normalises each window against the 100~ms that precede it, so that change since the start of the record no longer counts. % MANUAL[100]: reference length fixed in the design
+The primary metric is the threshold-weighted CRPS below 100~ms~\cite{gneiting2011twcrps}, which scores the predicted probability that the trip comes within 100~ms. % MANUAL[100]: threshold fixed in the design
+Test A compares the feature contribution on faults with the one on the placebo, on all windows.
+It is positive in every split, for both models and both arms: on the filtered arm \MetricLDOnecLocalReferenceEpiclFilteredAMean{} for EpICL and \MetricLDOnecLocalReferenceTabpfnThreeFiveFilteredAMean{} for TabPFN-3.5, on the unfiltered arm \MetricLDOnecLocalReferenceEpiclUnfilteredAMean{} and \MetricLDOnecLocalReferenceTabpfnThreeFiveUnfilteredAMean{}. % MANUAL[3.5]: model name
+Test B repeats A on the windows that a cumulative-sum and variance detector does not flag, to remove faults already visible.
+It stays positive (filtered arm: \MetricLDOnecLocalReferenceEpiclFilteredBMean{} and \MetricLDOnecLocalReferenceTabpfnThreeFiveFilteredBMean{}).
+The detector, however, flags only \MetricLDSummaryDOnecPositiveControlFiltered{} of fault onset windows on the filtered arm (\MetricLDSummaryDOnecPositiveControlUnfiltered{} unfiltered), below the bar of 0.5 fixed in the design, so most faults already under way remain in B. % MANUAL[0.5]: positive-control bar fixed in the design
+Test B is therefore undecidable.
+Permuting one signal at a time, the reflected amplitude (A~Ucr) leads the explanation of both models on the filtered arm.
+
+\subsection{Excursion Onset}
+\label{sec:precursor_negative_onset}
+
+The third analysis moves the onset of each event to its first detectable excursion, using a detector calibrated to a 5\,\% event-level false-alarm rate on \textit{Normal} events. % MANUAL[5]: false-alarm rate, user decision in the design
+Its gate required the detector to flag at least half of the fault onsets and to leave at least 300 moved faults with room for a window. % MANUAL[300]: gate bar fixed in the design
+It flags \MetricLDOnedOnsetsPositiveControl{} of fault onsets and leaves \MetricLDOnedOnsetsMovedFaultWithRoom{} moved faults, so the gate fails and the analysis stops.
+As a description, the onset moves for a share \MetricLDOnedOnsetsMovedFault{} of faults and \MetricLDOnedOnsetsMovedNormal{} of \textit{Normal} events, by a median of \MetricLDSummaryDOnedShiftMsMedian{}~ms.
+The moved share depends on the category: \MetricLDSummaryDOnedMovedRfSafety{} of \textit{RF safety threshold exceeded}, \MetricLDSummaryDOnedMovedVacuum{} of \textit{Vacuum threshold}, \MetricLDSummaryDOnedMovedPickup{} of \textit{Pickup threshold}, \MetricLDSummaryDOnedMovedRfRegulation{} of \textit{RF regulation out of tolerance}, \MetricLDSummaryDOnedMovedRfAuthAbsent{} of \textit{RF authorization absent}, and \MetricLDSummaryDOnedMovedQuench{} of \textit{Cavity quench/breakdown} and of \textit{Fast external cutoff}.
+
+\subsection{Per-Signal Departure Score}
+\label{sec:precursor_negative_score}
+
+The fourth analysis builds a score trained on \textit{Normal} windows only, as a sum of one term per recorded signal, so that each alarm splits into signal contributions.
+S1 is a linear model per signal (probabilistic PCA), S2 an autoencoder per signal, S2a the same on analog signals only.
+S0 is the threshold detector of the local-reference analysis, calibrated in the same way.
+S3, a supervised logistic regression, is a reference without a verdict.
+Detection is the share of fault windows above a threshold set at 1\,\% false alarm on \textit{Normal} windows, and comparisons are made at equal realised false alarm. % MANUAL[1]: false-alarm rate, user decision in the plan
+Gates were read in order on the filtered arm: first a positive control on onset windows, where faults are already under way; then S2 against S0 34 to 100~ms before the onset; then locality in time, the autoencoder against the linear model, and a threshold conditioned by EpICL on the cavity and the sampling interval. % MANUAL[34;100]: primary stratum fixed in the design
+
+The positive control fails (Fig.~\ref{fig:precursor_score}).
+On onset windows S2 detects \MetricLDTwoPrecursorScorePositiveControlMedianDiff{} more than S0, with a median bootstrap lower bound of \MetricLDTwoPrecursorScorePositiveControlMedianLower{}; the lower bound is above zero in \MetricLDSummaryDTwoPositiveControlNPositive{} of \MetricLDSummaryDTwoNSplits{} splits.
+A score that does not beat a threshold where faults are visible gives no basis for reading it earlier, so the later gates are not read.
+They are reported for completeness: S2 minus S0 at 34 to 100~ms is \MetricLDTwoPrecursorScorePrimarySTwoMedianDiff{} (lower bound \MetricLDTwoPrecursorScorePrimarySTwoMedianLower{}), the autoencoder adds \MetricLDTwoPrecursorScoreAeAddsMedianDiff{} over the linear model, and the EpICL threshold changes detection by \MetricLDTwoPrecursorScoreConditionalGlobalMedianDiff{} against a global threshold. % MANUAL[34;100]: primary stratum fixed in the design
+Detection falls from \MetricLDTwoPrecursorScoreDetSTwoOnset{} on onset windows to \MetricLDTwoPrecursorScoreDetSTwoNear{} at 34 to 100~ms and \MetricLDTwoPrecursorScoreDetSTwoFar{} beyond 300~ms for S2, and from \MetricLDTwoPrecursorScoreDetSZeroOnset{} to \MetricLDTwoPrecursorScoreDetSZeroNear{} and \MetricLDTwoPrecursorScoreDetSZeroFar{} for S0 (means over splits). % MANUAL[34;100;300]: strata fixed in the design
+At 34 to 100~ms, S2 flags \MetricLDSummaryDTwoDetNearRfSafety{} of \textit{RF safety threshold exceeded} windows and at most \MetricLDSummaryDTwoDetNearPickup{} in any other category. % MANUAL[34;100]: primary stratum fixed in the design
+The S1 signal contributions are stable between splits (Spearman \MetricLDSummaryDTwoExplanationStability{}) above five random partitions of the features (\MetricLDSummaryDTwoExplanationNullMin{} to \MetricLDSummaryDTwoExplanationNullMax{}), led by the cavity phase and the in-phase and quadrature cavity-voltage channels, which are not all analog. % MANUAL[5]: number of random partitions fixed in the design
+On the unfiltered arm the positive control fails as well (\MetricLDSummaryDTwoEventUnfilteredPositiveControlMedianDiff{}, lower bound \MetricLDSummaryDTwoEventUnfilteredPositiveControlMedianLower{}), and S2 flags \MetricLDSummaryDTwoUnfilteredDetSTwoFar{} of fault windows beyond 300~ms against \MetricLDSummaryDTwoUnfilteredDetSZeroFar{} for S0: the score marks fault events at all times, a state of the event rather than a departure before the trip. % MANUAL[300]: stratum fixed in the design
+With splits grouped by cavity the reading is unchanged (\MetricLDSummaryDTwoCavityFilteredPositiveControlMedianDiff{}, lower bound \MetricLDSummaryDTwoCavityFilteredPositiveControlMedianLower{}).
+
+A first run of this analysis was void.
+The input quantile transform of scikit-learn~1.6.1 sends any value within an absolute $10^{-7}$ of the fitted extremes to the bound, which flattened trend columns that span about $10^{-8}$. % MANUAL[1.6;1;10;7;10;8]: package version and the defect's scales (transform margin, column span)
+The transform was replaced by one without the absolute margin, the run was repeated with every other setting unchanged, and the rerun is the one reported; the void run gave the same positive-control reading.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/precursor_score.pdf}
+    \caption{Per-signal departure score against the threshold detector, filtered arm, splits grouped by event. (a) S2 minus S0 detection at equal realised false alarm per split, with the 95\,\% event bootstrap interval, on onset windows (positive control) and 34 to 100~ms before the onset. (b) Share of fault windows above the 1\,\% false-alarm threshold per stratum, mean over splits. (c) S1 contribution excess, fault minus matched \textit{Normal} windows, per recorded signal, analog signals in blue.} % MANUAL[95;34;100;1]: bootstrap level, primary stratum and false-alarm rate fixed in the design
+    \label{fig:precursor_score}
+\end{figure*}
+
+\subsection{Reading}
+\label{sec:precursor_negative_reading}
+
+What holds: the \gls{llrf} postmortem records carry fault-specific information in the last 100~ms before the onset, robust to the choice of reference and replicated by two models (Sec.~\ref{sec:precursor_negative_local}). % MANUAL[100]: reference length fixed in the design
+Where a detector sees it, it is concentrated in \textit{RF safety threshold exceeded} trips (Secs.~\ref{sec:precursor_negative_onset} and~\ref{sec:precursor_negative_score}).
+
+What is not shown: a precursor distinct from early detection of the fault under way.
+Each test that could separate the two was invalid (the stratified score), undecidable because no detector available here sees most fault onsets at a low false-alarm rate (test B, excursion onset), or failed its positive control (departure score).
+The result is consistent with early detection; it does not exclude a precursor too weak for these detectors.
+A detector that flags most fault onsets at a low false-alarm rate on \textit{Normal} events would make the undecidable tests decidable; waveforms recorded continuously, away from the postmortem trigger, would test the same question without the onset definition (Sec.~\ref{sec:epics_precursor}).
+
+Limitations: one run per analysis with package default seeds, ten overlapping splits, and the step 05 feature set as the only input. % MANUAL[05]: pipeline step number

@@ -1,0 +1,160 @@
+phase: L_D_summary
+generated_at: '2026-12-11T14:37:22.006054+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: /Users/aghribi/Documents/work_space/projects_active/ML@GANIL/_development/sp2_llrf_anomalies/analysis/results_manifest/L_D2_precursor_score.yaml
+  script: pipeline/00_scripts/summarise_precursor_l_d.py
+  code_branch: main
+  code_version: v7.1-107-gfc0b8ea
+  code_commit: fc0b8eab52a24fe6e0988f1ee8699523f05174a7
+  dataset_sha256: 36bf729c53cf310c3f9d5ca04a06369096b6d9d33fda22981e56b867ff0c1573
+metrics:
+  d1c_positive_control_filtered:
+    value: 0.27226277372262775
+    fmt: .2f
+    label: 'D1c detector: share of fault onset windows flagged, filtered'
+    display: '0.27'
+  d1c_positive_control_unfiltered:
+    value: 0.28491484184914845
+    fmt: .2f
+    label: 'D1c detector: share of fault onset windows flagged, unfiltered'
+    display: '0.28'
+  d1d_moved_rf_auth_absent:
+    value: 0.0366
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Absence autorisation RF events with the onset
+      moved'
+    display: 4%
+  d1d_moved_quench:
+    value: 0.0
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Claquage ou quench cavité events with the onset
+      moved'
+    display: 0%
+  d1d_moved_fast_ext_cutoff:
+    value: 0.0
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Coupure externe rapide events with the onset moved'
+    display: 0%
+  d1d_moved_rf_safety:
+    value: 0.8889
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Dép seuil de sécurité RF events with the onset
+      moved'
+    display: 89%
+  d1d_moved_rf_regulation:
+    value: 0.1605
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Rég signal RF hors tolérance events with the onset
+      moved'
+    display: 16%
+  d1d_moved_vacuum:
+    value: 0.6222
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Seuil de vide events with the onset moved'
+    display: 62%
+  d1d_moved_pickup:
+    value: 0.3298
+    fmt: .0%
+    label: 'D1d alpha 5 %: share of Seuil pick-up events with the onset moved'
+    display: 33%
+  d1d_shift_ms_median:
+    value: 59.623520059045404
+    fmt: .0f
+    label: 'D1d alpha 5 %: median onset shift, moved faults'
+    display: '60'
+  d2_n_splits:
+    value: 10
+    fmt: d
+    label: 'D2: splits, event split'
+    display: '10'
+  d2_positive_control_n_positive:
+    value: 0
+    fmt: d
+    label: 'D2 gate 1: splits with bootstrap lower bound above 0'
+    display: '0'
+  d2_det_near_rf_auth_absent:
+    value: 0.007048490916403516
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Absence autorisation RF, mean over splits
+    display: '0.01'
+  d2_det_near_quench:
+    value: 0.0168013468013468
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Claquage ou quench cavité, mean over splits
+    display: '0.02'
+  d2_det_near_fast_ext_cutoff:
+    value: 0.025
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Coupure externe rapide, mean over splits
+    display: '0.03'
+  d2_det_near_rf_safety:
+    value: 0.5575655594405593
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Dép seuil de sécurité RF, mean over splits
+    display: '0.56'
+  d2_det_near_rf_regulation:
+    value: 0.036580519360786476
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Rég signal RF hors tolérance, mean over splits
+    display: '0.04'
+  d2_det_near_vacuum:
+    value: 0.0
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Seuil de vide, mean over splits
+    display: '0.00'
+  d2_det_near_pickup:
+    value: 0.06600606423832969
+    fmt: .2f
+    label: D2 S2 detection 34-100 ms, Seuil pick-up, mean over splits
+    display: '0.07'
+  d2_explanation_stability:
+    value: 0.8324675324675326
+    fmt: .2f
+    label: 'D2 S1 group excess: Spearman between splits, median'
+    display: '0.83'
+  d2_explanation_null_min:
+    value: 0.4754790767175164
+    fmt: .2f
+    label: 'D2 random partitions: lowest'
+    display: '0.48'
+  d2_explanation_null_max:
+    value: 0.7467532467532467
+    fmt: .2f
+    label: 'D2 random partitions: highest'
+    display: '0.75'
+  d2_event_unfiltered_positive_control_median_diff:
+    value: -0.09312626287516633
+    fmt: .3f
+    label: 'D2 gate 1, event_unfiltered: median difference'
+    display: '-0.093'
+  d2_event_unfiltered_positive_control_median_lower:
+    value: -0.1698256625735649
+    fmt: .3f
+    label: 'D2 gate 1, event_unfiltered: median lower'
+    display: '-0.170'
+  d2_cavity_filtered_positive_control_median_diff:
+    value: 0.04203691045796309
+    fmt: .3f
+    label: 'D2 gate 1, cavity_filtered: median difference'
+    display: '0.042'
+  d2_cavity_filtered_positive_control_median_lower:
+    value: -0.04824997593917423
+    fmt: .3f
+    label: 'D2 gate 1, cavity_filtered: median lower'
+    display: '-0.048'
+  d2_unfiltered_det_S0_far:
+    value: 0.011153070432951186
+    fmt: .3f
+    label: D2 S0 detection > 300 ms, unfiltered, mean over splits
+    display: '0.011'
+  d2_unfiltered_det_S2_far:
+    value: 0.06033654832094219
+    fmt: .3f
+    label: D2 S2 detection > 300 ms, unfiltered, mean over splits
+    display: '0.060'
+meta:
+  inputs:
+    L_D1c_local_reference: 89d25aa6d7f15890cb4e34bd7ae65b5bf8b51ee76dbfcd3c0f8f51d5f6a56b46
+    L_D1d_onsets: f380d50a76db149010f5a34b84befb4743081bfc8220bc9d4a2a6b1feb385493
+    L_D2_precursor_score: 36bf729c53cf310c3f9d5ca04a06369096b6d9d33fda22981e56b867ff0c1573

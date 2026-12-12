@@ -1,0 +1,75 @@
+phase: 05_phase0_precursor
+generated_at: '2026-12-03T22:58:40.998770+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_05_phase0_precursor.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710309'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  random_forest_roc_auc:
+    value: 0.8879937629937631
+    fmt: .4f
+    label: Supervised RF ROC AUC (true-precursor feature subset)
+    display: '0.8880'
+  random_forest_cv_f1_mean:
+    value: 0.6429772226237483
+    fmt: .3f
+    label: RF 5-fold CV F1 (mean)
+    display: '0.643'
+  random_forest_cv_f1_std:
+    value: 0.11227698014454549
+    fmt: .3f
+    label: RF 5-fold CV F1 (std)
+    display: '0.112'
+  isolation_forest_roc_auc:
+    value: 0.6824161902286903
+    fmt: .4f
+    label: Isolation Forest ROC AUC (unsupervised)
+    display: '0.6824'
+  lof_roc_auc:
+    value: 0.586652156964657
+    fmt: .4f
+    label: LOF ROC AUC (unsupervised)
+    display: '0.5867'
+  mahalanobis_roc_auc:
+    value: 0.6942188582813582
+    fmt: .4f
+    label: Mahalanobis distance ROC AUC (unsupervised)
+    display: '0.6942'
+  pca_reconstruction_roc_auc:
+    value: 0.6856321465696467
+    fmt: .4f
+    label: PCA reconstruction error ROC AUC (unsupervised)
+    display: '0.6856'
+  ensemble_roc_auc:
+    value: 0.8754006410256411
+    fmt: .4f
+    label: Ensemble ROC AUC (unsupervised methods + RF probability)
+    display: '0.8754'
+  dbscan_outlier_fraction:
+    value: 1.0
+    fmt: .3f
+    label: 'DBSCAN: fraction of test events flagged as outliers'
+    display: '1.000'
+  n_events:
+    value: 2865
+    fmt: null
+    label: Total events used
+    display: '2865'
+  n_features:
+    value: 409
+    fmt: null
+    label: True-precursor feature columns (fixed pre-trigger window)
+    display: '409'
+  n_test:
+    value: 860
+    fmt: null
+    label: Test-set events
+    display: '860'
+meta:
+  note: The unsupervised methods never see labels; the RF and the ensemble (which
+    includes the RF probability) do.

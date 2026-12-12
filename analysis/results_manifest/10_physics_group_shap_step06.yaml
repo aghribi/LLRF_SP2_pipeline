@@ -1,0 +1,582 @@
+phase: 10_physics_group_shap_step06
+generated_at: '2026-12-03T22:59:46.565952+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_10_enhanced_shap_analysis.py --step 06
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710327'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  rf_authorization_absent_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'RF authorization absent: dominant physics-group, per-feature-mean SHAP
+      (%)'
+    display: Effective Decay
+  rf_authorization_absent_top_group_mean_pct:
+    value: 42.33300350100493
+    fmt: .1f
+    label: 'RF authorization absent: Effective Decay share of per-feature-mean SHAP
+      importance (%)'
+    display: '42.3'
+  rf_authorization_absent_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'RF authorization absent: dominant physics-group, group-sum SHAP (%) --
+      may differ from the per-feature-mean top group'
+    display: Statistical
+  rf_authorization_absent_top_group_sum_pct:
+    value: 46.79218705081597
+    fmt: .1f
+    label: 'RF authorization absent: Statistical share of group-sum SHAP importance
+      (%)'
+    display: '46.8'
+  rf_authorization_absent_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'RF authorization absent: dominant physics-group, per-feature-median SHAP
+      (%) -- robust to single-feature outliers but degenerate at small group sizes'
+    display: RF Mismatch
+  rf_authorization_absent_top_group_median_pct:
+    value: 59.95034593803064
+    fmt: .1f
+    label: 'RF authorization absent: RF Mismatch share of per-feature-median SHAP
+      importance (%)'
+    display: '60.0'
+  cavity_quench_breakdown_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'Cavity quench/breakdown: dominant physics-group, per-feature-mean SHAP
+      (%)'
+    display: Effective Decay
+  cavity_quench_breakdown_top_group_mean_pct:
+    value: 43.82652439569081
+    fmt: .1f
+    label: 'Cavity quench/breakdown: Effective Decay share of per-feature-mean SHAP
+      importance (%)'
+    display: '43.8'
+  cavity_quench_breakdown_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'Cavity quench/breakdown: dominant physics-group, group-sum SHAP (%) --
+      may differ from the per-feature-mean top group'
+    display: Statistical
+  cavity_quench_breakdown_top_group_sum_pct:
+    value: 49.84864988245023
+    fmt: .1f
+    label: 'Cavity quench/breakdown: Statistical share of group-sum SHAP importance
+      (%)'
+    display: '49.8'
+  cavity_quench_breakdown_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'Cavity quench/breakdown: dominant physics-group, per-feature-median SHAP
+      (%) -- robust to single-feature outliers but degenerate at small group sizes'
+    display: RF Mismatch
+  cavity_quench_breakdown_top_group_median_pct:
+    value: 52.365170422705255
+    fmt: .1f
+    label: 'Cavity quench/breakdown: RF Mismatch share of per-feature-median SHAP
+      importance (%)'
+    display: '52.4'
+  fast_external_cutoff_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'Fast external cutoff: dominant physics-group, per-feature-mean SHAP (%)'
+    display: Effective Decay
+  fast_external_cutoff_top_group_mean_pct:
+    value: 43.46959787738695
+    fmt: .1f
+    label: 'Fast external cutoff: Effective Decay share of per-feature-mean SHAP importance
+      (%)'
+    display: '43.5'
+  fast_external_cutoff_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'Fast external cutoff: dominant physics-group, group-sum SHAP (%) -- may
+      differ from the per-feature-mean top group'
+    display: Statistical
+  fast_external_cutoff_top_group_sum_pct:
+    value: 44.80887109413256
+    fmt: .1f
+    label: 'Fast external cutoff: Statistical share of group-sum SHAP importance (%)'
+    display: '44.8'
+  fast_external_cutoff_top_group_by_median:
+    value: Effective Decay
+    fmt: null
+    label: 'Fast external cutoff: dominant physics-group, per-feature-median SHAP
+      (%) -- robust to single-feature outliers but degenerate at small group sizes'
+    display: Effective Decay
+  fast_external_cutoff_top_group_median_pct:
+    value: 57.53112558065276
+    fmt: .1f
+    label: 'Fast external cutoff: Effective Decay share of per-feature-median SHAP
+      importance (%)'
+    display: '57.5'
+  rf_safety_threshold_exceeded_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'RF safety threshold exceeded: dominant physics-group, per-feature-mean
+      SHAP (%)'
+    display: Effective Decay
+  rf_safety_threshold_exceeded_top_group_mean_pct:
+    value: 42.3983797630826
+    fmt: .1f
+    label: 'RF safety threshold exceeded: Effective Decay share of per-feature-mean
+      SHAP importance (%)'
+    display: '42.4'
+  rf_safety_threshold_exceeded_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'RF safety threshold exceeded: dominant physics-group, group-sum SHAP (%)
+      -- may differ from the per-feature-mean top group'
+    display: Statistical
+  rf_safety_threshold_exceeded_top_group_sum_pct:
+    value: 47.28556517282789
+    fmt: .1f
+    label: 'RF safety threshold exceeded: Statistical share of group-sum SHAP importance
+      (%)'
+    display: '47.3'
+  rf_safety_threshold_exceeded_top_group_by_median:
+    value: Effective Decay
+    fmt: null
+    label: 'RF safety threshold exceeded: dominant physics-group, per-feature-median
+      SHAP (%) -- robust to single-feature outliers but degenerate at small group
+      sizes'
+    display: Effective Decay
+  rf_safety_threshold_exceeded_top_group_median_pct:
+    value: 49.86393888415429
+    fmt: .1f
+    label: 'RF safety threshold exceeded: Effective Decay share of per-feature-median
+      SHAP importance (%)'
+    display: '49.9'
+  normal_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'Normal: dominant physics-group, per-feature-mean SHAP (%)'
+    display: Effective Decay
+  normal_top_group_mean_pct:
+    value: 51.73513642833187
+    fmt: .1f
+    label: 'Normal: Effective Decay share of per-feature-mean SHAP importance (%)'
+    display: '51.7'
+  normal_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'Normal: dominant physics-group, group-sum SHAP (%) -- may differ from
+      the per-feature-mean top group'
+    display: Statistical
+  normal_top_group_sum_pct:
+    value: 52.5212108070564
+    fmt: .1f
+    label: 'Normal: Statistical share of group-sum SHAP importance (%)'
+    display: '52.5'
+  normal_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'Normal: dominant physics-group, per-feature-median SHAP (%) -- robust
+      to single-feature outliers but degenerate at small group sizes'
+    display: RF Mismatch
+  normal_top_group_median_pct:
+    value: 59.20589131076213
+    fmt: .1f
+    label: 'Normal: RF Mismatch share of per-feature-median SHAP importance (%)'
+    display: '59.2'
+  rf_regulation_out_of_tolerance_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'RF regulation out of tolerance: dominant physics-group, per-feature-mean
+      SHAP (%)'
+    display: Effective Decay
+  rf_regulation_out_of_tolerance_top_group_mean_pct:
+    value: 42.88615628079485
+    fmt: .1f
+    label: 'RF regulation out of tolerance: Effective Decay share of per-feature-mean
+      SHAP importance (%)'
+    display: '42.9'
+  rf_regulation_out_of_tolerance_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'RF regulation out of tolerance: dominant physics-group, group-sum SHAP
+      (%) -- may differ from the per-feature-mean top group'
+    display: Statistical
+  rf_regulation_out_of_tolerance_top_group_sum_pct:
+    value: 46.966478484385
+    fmt: .1f
+    label: 'RF regulation out of tolerance: Statistical share of group-sum SHAP importance
+      (%)'
+    display: '47.0'
+  rf_regulation_out_of_tolerance_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'RF regulation out of tolerance: dominant physics-group, per-feature-median
+      SHAP (%) -- robust to single-feature outliers but degenerate at small group
+      sizes'
+    display: RF Mismatch
+  rf_regulation_out_of_tolerance_top_group_median_pct:
+    value: 59.2255949005041
+    fmt: .1f
+    label: 'RF regulation out of tolerance: RF Mismatch share of per-feature-median
+      SHAP importance (%)'
+    display: '59.2'
+  vacuum_threshold_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'Vacuum threshold: dominant physics-group, per-feature-mean SHAP (%)'
+    display: Effective Decay
+  vacuum_threshold_top_group_mean_pct:
+    value: 43.32155987014538
+    fmt: .1f
+    label: 'Vacuum threshold: Effective Decay share of per-feature-mean SHAP importance
+      (%)'
+    display: '43.3'
+  vacuum_threshold_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'Vacuum threshold: dominant physics-group, group-sum SHAP (%) -- may differ
+      from the per-feature-mean top group'
+    display: Statistical
+  vacuum_threshold_top_group_sum_pct:
+    value: 48.74584703369066
+    fmt: .1f
+    label: 'Vacuum threshold: Statistical share of group-sum SHAP importance (%)'
+    display: '48.7'
+  vacuum_threshold_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'Vacuum threshold: dominant physics-group, per-feature-median SHAP (%)
+      -- robust to single-feature outliers but degenerate at small group sizes'
+    display: RF Mismatch
+  vacuum_threshold_top_group_median_pct:
+    value: 66.98156967233848
+    fmt: .1f
+    label: 'Vacuum threshold: RF Mismatch share of per-feature-median SHAP importance
+      (%)'
+    display: '67.0'
+  pickup_threshold_top_group:
+    value: Effective Decay
+    fmt: null
+    label: 'Pickup threshold: dominant physics-group, per-feature-mean SHAP (%)'
+    display: Effective Decay
+  pickup_threshold_top_group_mean_pct:
+    value: 45.06097672308737
+    fmt: .1f
+    label: 'Pickup threshold: Effective Decay share of per-feature-mean SHAP importance
+      (%)'
+    display: '45.1'
+  pickup_threshold_top_group_by_sum:
+    value: Statistical
+    fmt: null
+    label: 'Pickup threshold: dominant physics-group, group-sum SHAP (%) -- may differ
+      from the per-feature-mean top group'
+    display: Statistical
+  pickup_threshold_top_group_sum_pct:
+    value: 47.70278006066348
+    fmt: .1f
+    label: 'Pickup threshold: Statistical share of group-sum SHAP importance (%)'
+    display: '47.7'
+  pickup_threshold_top_group_by_median:
+    value: RF Mismatch
+    fmt: null
+    label: 'Pickup threshold: dominant physics-group, per-feature-median SHAP (%)
+      -- robust to single-feature outliers but degenerate at small group sizes'
+    display: RF Mismatch
+  pickup_threshold_top_group_median_pct:
+    value: 54.30870723230239
+    fmt: .1f
+    label: 'Pickup threshold: RF Mismatch share of per-feature-median SHAP importance
+      (%)'
+    display: '54.3'
+  n_features_effective_decay:
+    value: 5
+    fmt: null
+    label: Number of features classified into the Effective Decay group
+    display: '5'
+  n_features_detuning:
+    value: 5
+    fmt: null
+    label: Number of features classified into the Detuning group
+    display: '5'
+  n_features_microphonics:
+    value: 4
+    fmt: null
+    label: Number of features classified into the Microphonics group
+    display: '4'
+  n_features_rf_mismatch:
+    value: 7
+    fmt: null
+    label: Number of features classified into the RF Mismatch group
+    display: '7'
+  n_features_modulator_command:
+    value: 6
+    fmt: null
+    label: Number of features classified into the Modulator Command group
+    display: '6'
+  n_features_phase_stability:
+    value: 4
+    fmt: null
+    label: Number of features classified into the Phase Stability group
+    display: '4'
+  n_features_rf_power_flow:
+    value: 5
+    fmt: null
+    label: Number of features classified into the RF Power Flow group
+    display: '5'
+  n_features_statistical:
+    value: 256
+    fmt: null
+    label: Number of features classified into the Statistical group
+    display: '256'
+  n_features_temporal:
+    value: 492
+    fmt: null
+    label: Number of features classified into the Temporal group
+    display: '492'
+  n_features_metadata_status:
+    value: 10
+    fmt: null
+    label: Number of features classified into the Metadata/Status group
+    display: '10'
+  n_features_other:
+    value: 0
+    fmt: null
+    label: Number of features classified into the Other group
+    display: '0'
+  n_features_physics_informed_total:
+    value: 36
+    fmt: null
+    label: Total features across the seven named physics-informed families combined
+    display: '36'
+meta:
+  grouping_method: 'Exact-name / prefix / suffix classification by the actual engineer_features()
+    code section that produced each feature (effective decay, detuning, microphonics,
+    RF mismatch, modulator command, phase stability, RF power flow: the seven families
+    in Appendix A; plus Statistical, Temporal, Metadata/Status, Other), with no ''Other''
+    fallback (get_physics_group() in prepare_10_enhanced_shap_analysis.py).'
+  primary_metric_is_per_feature_mean: The seven physics-informed families total only
+    36 features combined, versus 256 Statistical and 492 Temporal -- a group-SUM comparison
+    structurally favors the larger groups regardless of per-feature informativeness,
+    so the per-feature MEAN (dividing out this count imbalance) is the metric this
+    manifest treats as primary; the sum-based table is exposed alongside it for direct
+    comparison, not hidden.
+  full_mean_table_pct:
+    RF authorization absent:
+      Effective Decay: 42.33
+      Detuning: 0.74
+      Microphonics: 0.0
+      RF Mismatch: 31.37
+      Modulator Command: 21.84
+      Phase Stability: 0.18
+      RF Power Flow: 0.06
+      Statistical: 2.89
+      Temporal: 0.56
+      Metadata/Status: 0.04
+      Other: 0.0
+    Cavity quench/breakdown:
+      Effective Decay: 43.83
+      Detuning: 1.48
+      Microphonics: 0.0
+      RF Mismatch: 28.04
+      Modulator Command: 22.05
+      Phase Stability: 0.27
+      RF Power Flow: 0.02
+      Statistical: 3.56
+      Temporal: 0.73
+      Metadata/Status: 0.03
+      Other: 0.0
+    Fast external cutoff:
+      Effective Decay: 43.47
+      Detuning: 0.04
+      Microphonics: 0.0
+      RF Mismatch: 31.05
+      Modulator Command: 21.97
+      Phase Stability: 0.01
+      RF Power Flow: 0.02
+      Statistical: 2.79
+      Temporal: 0.64
+      Metadata/Status: 0.02
+      Other: 0.0
+    RF safety threshold exceeded:
+      Effective Decay: 42.4
+      Detuning: 1.47
+      Microphonics: 0.12
+      RF Mismatch: 31.6
+      Modulator Command: 19.09
+      Phase Stability: 0.29
+      RF Power Flow: 1.41
+      Statistical: 3.01
+      Temporal: 0.6
+      Metadata/Status: 0.01
+      Other: 0.0
+    Normal:
+      Effective Decay: 51.74
+      Detuning: 0.22
+      Microphonics: 0.01
+      RF Mismatch: 31.13
+      Modulator Command: 12.46
+      Phase Stability: 0.08
+      RF Power Flow: 0.08
+      Statistical: 3.66
+      Temporal: 0.6
+      Metadata/Status: 0.03
+      Other: 0.0
+    RF regulation out of tolerance:
+      Effective Decay: 42.89
+      Detuning: 1.05
+      Microphonics: 0.04
+      RF Mismatch: 31.79
+      Modulator Command: 20.06
+      Phase Stability: 0.27
+      RF Power Flow: 0.33
+      Statistical: 2.96
+      Temporal: 0.59
+      Metadata/Status: 0.04
+      Other: 0.0
+    Vacuum threshold:
+      Effective Decay: 43.32
+      Detuning: 0.14
+      Microphonics: 0.0
+      RF Mismatch: 32.41
+      Modulator Command: 20.59
+      Phase Stability: 0.06
+      RF Power Flow: 0.01
+      Statistical: 2.97
+      Temporal: 0.47
+      Metadata/Status: 0.02
+      Other: 0.0
+    Pickup threshold:
+      Effective Decay: 45.06
+      Detuning: 0.64
+      Microphonics: 0.03
+      RF Mismatch: 30.73
+      Modulator Command: 19.68
+      Phase Stability: 0.22
+      RF Power Flow: 0.02
+      Statistical: 3.02
+      Temporal: 0.58
+      Metadata/Status: 0.03
+      Other: 0.0
+  full_sum_table_pct:
+    RF authorization absent:
+      Effective Decay: 13.4
+      Detuning: 0.23
+      Microphonics: 0.0
+      RF Mismatch: 13.9
+      Modulator Command: 8.3
+      Phase Stability: 0.05
+      RF Power Flow: 0.02
+      Statistical: 46.79
+      Temporal: 17.3
+      Metadata/Status: 0.02
+      Other: 0.0
+    Cavity quench/breakdown:
+      Effective Decay: 12.0
+      Detuning: 0.41
+      Microphonics: 0.0
+      RF Mismatch: 10.74
+      Modulator Command: 7.24
+      Phase Stability: 0.06
+      RF Power Flow: 0.0
+      Statistical: 49.85
+      Temporal: 19.68
+      Metadata/Status: 0.02
+      Other: 0.0
+    Fast external cutoff:
+      Effective Decay: 13.63
+      Detuning: 0.01
+      Microphonics: 0.0
+      RF Mismatch: 13.63
+      Modulator Command: 8.27
+      Phase Stability: 0.0
+      RF Power Flow: 0.0
+      Statistical: 44.81
+      Temporal: 19.63
+      Metadata/Status: 0.01
+      Other: 0.0
+    RF safety threshold exceeded:
+      Effective Decay: 13.0
+      Detuning: 0.45
+      Microphonics: 0.03
+      RF Mismatch: 13.57
+      Modulator Command: 7.03
+      Phase Stability: 0.07
+      RF Power Flow: 0.43
+      Statistical: 47.29
+      Temporal: 18.13
+      Metadata/Status: 0.01
+      Other: 0.0
+    Normal:
+      Effective Decay: 14.49
+      Detuning: 0.06
+      Microphonics: 0.0
+      RF Mismatch: 12.21
+      Modulator Command: 4.19
+      Phase Stability: 0.02
+      RF Power Flow: 0.02
+      Statistical: 52.52
+      Temporal: 16.48
+      Metadata/Status: 0.02
+      Other: 0.0
+    RF regulation out of tolerance:
+      Effective Decay: 13.31
+      Detuning: 0.32
+      Microphonics: 0.01
+      RF Mismatch: 13.82
+      Modulator Command: 7.47
+      Phase Stability: 0.07
+      RF Power Flow: 0.1
+      Statistical: 46.97
+      Temporal: 17.91
+      Metadata/Status: 0.02
+      Other: 0.0
+    Vacuum threshold:
+      Effective Decay: 13.87
+      Detuning: 0.05
+      Microphonics: 0.0
+      RF Mismatch: 14.53
+      Modulator Command: 7.91
+      Phase Stability: 0.02
+      RF Power Flow: 0.0
+      Statistical: 48.75
+      Temporal: 14.86
+      Metadata/Status: 0.01
+      Other: 0.0
+    Pickup threshold:
+      Effective Decay: 13.9
+      Detuning: 0.2
+      Microphonics: 0.01
+      RF Mismatch: 13.27
+      Modulator Command: 7.29
+      Phase Stability: 0.05
+      RF Power Flow: 0.01
+      Statistical: 47.7
+      Temporal: 17.55
+      Metadata/Status: 0.02
+      Other: 0.0
+  feature_counts_per_group:
+    Effective Decay: 5
+    Detuning: 5
+    Microphonics: 4
+    RF Mismatch: 7
+    Modulator Command: 6
+    Phase Stability: 4
+    RF Power Flow: 5
+    Statistical: 256
+    Temporal: 492
+    Metadata/Status: 10
+    Other: 0
+  model: $LLRF_STORE/cooked_data_v8/step_06_phase1_v8/binary_classification.pkl
+  step: '06'
+  n_test: 860
+  n_explained_per_category:
+    RF authorization absent: 100
+    Cavity quench/breakdown: 10
+    Fast external cutoff: 2
+    RF safety threshold exceeded: 21
+    Normal: 444
+    RF regulation out of tolerance: 245
+    Vacuum threshold: 10
+    Pickup threshold: 28

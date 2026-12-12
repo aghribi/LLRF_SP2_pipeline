@@ -1,0 +1,1509 @@
+phase: L_D0b_epicl_floors
+generated_at: '2026-12-07T07:50:58.148865+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_epicl_coding.py
+  code_commit: 6d51603f82742a62f65e42e58b5ac72f323b3505
+  code_version: v7.1-82-g6d51603
+  slurm_job: '3446298'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  tabpfn35_main_log_loss_mean:
+    value: 0.16384093351475648
+    fmt: .3f
+    label: tabpfn35, main, log_loss mean
+    display: '0.164'
+  tabpfn35_main_log_loss_1e-06_mean:
+    value: 0.16384093351475648
+    fmt: .3f
+    label: tabpfn35, main, log_loss_1e-06 mean
+    display: '0.164'
+  tabpfn35_main_log_loss_1e-04_mean:
+    value: 0.16384093351475648
+    fmt: .3f
+    label: tabpfn35, main, log_loss_1e-04 mean
+    display: '0.164'
+  tabpfn35_main_macro_f1_mean:
+    value: 0.850550439101102
+    fmt: .3f
+    label: tabpfn35, main, macro_f1 mean
+    display: '0.851'
+  tabpfn35_main_brier_mean:
+    value: 0.07459484431507477
+    fmt: .3f
+    label: tabpfn35, main, brier mean
+    display: '0.075'
+  tabpfn35_main_ece_mean:
+    value: 0.02274353888680896
+    fmt: .3f
+    label: tabpfn35, main, ece mean
+    display: '0.023'
+  tabpfn35_main_n_true_zero_total:
+    value: 0
+    fmt: d
+    label: tabpfn35, main, n_true_zero, sum over splits
+    display: '0'
+  tabpfn35_main_n_true_tail_total:
+    value: 0
+    fmt: d
+    label: tabpfn35, main, n_true_tail, sum over splits
+    display: '0'
+  tabpfn35_main_splits_with_tail:
+    value: 0
+    fmt: d
+    label: 'tabpfn35, main: splits with a true-category probability below 1e-06'
+    display: '0'
+  epicl_A_main_log_loss_mean:
+    value: 0.22605114450323066
+    fmt: .3f
+    label: epicl_A, main, log_loss mean
+    display: '0.226'
+  epicl_A_main_log_loss_1e-06_mean:
+    value: 0.174384001532723
+    fmt: .3f
+    label: epicl_A, main, log_loss_1e-06 mean
+    display: '0.174'
+  epicl_A_main_log_loss_1e-04_mean:
+    value: 0.1593150819727818
+    fmt: .3f
+    label: epicl_A, main, log_loss_1e-04 mean
+    display: '0.159'
+  epicl_A_main_macro_f1_mean:
+    value: 0.8794971263900159
+    fmt: .3f
+    label: epicl_A, main, macro_f1 mean
+    display: '0.879'
+  epicl_A_main_brier_mean:
+    value: 0.06662145070733122
+    fmt: .3f
+    label: epicl_A, main, brier mean
+    display: '0.067'
+  epicl_A_main_ece_mean:
+    value: 0.020081409815262304
+    fmt: .3f
+    label: epicl_A, main, ece mean
+    display: '0.020'
+  epicl_A_main_n_true_zero_total:
+    value: 5
+    fmt: d
+    label: epicl_A, main, n_true_zero, sum over splits
+    display: '5'
+  epicl_A_main_n_true_tail_total:
+    value: 13
+    fmt: d
+    label: epicl_A, main, n_true_tail, sum over splits
+    display: '13'
+  epicl_A_main_splits_with_tail:
+    value: 9
+    fmt: d
+    label: 'epicl_A, main: splits with a true-category probability below 1e-06'
+    display: '9'
+  epicl_B_main_log_loss_mean:
+    value: 0.2269480277304849
+    fmt: .3f
+    label: epicl_B, main, log_loss mean
+    display: '0.227'
+  epicl_B_main_log_loss_1e-06_mean:
+    value: 0.1717801306600483
+    fmt: .3f
+    label: epicl_B, main, log_loss_1e-06 mean
+    display: '0.172'
+  epicl_B_main_log_loss_1e-04_mean:
+    value: 0.1564648753812758
+    fmt: .3f
+    label: epicl_B, main, log_loss_1e-04 mean
+    display: '0.156'
+  epicl_B_main_macro_f1_mean:
+    value: 0.8712660884613532
+    fmt: .3f
+    label: epicl_B, main, macro_f1 mean
+    display: '0.871'
+  epicl_B_main_brier_mean:
+    value: 0.06887585008388739
+    fmt: .3f
+    label: epicl_B, main, brier mean
+    display: '0.069'
+  epicl_B_main_ece_mean:
+    value: 0.020121370078165852
+    fmt: .3f
+    label: epicl_B, main, ece mean
+    display: '0.020'
+  epicl_B_main_n_true_zero_total:
+    value: 6
+    fmt: d
+    label: epicl_B, main, n_true_zero, sum over splits
+    display: '6'
+  epicl_B_main_n_true_tail_total:
+    value: 13
+    fmt: d
+    label: epicl_B, main, n_true_tail, sum over splits
+    display: '13'
+  epicl_B_main_splits_with_tail:
+    value: 9
+    fmt: d
+    label: 'epicl_B, main: splits with a true-category probability below 1e-06'
+    display: '9'
+  main_tv_mean:
+    value: 0.014404015905178877
+    fmt: .3f
+    label: 'main: total variation between the two code orders, mean over events and
+      splits'
+    display: '0.014'
+  main_epicl_min_probability:
+    value: 0.0
+    fmt: .2e
+    label: 'main: smallest EpICL category probability before clipping, both orders,
+      all splits'
+    display: '0.00e+00'
+  main_order_A_vs_B_holds:
+    value: false
+    fmt: null
+    label: 'main: order_A_vs_B, R-0027 rule (log loss at floor 1e-15 unless named)'
+    display: 'False'
+  main_order_B_vs_A_holds:
+    value: false
+    fmt: null
+    label: 'main: order_B_vs_A, R-0027 rule (log loss at floor 1e-15 unless named)'
+    display: 'False'
+  main_tabpfn35_vs_order_A_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_order_A, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_tabpfn35_vs_order_B_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_order_B, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_A_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_A_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_B_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_B_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_epicl_A_vs_tabpfn35_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_A_vs_tabpfn35_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_epicl_B_vs_tabpfn35_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_B_vs_tabpfn35_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_A_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_A_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_B_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_B_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_epicl_A_vs_tabpfn35_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_A_vs_tabpfn35_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_epicl_B_vs_tabpfn35_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_B_vs_tabpfn35_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_A_ece_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_A_ece, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_tabpfn35_vs_epicl_B_ece_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_epicl_B_ece, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_epicl_A_vs_tabpfn35_ece_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_A_vs_tabpfn35_ece, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_epicl_B_vs_tabpfn35_ece_holds:
+    value: false
+    fmt: null
+    label: 'main: epicl_B_vs_tabpfn35_ece, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  main_order_dependent:
+    value: false
+    fmt: null
+    label: 'main: EpICL probabilities depend on the code order'
+    display: 'False'
+  tabpfn35_top100_log_loss_mean:
+    value: 0.17405183808482
+    fmt: .3f
+    label: tabpfn35, top100, log_loss mean
+    display: '0.174'
+  tabpfn35_top100_log_loss_1e-06_mean:
+    value: 0.17405183808482
+    fmt: .3f
+    label: tabpfn35, top100, log_loss_1e-06 mean
+    display: '0.174'
+  tabpfn35_top100_log_loss_1e-04_mean:
+    value: 0.17405183808482
+    fmt: .3f
+    label: tabpfn35, top100, log_loss_1e-04 mean
+    display: '0.174'
+  tabpfn35_top100_macro_f1_mean:
+    value: 0.8430975645288523
+    fmt: .3f
+    label: tabpfn35, top100, macro_f1 mean
+    display: '0.843'
+  tabpfn35_top100_brier_mean:
+    value: 0.08222928290010281
+    fmt: .3f
+    label: tabpfn35, top100, brier mean
+    display: '0.082'
+  tabpfn35_top100_ece_mean:
+    value: 0.02067198489638543
+    fmt: .3f
+    label: tabpfn35, top100, ece mean
+    display: '0.021'
+  tabpfn35_top100_n_true_zero_total:
+    value: 0
+    fmt: d
+    label: tabpfn35, top100, n_true_zero, sum over splits
+    display: '0'
+  tabpfn35_top100_n_true_tail_total:
+    value: 0
+    fmt: d
+    label: tabpfn35, top100, n_true_tail, sum over splits
+    display: '0'
+  tabpfn35_top100_splits_with_tail:
+    value: 0
+    fmt: d
+    label: 'tabpfn35, top100: splits with a true-category probability below 1e-06'
+    display: '0'
+  epicl_A_top100_log_loss_mean:
+    value: 0.2611069417239177
+    fmt: .3f
+    label: epicl_A, top100, log_loss mean
+    display: '0.261'
+  epicl_A_top100_log_loss_1e-06_mean:
+    value: 0.20768419747969863
+    fmt: .3f
+    label: epicl_A, top100, log_loss_1e-06 mean
+    display: '0.208'
+  epicl_A_top100_log_loss_1e-04_mean:
+    value: 0.18787961492811744
+    fmt: .3f
+    label: epicl_A, top100, log_loss_1e-04 mean
+    display: '0.188'
+  epicl_A_top100_macro_f1_mean:
+    value: 0.8569961561167425
+    fmt: .3f
+    label: epicl_A, top100, macro_f1 mean
+    display: '0.857'
+  epicl_A_top100_brier_mean:
+    value: 0.07877122579016012
+    fmt: .3f
+    label: epicl_A, top100, brier mean
+    display: '0.079'
+  epicl_A_top100_ece_mean:
+    value: 0.02561361067040216
+    fmt: .3f
+    label: epicl_A, top100, ece mean
+    display: '0.026'
+  epicl_A_top100_n_true_zero_total:
+    value: 2
+    fmt: d
+    label: epicl_A, top100, n_true_zero, sum over splits
+    display: '2'
+  epicl_A_top100_n_true_tail_total:
+    value: 15
+    fmt: d
+    label: epicl_A, top100, n_true_tail, sum over splits
+    display: '15'
+  epicl_A_top100_splits_with_tail:
+    value: 7
+    fmt: d
+    label: 'epicl_A, top100: splits with a true-category probability below 1e-06'
+    display: '7'
+  epicl_B_top100_log_loss_mean:
+    value: 0.2581792305738116
+    fmt: .3f
+    label: epicl_B, top100, log_loss mean
+    display: '0.258'
+  epicl_B_top100_log_loss_1e-06_mean:
+    value: 0.1984068052818212
+    fmt: .3f
+    label: epicl_B, top100, log_loss_1e-06 mean
+    display: '0.198'
+  epicl_B_top100_log_loss_1e-04_mean:
+    value: 0.18290523796415856
+    fmt: .3f
+    label: epicl_B, top100, log_loss_1e-04 mean
+    display: '0.183'
+  epicl_B_top100_macro_f1_mean:
+    value: 0.8444814441148439
+    fmt: .3f
+    label: epicl_B, top100, macro_f1 mean
+    display: '0.844'
+  epicl_B_top100_brier_mean:
+    value: 0.08013115331719949
+    fmt: .3f
+    label: epicl_B, top100, brier mean
+    display: '0.080'
+  epicl_B_top100_ece_mean:
+    value: 0.02255959786813626
+    fmt: .3f
+    label: epicl_B, top100, ece mean
+    display: '0.023'
+  epicl_B_top100_n_true_zero_total:
+    value: 8
+    fmt: d
+    label: epicl_B, top100, n_true_zero, sum over splits
+    display: '8'
+  epicl_B_top100_n_true_tail_total:
+    value: 13
+    fmt: d
+    label: epicl_B, top100, n_true_tail, sum over splits
+    display: '13'
+  epicl_B_top100_splits_with_tail:
+    value: 7
+    fmt: d
+    label: 'epicl_B, top100: splits with a true-category probability below 1e-06'
+    display: '7'
+  top100_tv_mean:
+    value: 0.016880663337139643
+    fmt: .3f
+    label: 'top100: total variation between the two code orders, mean over events
+      and splits'
+    display: '0.017'
+  top100_epicl_min_probability:
+    value: 0.0
+    fmt: .2e
+    label: 'top100: smallest EpICL category probability before clipping, both orders,
+      all splits'
+    display: '0.00e+00'
+  top100_order_A_vs_B_holds:
+    value: false
+    fmt: null
+    label: 'top100: order_A_vs_B, R-0027 rule (log loss at floor 1e-15 unless named)'
+    display: 'False'
+  top100_order_B_vs_A_holds:
+    value: false
+    fmt: null
+    label: 'top100: order_B_vs_A, R-0027 rule (log loss at floor 1e-15 unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_order_A_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_order_A, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  top100_tabpfn35_vs_order_B_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_order_B, R-0027 rule (log loss at floor 1e-15 unless
+      named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_A_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_A_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_B_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_B_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_epicl_A_vs_tabpfn35_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_A_vs_tabpfn35_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_epicl_B_vs_tabpfn35_log_loss_1e-06_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_B_vs_tabpfn35_log_loss_1e-06, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_A_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_A_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_B_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_B_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_epicl_A_vs_tabpfn35_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_A_vs_tabpfn35_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_epicl_B_vs_tabpfn35_log_loss_1e-04_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_B_vs_tabpfn35_log_loss_1e-04, R-0027 rule (log loss at floor
+      1e-15 unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_A_ece_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_A_ece, R-0027 rule (log loss at floor 1e-15
+      unless named)'
+    display: 'False'
+  top100_tabpfn35_vs_epicl_B_ece_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_epicl_B_ece, R-0027 rule (log loss at floor 1e-15
+      unless named)'
+    display: 'False'
+  top100_epicl_A_vs_tabpfn35_ece_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_A_vs_tabpfn35_ece, R-0027 rule (log loss at floor 1e-15
+      unless named)'
+    display: 'False'
+  top100_epicl_B_vs_tabpfn35_ece_holds:
+    value: false
+    fmt: null
+    label: 'top100: epicl_B_vs_tabpfn35_ece, R-0027 rule (log loss at floor 1e-15
+      unless named)'
+    display: 'False'
+  top100_order_dependent:
+    value: false
+    fmt: null
+    label: 'top100: EpICL probabilities depend on the code order'
+    display: 'False'
+meta:
+  method: 'EpICL regression on the root-cause codes against a classifier.
+
+
+    Workstream L-D0, design fixed before the run in
+
+    anomalies_llrf_local/LLRF_SP2_design_L_D0_epicl_coding_20261206.md.
+
+    Data, splits and columns of investigate_tabular_fm.py (R-0027).
+
+
+    EpICL (epicl EpICLRegressor, defaults) is fit on the category code as
+
+    a number, in two code orders: A, the dataset''s column order; B, the
+
+    permutation default_rng(0).permutation(7) of A. Category probabilities
+
+    come from the predictive CDF F: P(k) = F(k + 0.5) - F(k - 0.5), the end
+
+    codes taking the tails. Reference: the TabPFN-3.5 classifier.
+
+    Configurations: main (all columns) and top 100 columns by RF
+
+    importance on the train fold. Metrics: log loss (primary), macro-F1,
+
+    Brier score; total variation distance between the two orders.
+
+
+    Rule of R-0027 on log loss (at least 9 of the 10 paired splits in one
+
+    direction and mean paired difference above the reference split std):
+
+    order A against order B (order dependence), each order against
+
+    TabPFN-3.5 (usefulness).
+
+
+    L-D0b (design LLRF_SP2_design_L_D0b_epicl_floors_20261207.md): the
+
+    true-category probability floored at 1e-15, 1e-6 and 1e-4 in the log
+
+    loss, counts of true-category probabilities at 0 and below 1e-6, ECE;
+
+    the rule on each floor and on ECE.'
+  categories:
+  - Seuil pick-up
+  - Coupure externe rapide
+  - Absence autorisation RF
+  - Seuil de vide
+  - Claquage ou quench cavité
+  - Dép seuil de sécurité RF
+  - Rég signal RF hors tolérance
+  orders:
+    A:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    B:
+    - 2
+    - 4
+    - 3
+    - 6
+    - 5
+    - 0
+    - 1
+  packages:
+    epicl: 0.1.0
+    torch: 2.14.1+cu126
+    tabpfn: 10.3.0
+    scikit-learn: 1.6.1
+    numpy: 1.26.4
+  device: NVIDIA A100-SXM4-80GB
+  summary:
+    main:
+      tests:
+        order_A_vs_B:
+          n_lower: 7
+          mean_diff: 0.0008968832272542943
+          ref_std: 0.08934611020527498
+          holds: false
+        order_B_vs_A:
+          n_lower: 3
+          mean_diff: -0.0008968832272542943
+          ref_std: 0.09221057155604398
+          holds: false
+        tabpfn35_vs_order_A:
+          n_lower: 9
+          mean_diff: 0.06221021098847418
+          ref_std: 0.09221057155604398
+          holds: false
+        tabpfn35_vs_order_B:
+          n_lower: 9
+          mean_diff: 0.06310709421572847
+          ref_std: 0.08934611020527498
+          holds: false
+        tabpfn35_vs_epicl_A_log_loss_1e-06:
+          n_lower: 7
+          mean_diff: 0.01054306801796648
+          ref_std: 0.04776664305668082
+          holds: false
+        tabpfn35_vs_epicl_B_log_loss_1e-06:
+          n_lower: 6
+          mean_diff: 0.007939197145291798
+          ref_std: 0.04676214285426474
+          holds: false
+        epicl_A_vs_tabpfn35_log_loss_1e-06:
+          n_lower: 3
+          mean_diff: -0.01054306801796648
+          ref_std: 0.030780029223626378
+          holds: false
+        epicl_B_vs_tabpfn35_log_loss_1e-06:
+          n_lower: 4
+          mean_diff: -0.007939197145291798
+          ref_std: 0.030780029223626378
+          holds: false
+        tabpfn35_vs_epicl_A_log_loss_1e-04:
+          n_lower: 4
+          mean_diff: -0.0045258515419746865
+          ref_std: 0.040031028771327026
+          holds: false
+        tabpfn35_vs_epicl_B_log_loss_1e-04:
+          n_lower: 4
+          mean_diff: -0.007376058133480712
+          ref_std: 0.03801708816616168
+          holds: false
+        epicl_A_vs_tabpfn35_log_loss_1e-04:
+          n_lower: 6
+          mean_diff: 0.0045258515419746865
+          ref_std: 0.030780029223626378
+          holds: false
+        epicl_B_vs_tabpfn35_log_loss_1e-04:
+          n_lower: 6
+          mean_diff: 0.007376058133480712
+          ref_std: 0.030780029223626378
+          holds: false
+        tabpfn35_vs_epicl_A_ece:
+          n_lower: 4
+          mean_diff: -0.002662129071546661
+          ref_std: 0.005494292760541872
+          holds: false
+        tabpfn35_vs_epicl_B_ece:
+          n_lower: 4
+          mean_diff: -0.0026221688086431115
+          ref_std: 0.0048383405510696335
+          holds: false
+        epicl_A_vs_tabpfn35_ece:
+          n_lower: 6
+          mean_diff: 0.002662129071546661
+          ref_std: 0.005919234696083575
+          holds: false
+        epicl_B_vs_tabpfn35_ece:
+          n_lower: 6
+          mean_diff: 0.0026221688086431115
+          ref_std: 0.005919234696083575
+          holds: false
+      tv_per_split:
+      - 0.012837004852407203
+      - 0.013687308888538407
+      - 0.016444930170600634
+      - 0.015745714554406143
+      - 0.012591449929347635
+      - 0.016025687582611945
+      - 0.01492773966723262
+      - 0.014665429972568159
+      - 0.013574048701763904
+      - 0.013540844732312127
+      epicl_min_probability_per_split:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    top100:
+      tests:
+        order_A_vs_B:
+          n_lower: 5
+          mean_diff: -0.0029277111501061536
+          ref_std: 0.11371143281396572
+          holds: false
+        order_B_vs_A:
+          n_lower: 5
+          mean_diff: 0.0029277111501061536
+          ref_std: 0.12098791847957703
+          holds: false
+        tabpfn35_vs_order_A:
+          n_lower: 8
+          mean_diff: 0.08705510363909771
+          ref_std: 0.12098791847957703
+          holds: false
+        tabpfn35_vs_order_B:
+          n_lower: 8
+          mean_diff: 0.08412739248899155
+          ref_std: 0.11371143281396572
+          holds: false
+        tabpfn35_vs_epicl_A_log_loss_1e-06:
+          n_lower: 7
+          mean_diff: 0.03363235939487863
+          ref_std: 0.06417336265963483
+          holds: false
+        tabpfn35_vs_epicl_B_log_loss_1e-06:
+          n_lower: 8
+          mean_diff: 0.024354967197001177
+          ref_std: 0.0569865512286665
+          holds: false
+        epicl_A_vs_tabpfn35_log_loss_1e-06:
+          n_lower: 3
+          mean_diff: -0.03363235939487863
+          ref_std: 0.03592561718479603
+          holds: false
+        epicl_B_vs_tabpfn35_log_loss_1e-06:
+          n_lower: 2
+          mean_diff: -0.024354967197001177
+          ref_std: 0.03592561718479603
+          holds: false
+        tabpfn35_vs_epicl_A_log_loss_1e-04:
+          n_lower: 6
+          mean_diff: 0.013827776843297428
+          ref_std: 0.05167943619386905
+          holds: false
+        tabpfn35_vs_epicl_B_log_loss_1e-04:
+          n_lower: 6
+          mean_diff: 0.008853399879338556
+          ref_std: 0.04608926046769232
+          holds: false
+        epicl_A_vs_tabpfn35_log_loss_1e-04:
+          n_lower: 4
+          mean_diff: -0.013827776843297428
+          ref_std: 0.03592561718479603
+          holds: false
+        epicl_B_vs_tabpfn35_log_loss_1e-04:
+          n_lower: 4
+          mean_diff: -0.008853399879338556
+          ref_std: 0.03592561718479603
+          holds: false
+        tabpfn35_vs_epicl_A_ece:
+          n_lower: 7
+          mean_diff: 0.0049416257740167325
+          ref_std: 0.008480959392876311
+          holds: false
+        tabpfn35_vs_epicl_B_ece:
+          n_lower: 5
+          mean_diff: 0.0018876129717508316
+          ref_std: 0.009068332720529636
+          holds: false
+        epicl_A_vs_tabpfn35_ece:
+          n_lower: 3
+          mean_diff: -0.0049416257740167325
+          ref_std: 0.004980383191933992
+          holds: false
+        epicl_B_vs_tabpfn35_ece:
+          n_lower: 5
+          mean_diff: -0.0018876129717508316
+          ref_std: 0.004980383191933992
+          holds: false
+      tv_per_split:
+      - 0.014597849781898332
+      - 0.015976735914786717
+      - 0.018904349942813158
+      - 0.01876536629423835
+      - 0.01618947089301469
+      - 0.018308608608412717
+      - 0.017636008376546
+      - 0.014703490047935718
+      - 0.016602706782020055
+      - 0.017122046729730656
+      epicl_min_probability_per_split:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  rows:
+  - model: tabpfn35
+    config: main
+    split: 0
+    log_loss: 0.1793352916929006
+    log_loss_1e-06: 0.1793352916929006
+    log_loss_1e-04: 0.1793352916929006
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.00040978705510497093
+    macro_f1: 0.8639159766522918
+    brier: 0.07534558382457386
+    ece: 0.012488639397586841
+  - model: epicl_A
+    config: main
+    split: 0
+    log_loss: 0.29602815628781537
+    log_loss_1e-06: 0.1966359940003026
+    log_loss_1e-04: 0.17454884682529978
+    n_true_zero: 2
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.9047585812094586
+    brier: 0.06456719849663195
+    ece: 0.014530233397332216
+  - model: epicl_B
+    config: main
+    split: 0
+    log_loss: 0.3007895805638555
+    log_loss_1e-06: 0.20139741827634278
+    log_loss_1e-04: 0.17149037172075218
+    n_true_zero: 2
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.8488919249190329
+    brier: 0.06840331596037447
+    ece: 0.021836481832285613
+  - model: tabpfn35
+    config: top100
+    split: 0
+    log_loss: 0.19767874000775051
+    log_loss_1e-06: 0.19767874000775051
+    log_loss_1e-04: 0.19767874000775051
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.00036891011404804885
+    macro_f1: 0.8639976246595876
+    brier: 0.08729080439917464
+    ece: 0.011673783727115325
+  - model: epicl_A
+    config: top100
+    split: 0
+    log_loss: 0.33116174718866254
+    log_loss_1e-06: 0.23176958490114974
+    log_loss_1e-04: 0.20084439289342168
+    n_true_zero: 0
+    n_true_tail: 2
+    min_true: 2.3237053831140626e-224
+    macro_f1: 0.909433204506546
+    brier: 0.0745274031440074
+    ece: 0.02340676125151593
+  - model: epicl_B
+    config: top100
+    split: 0
+    log_loss: 0.32280916953234673
+    log_loss_1e-06: 0.223417007244834
+    log_loss_1e-04: 0.20132986006983114
+    n_true_zero: 2
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.8696972453561613
+    brier: 0.07818227547149775
+    ece: 0.028814495404002303
+  - model: tabpfn35
+    config: main
+    split: 1
+    log_loss: 0.22241881256364784
+    log_loss_1e-06: 0.22241881256364784
+    log_loss_1e-04: 0.22241881256364784
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.00018001727585215122
+    macro_f1: 0.7804972925846523
+    brier: 0.08946970657406504
+    ece: 0.015215702479977628
+  - model: epicl_A
+    config: main
+    split: 1
+    log_loss: 0.41179675663483745
+    log_loss_1e-06: 0.2627085132035683
+    log_loss_1e-04: 0.22957779244106408
+    n_true_zero: 2
+    n_true_tail: 3
+    min_true: 0.0
+    macro_f1: 0.7845058065950653
+    brier: 0.08392955138231732
+    ece: 0.021617492257930835
+  - model: epicl_B
+    config: main
+    split: 1
+    log_loss: 0.42474457488369416
+    log_loss_1e-06: 0.27565633145242496
+    log_loss_1e-04: 0.24075941392030178
+    n_true_zero: 2
+    n_true_tail: 3
+    min_true: 0.0
+    macro_f1: 0.779569374703888
+    brier: 0.08812299987604724
+    ece: 0.025040347494031598
+  - model: tabpfn35
+    config: top100
+    split: 1
+    log_loss: 0.2384907495172646
+    log_loss_1e-06: 0.2384907495172646
+    log_loss_1e-04: 0.2384907495172646
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.00027327873976901174
+    macro_f1: 0.7810899243449654
+    brier: 0.10083882664787161
+    ece: 0.02055766756871915
+  - model: epicl_A
+    config: top100
+    split: 1
+    log_loss: 0.5118261894538377
+    log_loss_1e-06: 0.31304186487881225
+    log_loss_1e-04: 0.26886757052880655
+    n_true_zero: 2
+    n_true_tail: 4
+    min_true: 0.0
+    macro_f1: 0.7845712368930154
+    brier: 0.09437038206195819
+    ece: 0.038671438963734955
+  - model: epicl_B
+    config: top100
+    split: 1
+    log_loss: 0.5177913765938146
+    log_loss_1e-06: 0.3190070520187891
+    log_loss_1e-04: 0.2730323415385884
+    n_true_zero: 3
+    n_true_tail: 4
+    min_true: 0.0
+    macro_f1: 0.776829915787955
+    brier: 0.09350201432877209
+    ece: 0.03603038714300087
+  - model: tabpfn35
+    config: main
+    split: 2
+    log_loss: 0.14599533932649283
+    log_loss_1e-06: 0.14599533932649283
+    log_loss_1e-04: 0.14599533932649283
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.020569991320371628
+    macro_f1: 0.8855733263381659
+    brier: 0.07016761653279571
+    ece: 0.022048565623857493
+  - model: epicl_A
+    config: main
+    split: 2
+    log_loss: 0.18114607542564035
+    log_loss_1e-06: 0.17486755176180185
+    log_loss_1e-04: 0.15670123921240717
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 7.29380835836386e-08
+    macro_f1: 0.8841905520737595
+    brier: 0.06715443150822034
+    ece: 0.015709685759100867
+  - model: epicl_B
+    config: main
+    split: 2
+    log_loss: 0.1759234118874556
+    log_loss_1e-06: 0.17061643618336486
+    log_loss_1e-04: 0.15957286259586345
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.093710697563921e-07
+    macro_f1: 0.886138272019517
+    brier: 0.07452742733019127
+    ece: 0.016133148949709037
+  - model: tabpfn35
+    config: top100
+    split: 2
+    log_loss: 0.1588937354951968
+    log_loss_1e-06: 0.1588937354951968
+    log_loss_1e-04: 0.1588937354951968
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.008495638146996498
+    macro_f1: 0.8941966494663179
+    brier: 0.07825329633584785
+    ece: 0.02856524099263067
+  - model: epicl_A
+    config: top100
+    split: 2
+    log_loss: 0.22958421180954433
+    log_loss_1e-06: 0.22805565365280653
+    log_loss_1e-04: 0.19951614889227376
+    n_true_zero: 0
+    n_true_tail: 2
+    min_true: 5.863009552021751e-07
+    macro_f1: 0.8875159006499505
+    brier: 0.08087792973841101
+    ece: 0.03083889091863872
+  - model: epicl_B
+    config: top100
+    split: 2
+    log_loss: 0.2008612036498243
+    log_loss_1e-06: 0.2008612036498243
+    log_loss_1e-04: 0.19206727620076275
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 3.3173969378186285e-06
+    macro_f1: 0.8811864695738946
+    brier: 0.0870494941178263
+    ece: 0.01793696769002809
+  - model: tabpfn35
+    config: main
+    split: 3
+    log_loss: 0.15807921967540697
+    log_loss_1e-06: 0.15807921967540697
+    log_loss_1e-04: 0.15807921967540697
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0002615731209516525
+    macro_f1: 0.8196899522492069
+    brier: 0.07388581225366475
+    ece: 0.02844714124997459
+  - model: epicl_A
+    config: main
+    split: 3
+    log_loss: 0.19039284359913147
+    log_loss_1e-06: 0.1406967624553751
+    log_loss_1e-04: 0.12965318886787372
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 2.1416214031783513e-107
+    macro_f1: 0.914470262434824
+    brier: 0.06164030465141093
+    ece: 0.014512922970402653
+  - model: epicl_B
+    config: main
+    split: 3
+    log_loss: 0.19704182787794067
+    log_loss_1e-06: 0.14734574673418427
+    log_loss_1e-04: 0.13630217314668286
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 2.5779704184617052e-253
+    macro_f1: 0.9109461576192233
+    brier: 0.06259673595116996
+    ece: 0.017222046680440816
+  - model: tabpfn35
+    config: top100
+    split: 3
+    log_loss: 0.14662537574394907
+    log_loss_1e-06: 0.14662537574394907
+    log_loss_1e-04: 0.14662537574394907
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.000525875948369503
+    macro_f1: 0.8112188691112289
+    brier: 0.07186472642968329
+    ece: 0.015819488526534094
+  - model: epicl_A
+    config: top100
+    split: 3
+    log_loss: 0.1656475884846859
+    log_loss_1e-06: 0.14555689735868552
+    log_loss_1e-04: 0.1345133237711841
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 2.299110186015608e-10
+    macro_f1: 0.8819836217973486
+    brier: 0.0675669612585331
+    ece: 0.023572586087104
+  - model: epicl_B
+    config: top100
+    split: 3
+    log_loss: 0.19923699688213425
+    log_loss_1e-06: 0.14954091573837786
+    log_loss_1e-04: 0.13849734215087645
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.7539272037447715e-86
+    macro_f1: 0.8181167121323866
+    brier: 0.06690088580063729
+    ece: 0.02289400635457716
+  - model: tabpfn35
+    config: main
+    split: 4
+    log_loss: 0.1270864531748308
+    log_loss_1e-06: 0.1270864531748308
+    log_loss_1e-04: 0.1270864531748308
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.005998457316309214
+    macro_f1: 0.8105026984344395
+    brier: 0.0615286912711371
+    ece: 0.030584685236430022
+  - model: epicl_A
+    config: main
+    split: 4
+    log_loss: 0.10768795262754444
+    log_loss_1e-06: 0.10768795262754444
+    log_loss_1e-04: 0.10768795262754444
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.001704490320577401
+    macro_f1: 0.8694281475367239
+    brier: 0.05268602682820708
+    ece: 0.0220323801506122
+  - model: epicl_B
+    config: main
+    split: 4
+    log_loss: 0.10818271665330317
+    log_loss_1e-06: 0.10818271665330317
+    log_loss_1e-04: 0.10818271665330317
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.005193641209684019
+    macro_f1: 0.8690442695034841
+    brier: 0.056603679743084966
+    ece: 0.024356632081285214
+  - model: tabpfn35
+    config: top100
+    split: 4
+    log_loss: 0.12840010749258193
+    log_loss_1e-06: 0.12840010749258193
+    log_loss_1e-04: 0.12840010749258193
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.042882487177848816
+    macro_f1: 0.8089561319788379
+    brier: 0.06480687738400394
+    ece: 0.028196528017949696
+  - model: epicl_A
+    config: top100
+    split: 4
+    log_loss: 0.12044058142042427
+    log_loss_1e-06: 0.12044058142042427
+    log_loss_1e-04: 0.12044058142042427
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.005161257874210512
+    macro_f1: 0.8664706292099282
+    brier: 0.061214944552522146
+    ece: 0.010639971266373602
+  - model: epicl_B
+    config: top100
+    split: 4
+    log_loss: 0.12256284610044345
+    log_loss_1e-06: 0.12256284610044345
+    log_loss_1e-04: 0.12256284610044345
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.019421544126781876
+    macro_f1: 0.8077228090821196
+    brier: 0.06716847813987567
+    ece: 0.010527202974533783
+  - model: tabpfn35
+    config: main
+    split: 5
+    log_loss: 0.20729429738408559
+    log_loss_1e-06: 0.20729429738408559
+    log_loss_1e-04: 0.20729429738408559
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0003340056864544749
+    macro_f1: 0.7895837132927391
+    brier: 0.0954535482371864
+    ece: 0.018550112879247703
+  - model: epicl_A
+    config: main
+    split: 5
+    log_loss: 0.3489756588335091
+    log_loss_1e-06: 0.24958349654599635
+    log_loss_1e-04: 0.2274963493709935
+    n_true_zero: 1
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.7946212689916595
+    brier: 0.08365115773070547
+    ece: 0.028211914564236936
+  - model: epicl_B
+    config: main
+    split: 5
+    log_loss: 0.3129434817603289
+    log_loss_1e-06: 0.2135513194728161
+    log_loss_1e-04: 0.19146417229781326
+    n_true_zero: 2
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.7750098937394218
+    brier: 0.08405395745992925
+    ece: 0.02308842139664747
+  - model: tabpfn35
+    config: top100
+    split: 5
+    log_loss: 0.22866050471300148
+    log_loss_1e-06: 0.22866050471300148
+    log_loss_1e-04: 0.22866050471300148
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0006385159795172513
+    macro_f1: 0.7790895830435873
+    brier: 0.10888670332462985
+    ece: 0.016535862244004527
+  - model: epicl_A
+    config: top100
+    split: 5
+    log_loss: 0.43418168929566003
+    log_loss_1e-06: 0.32183502557714133
+    log_loss_1e-04: 0.2866653979061653
+    n_true_zero: 0
+    n_true_tail: 3
+    min_true: 1.0913580061852877e-248
+    macro_f1: 0.7806302996831326
+    brier: 0.10453086321355502
+    ece: 0.03386904940895314
+  - model: epicl_B
+    config: top100
+    split: 5
+    log_loss: 0.36250989468820743
+    log_loss_1e-06: 0.2631177324006947
+    log_loss_1e-04: 0.24103058522569187
+    n_true_zero: 2
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.7621874129137206
+    brier: 0.10512099456195473
+    ece: 0.036820018063882964
+  - model: tabpfn35
+    config: main
+    split: 6
+    log_loss: 0.17527066430460908
+    log_loss_1e-06: 0.17527066430460908
+    log_loss_1e-04: 0.17527066430460908
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.00035729046794585884
+    macro_f1: 0.8999185020265383
+    brier: 0.08551860454876666
+    ece: 0.020109288555255032
+  - model: epicl_A
+    config: main
+    split: 6
+    log_loss: 0.23538734519320034
+    log_loss_1e-06: 0.185691264049444
+    log_loss_1e-04: 0.17464769046194256
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 6.208330517905615e-91
+    macro_f1: 0.8983763282803416
+    brier: 0.08253032627776184
+    ece: 0.027475335108684364
+  - model: epicl_B
+    config: main
+    split: 6
+    log_loss: 0.23819744173007523
+    log_loss_1e-06: 0.1885013605863188
+    log_loss_1e-04: 0.1774577869988174
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.0801531284337906e-185
+    macro_f1: 0.8900092154425318
+    brier: 0.0869727627998739
+    ece: 0.022920612343437216
+  - model: tabpfn35
+    config: top100
+    split: 6
+    log_loss: 0.1833480542346052
+    log_loss_1e-06: 0.1833480542346052
+    log_loss_1e-04: 0.1833480542346052
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0004769928054884076
+    macro_f1: 0.9051248045195787
+    brier: 0.08841620290655774
+    ece: 0.022317745345387878
+  - model: epicl_A
+    config: top100
+    split: 6
+    log_loss: 0.2536231553165532
+    log_loss_1e-06: 0.20392707417279685
+    log_loss_1e-04: 0.18733856624907216
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.1135430876085106e-76
+    macro_f1: 0.791794386709016
+    brier: 0.09248341530368784
+    ece: 0.03523972130178521
+  - model: epicl_B
+    config: top100
+    split: 6
+    log_loss: 0.26824532904585385
+    log_loss_1e-06: 0.21854924790209745
+    log_loss_1e-04: 0.20665080135474476
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.3470044172228423e-305
+    macro_f1: 0.8472328310835066
+    brier: 0.09367016234854077
+    ece: 0.028629589003634607
+  - model: tabpfn35
+    config: main
+    split: 7
+    log_loss: 0.12412011799656074
+    log_loss_1e-06: 0.12412011799656074
+    log_loss_1e-04: 0.12412011799656074
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.013107996433973312
+    macro_f1: 0.863126486184253
+    brier: 0.05781312828741305
+    ece: 0.03060564613170759
+  - model: epicl_A
+    config: main
+    split: 7
+    log_loss: 0.14948799341923869
+    log_loss_1e-06: 0.14037937618014396
+    log_loss_1e-04: 0.12933580259264255
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 2.2408982664373363e-08
+    macro_f1: 0.9043742236396997
+    brier: 0.053580981431213814
+    ece: 0.025279374848102987
+  - model: epicl_B
+    config: main
+    split: 7
+    log_loss: 0.17501208520320416
+    log_loss_1e-06: 0.13747809656506352
+    log_loss_1e-04: 0.1264345229775621
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.5942802633617248e-13
+    macro_f1: 0.9342824417274617
+    brier: 0.052456763871777626
+    ece: 0.023389239263307444
+  - model: tabpfn35
+    config: top100
+    split: 7
+    log_loss: 0.13187428797064318
+    log_loss_1e-06: 0.13187428797064318
+    log_loss_1e-04: 0.13187428797064318
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.018794039264321327
+    macro_f1: 0.8557004738273859
+    brier: 0.0659230150514488
+    ece: 0.021149016112732413
+  - model: epicl_A
+    config: top100
+    split: 7
+    log_loss: 0.18351470090703176
+    log_loss_1e-06: 0.18351470090703176
+    log_loss_1e-04: 0.17634260133092267
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 1.310799646202005e-05
+    macro_f1: 0.8915936603803533
+    brier: 0.07233711755764237
+    ece: 0.02451983904380956
+  - model: epicl_B
+    config: top100
+    split: 7
+    log_loss: 0.17025535985776064
+    log_loss_1e-06: 0.16888408066293337
+    log_loss_1e-04: 0.15784050707543198
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 5.644951854844038e-07
+    macro_f1: 0.9179434723472782
+    brier: 0.07062519109186388
+    ece: 0.016145482460683
+  - model: tabpfn35
+    config: main
+    split: 8
+    log_loss: 0.14282009673824977
+    log_loss_1e-06: 0.14282009673824977
+    log_loss_1e-04: 0.14282009673824977
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.010343797504901886
+    macro_f1: 0.8981103907484139
+    brier: 0.06934391718731464
+    ece: 0.02446002432768297
+  - model: epicl_A
+    config: main
+    split: 8
+    log_loss: 0.14806806338167086
+    log_loss_1e-06: 0.1437445860170909
+    log_loss_1e-04: 0.13270101242958948
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 1.6482185400749073e-07
+    macro_f1: 0.9163295381079308
+    brier: 0.06275444406680263
+    ece: 0.019528607952805338
+  - model: epicl_B
+    config: main
+    split: 8
+    log_loss: 0.151662182360321
+    log_loss_1e-06: 0.13978498743574963
+    log_loss_1e-04: 0.12874141384824822
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 7.063671758622547e-09
+    macro_f1: 0.9031413764908013
+    brier: 0.06201374810373382
+    ece: 0.01874574193674123
+  - model: tabpfn35
+    config: top100
+    split: 8
+    log_loss: 0.1582726257793593
+    log_loss_1e-06: 0.1582726257793593
+    log_loss_1e-04: 0.1582726257793593
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.019286317750811577
+    macro_f1: 0.8736525076408084
+    brier: 0.07842094085294485
+    ece: 0.01947039966102986
+  - model: epicl_A
+    config: top100
+    split: 8
+    log_loss: 0.15359696027682213
+    log_loss_1e-06: 0.15359696027682213
+    log_loss_1e-04: 0.1512510818125907
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 3.75975491617695e-05
+    macro_f1: 0.8766377342419804
+    brier: 0.07186789680920982
+    ece: 0.0171418754363747
+  - model: epicl_B
+    config: top100
+    split: 8
+    log_loss: 0.14177227279387974
+    log_loss_1e-06: 0.14177227279387974
+    log_loss_1e-04: 0.14177227279387974
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.000448336666731608
+    macro_f1: 0.876961846964609
+    brier: 0.07078048144910265
+    ece: 0.012459905566179236
+  - model: tabpfn35
+    config: main
+    split: 9
+    log_loss: 0.1559890422907806
+    log_loss_1e-06: 0.1559890422907806
+    log_loss_1e-04: 0.1559890422907806
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0003356466186232865
+    macro_f1: 0.8945860525003188
+    brier: 0.06742183443383046
+    ece: 0.02492558298636976
+  - model: epicl_A
+    config: main
+    split: 9
+    log_loss: 0.19154059962971848
+    log_loss_1e-06: 0.14184451848596213
+    log_loss_1e-04: 0.1308009448984607
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 3.578657171205468e-57
+    macro_f1: 0.9239165550306954
+    brier: 0.05372008470004074
+    ece: 0.011916151143414617
+  - model: epicl_B
+    config: main
+    split: 9
+    log_loss: 0.1849829743846711
+    log_loss_1e-06: 0.1352868932409147
+    log_loss_1e-04: 0.12424331965341327
+    n_true_zero: 0
+    n_true_tail: 1
+    min_true: 2.3939802343813397e-78
+    macro_f1: 0.91562795844817
+    brier: 0.053007109742691155
+    ece: 0.008481028803772873
+  - model: tabpfn35
+    config: top100
+    split: 9
+    log_loss: 0.16827419989384804
+    log_loss_1e-06: 0.16827419989384804
+    log_loss_1e-04: 0.16827419989384804
+    n_true_zero: 0
+    n_true_tail: 0
+    min_true: 0.0007083312957547605
+    macro_f1: 0.8579490766962253
+    brier: 0.07759143566886563
+    ece: 0.022434116767750666
+  - model: epicl_A
+    config: top100
+    split: 9
+    log_loss: 0.22749259308595532
+    log_loss_1e-06: 0.17510363165131604
+    log_loss_1e-04: 0.15301648447631322
+    n_true_zero: 0
+    n_true_tail: 2
+    min_true: 1.4951230597008004e-52
+    macro_f1: 0.8993308870961533
+    brier: 0.0679353442620742
+    ece: 0.018235973025731773
+  - model: epicl_B
+    config: top100
+    split: 9
+    log_loss: 0.2757478565938507
+    log_loss_1e-06: 0.17635569430633796
+    log_loss_1e-04: 0.15426854713133514
+    n_true_zero: 1
+    n_true_tail: 2
+    min_true: 0.0
+    macro_f1: 0.8869357259068086
+    brier: 0.06831155586192367
+    ece: 0.015337924020840573

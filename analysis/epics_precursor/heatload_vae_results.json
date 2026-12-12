@@ -1,0 +1,2265 @@
+{
+ "Absence autorisation RF | ALL": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 264,
+  "n_normal": 571,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.6970625696545135,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      437,
+      134
+     ],
+     [
+      123,
+      141
+     ]
+    ],
+    "n_eval": 835
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.7283075943321127,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      459,
+      112
+     ],
+     [
+      123,
+      141
+     ]
+    ],
+    "n_eval": 835
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.6682322347821471,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      450,
+      121
+     ],
+     [
+      124,
+      140
+     ]
+    ],
+    "n_eval": 835
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7401289603566312,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      450,
+      121
+     ],
+     [
+      105,
+      159
+     ]
+    ],
+    "n_eval": 835
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA",
+  "status": "ok",
+  "n_fault": 151,
+  "n_normal": 341,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.6700005826260902,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      257,
+      84
+     ],
+     [
+      63,
+      88
+     ]
+    ],
+    "n_eval": 492
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6446175059719175,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      264,
+      77
+     ],
+     [
+      70,
+      81
+     ]
+    ],
+    "n_eval": 492
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.6739818609077314,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      266,
+      75
+     ],
+     [
+      61,
+      90
+     ]
+    ],
+    "n_eval": 492
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.6754384261327222,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      265,
+      76
+     ],
+     [
+      60,
+      91
+     ]
+    ],
+    "n_eval": 492
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 113,
+  "n_normal": 230,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7864563293574452,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      199,
+      31
+     ],
+     [
+      51,
+      62
+     ]
+    ],
+    "n_eval": 343
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8390534821085034,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      189,
+      41
+     ],
+     [
+      27,
+      86
+     ]
+    ],
+    "n_eval": 343
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5570604078491727,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      179,
+      51
+     ],
+     [
+      59,
+      54
+     ]
+    ],
+    "n_eval": 343
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7318199307425933,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      174,
+      56
+     ],
+     [
+      36,
+      77
+     ]
+    ],
+    "n_eval": 343
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA01": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA01",
+  "status": "ok",
+  "n_fault": 17,
+  "n_normal": 48,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.8272058823529411,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      35,
+      13
+     ],
+     [
+      5,
+      12
+     ]
+    ],
+    "n_eval": 65
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.7426470588235294,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      43,
+      5
+     ],
+     [
+      12,
+      5
+     ]
+    ],
+    "n_eval": 65
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.758578431372549,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      23,
+      25
+     ],
+     [
+      4,
+      13
+     ]
+    ],
+    "n_eval": 65
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7708333333333334,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      32,
+      16
+     ],
+     [
+      4,
+      13
+     ]
+    ],
+    "n_eval": 65
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA06": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA06",
+  "status": "ok",
+  "n_fault": 16,
+  "n_normal": 31,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7782258064516129,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      22,
+      9
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "n_eval": 47
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8125000000000001,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      21,
+      10
+     ],
+     [
+      2,
+      14
+     ]
+    ],
+    "n_eval": 47
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.7338709677419355,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      13,
+      18
+     ],
+     [
+      2,
+      14
+     ]
+    ],
+    "n_eval": 47
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7459677419354839,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      9,
+      22
+     ],
+     [
+      3,
+      13
+     ]
+    ],
+    "n_eval": 47
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA11": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA11",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 20,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.8944444444444445,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      10,
+      10
+     ],
+     [
+      3,
+      15
+     ]
+    ],
+    "n_eval": 38
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8555555555555556,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      10,
+      10
+     ],
+     [
+      1,
+      17
+     ]
+    ],
+    "n_eval": 38
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.8138888888888889,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      7,
+      13
+     ],
+     [
+      2,
+      16
+     ]
+    ],
+    "n_eval": 38
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7305555555555556,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      0,
+      20
+     ],
+     [
+      2,
+      16
+     ]
+    ],
+    "n_eval": 38
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB01": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 33,
+  "n_normal": 42,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5937950937950938,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      29,
+      13
+     ],
+     [
+      13,
+      20
+     ]
+    ],
+    "n_eval": 75
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6356421356421357,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      28,
+      14
+     ],
+     [
+      10,
+      23
+     ]
+    ],
+    "n_eval": 75
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.4393939393939394,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      24,
+      18
+     ],
+     [
+      23,
+      10
+     ]
+    ],
+    "n_eval": 75
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.461038961038961,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      27,
+      15
+     ],
+     [
+      18,
+      15
+     ]
+    ],
+    "n_eval": 75
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB02": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 24,
+  "n_normal": 43,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7955426356589147,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      33,
+      10
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8943798449612403,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      36,
+      7
+     ],
+     [
+      4,
+      20
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.7218992248062016,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      38,
+      5
+     ],
+     [
+      12,
+      12
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.8013565891472868,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      17,
+      26
+     ],
+     [
+      3,
+      21
+     ]
+    ],
+    "n_eval": 67
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB03": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB03",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 22,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7828282828282829,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      3
+     ],
+     [
+      6,
+      12
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8434343434343434,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      15,
+      7
+     ],
+     [
+      3,
+      15
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.8813131313131314,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      17,
+      5
+     ],
+     [
+      1,
+      17
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.9292929292929293,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      3
+     ],
+     [
+      2,
+      16
+     ]
+    ],
+    "n_eval": 40
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB04": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB04",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 25,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5777777777777778,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      6
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    "n_eval": 43
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.7466666666666667,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      15,
+      10
+     ],
+     [
+      5,
+      13
+     ]
+    ],
+    "n_eval": 43
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5044444444444445,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      12,
+      13
+     ],
+     [
+      14,
+      4
+     ]
+    ],
+    "n_eval": 43
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7977777777777778,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      6
+     ],
+     [
+      4,
+      14
+     ]
+    ],
+    "n_eval": 43
+   }
+  ]
+ },
+ "Claquage ou quench cavité | ALL": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 26,
+  "n_normal": 571,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5220261349858548,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      440,
+      131
+     ],
+     [
+      15,
+      11
+     ]
+    ],
+    "n_eval": 597
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6139700929543311,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      416,
+      155
+     ],
+     [
+      13,
+      13
+     ]
+    ],
+    "n_eval": 597
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5178499259059679,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      356,
+      215
+     ],
+     [
+      13,
+      13
+     ]
+    ],
+    "n_eval": 597
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.4464502222820962,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      364,
+      207
+     ],
+     [
+      21,
+      5
+     ]
+    ],
+    "n_eval": 597
+   }
+  ]
+ },
+ "Claquage ou quench cavité | CMB": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 19,
+  "n_normal": 230,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5022883295194508,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      196,
+      34
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    "n_eval": 249
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.520137299771167,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      197,
+      33
+     ],
+     [
+      14,
+      5
+     ]
+    ],
+    "n_eval": 249
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.4180778032036614,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      131,
+      99
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    "n_eval": 249
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.24759725400457666,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      194,
+      36
+     ],
+     [
+      18,
+      1
+     ]
+    ],
+    "n_eval": 249
+   }
+  ]
+ },
+ "Claquage ou quench cavité | CMB07": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "CMB07",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 33,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5535353535353535,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      22,
+      11
+     ],
+     [
+      8,
+      7
+     ]
+    ],
+    "n_eval": 48
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.7616161616161616,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      24,
+      9
+     ],
+     [
+      4,
+      11
+     ]
+    ],
+    "n_eval": 48
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5353535353535354,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      31
+     ],
+     [
+      3,
+      12
+     ]
+    ],
+    "n_eval": 48
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.36161616161616156,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      5,
+      28
+     ],
+     [
+      6,
+      9
+     ]
+    ],
+    "n_eval": 48
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | ALL": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 71,
+  "n_normal": 571,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.6792876347401396,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      291,
+      280
+     ],
+     [
+      20,
+      51
+     ]
+    ],
+    "n_eval": 642
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6321748353518659,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      230,
+      341
+     ],
+     [
+      19,
+      52
+     ]
+    ],
+    "n_eval": 642
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.702104042820848,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      188,
+      383
+     ],
+     [
+      21,
+      50
+     ]
+    ],
+    "n_eval": 642
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.5033176290668706,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      179,
+      392
+     ],
+     [
+      20,
+      51
+     ]
+    ],
+    "n_eval": 642
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 69,
+  "n_normal": 230,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.724700693131695,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      85,
+      145
+     ],
+     [
+      19,
+      50
+     ]
+    ],
+    "n_eval": 299
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.7360428481411467,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      98,
+      132
+     ],
+     [
+      19,
+      50
+     ]
+    ],
+    "n_eval": 299
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.6618147448015123,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      53,
+      177
+     ],
+     [
+      19,
+      50
+     ]
+    ],
+    "n_eval": 299
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.5521739130434782,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      62,
+      168
+     ],
+     [
+      18,
+      51
+     ]
+    ],
+    "n_eval": 299
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB01": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 19,
+  "n_normal": 42,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.1929824561403509,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      40
+     ],
+     [
+      6,
+      13
+     ]
+    ],
+    "n_eval": 61
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.3671679197994987,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      0,
+      42
+     ],
+     [
+      4,
+      15
+     ]
+    ],
+    "n_eval": 61
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.3759398496240602,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      40
+     ],
+     [
+      8,
+      11
+     ]
+    ],
+    "n_eval": 61
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.2280701754385965,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      40
+     ],
+     [
+      8,
+      11
+     ]
+    ],
+    "n_eval": 61
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB02": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 48,
+  "n_normal": 43,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 1.0,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      25,
+      18
+     ],
+     [
+      0,
+      48
+     ]
+    ],
+    "n_eval": 91
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 1.0,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      24
+     ],
+     [
+      0,
+      48
+     ]
+    ],
+    "n_eval": 91
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 1.0,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      18,
+      25
+     ],
+     [
+      0,
+      48
+     ]
+    ],
+    "n_eval": 91
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 1.0,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      11,
+      32
+     ],
+     [
+      0,
+      48
+     ]
+    ],
+    "n_eval": 91
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | ALL": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 474,
+  "n_normal": 571,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.6819518647424386,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      374,
+      197
+     ],
+     [
+      211,
+      263
+     ]
+    ],
+    "n_eval": 1045
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.5614511516548804,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      361,
+      210
+     ],
+     [
+      257,
+      217
+     ]
+    ],
+    "n_eval": 1045
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5495023166108759,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      335,
+      236
+     ],
+     [
+      240,
+      234
+     ]
+    ],
+    "n_eval": 1045
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.40729122791460687,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      155,
+      416
+     ],
+     [
+      222,
+      252
+     ]
+    ],
+    "n_eval": 1045
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA",
+  "status": "ok",
+  "n_fault": 205,
+  "n_normal": 341,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5903297332093556,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      174,
+      167
+     ],
+     [
+      65,
+      140
+     ]
+    ],
+    "n_eval": 546
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6574923109934911,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      221,
+      120
+     ],
+     [
+      83,
+      122
+     ]
+    ],
+    "n_eval": 546
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5905729203919605,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      202,
+      139
+     ],
+     [
+      84,
+      121
+     ]
+    ],
+    "n_eval": 546
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.528431442672198,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      168,
+      173
+     ],
+     [
+      63,
+      142
+     ]
+    ],
+    "n_eval": 546
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 269,
+  "n_normal": 230,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7349927266849846,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      142,
+      88
+     ],
+     [
+      62,
+      207
+     ]
+    ],
+    "n_eval": 499
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6078875060610959,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      107,
+      123
+     ],
+     [
+      71,
+      198
+     ]
+    ],
+    "n_eval": 499
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.42086633263294004,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      38,
+      192
+     ],
+     [
+      83,
+      186
+     ]
+    ],
+    "n_eval": 499
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.44546630030709555,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      24,
+      206
+     ],
+     [
+      45,
+      224
+     ]
+    ],
+    "n_eval": 499
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA01": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA01",
+  "status": "ok",
+  "n_fault": 22,
+  "n_normal": 48,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.3115530303030303,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      44,
+      4
+     ],
+     [
+      22,
+      0
+     ]
+    ],
+    "n_eval": 70
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.47537878787878785,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      46,
+      2
+     ],
+     [
+      21,
+      1
+     ]
+    ],
+    "n_eval": 70
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.6695075757575757,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      31,
+      17
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "n_eval": 70
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.28125,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      42,
+      6
+     ],
+     [
+      22,
+      0
+     ]
+    ],
+    "n_eval": 70
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA05": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA05",
+  "status": "ok",
+  "n_fault": 22,
+  "n_normal": 20,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.6227272727272728,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      14
+     ]
+    ],
+    "n_eval": 42
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.5477272727272727,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "n_eval": 42
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5409090909090909,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      16
+     ]
+    ],
+    "n_eval": 42
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.5886363636363636,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      6,
+      14
+     ],
+     [
+      8,
+      14
+     ]
+    ],
+    "n_eval": 42
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA09": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA09",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 11,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.3282828282828283,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      6,
+      5
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "n_eval": 29
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.43434343434343436,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      3,
+      8
+     ],
+     [
+      7,
+      11
+     ]
+    ],
+    "n_eval": 29
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.3434343434343435,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      3,
+      8
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "n_eval": 29
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.2828282828282828,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      3,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ],
+    "n_eval": 29
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA10": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA10",
+  "status": "ok",
+  "n_fault": 59,
+  "n_normal": 26,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.49478487614080835,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      24
+     ],
+     [
+      0,
+      59
+     ]
+    ],
+    "n_eval": 85
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.9028683181225555,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      24
+     ],
+     [
+      0,
+      59
+     ]
+    ],
+    "n_eval": 85
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.9784876140808345,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      15,
+      11
+     ],
+     [
+      1,
+      58
+     ]
+    ],
+    "n_eval": 85
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7307692307692308,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      0,
+      26
+     ],
+     [
+      0,
+      59
+     ]
+    ],
+    "n_eval": 85
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB01": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 135,
+  "n_normal": 42,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7222222222222222,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      25,
+      17
+     ],
+     [
+      38,
+      97
+     ]
+    ],
+    "n_eval": 177
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.6349206349206349,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      30,
+      12
+     ],
+     [
+      52,
+      83
+     ]
+    ],
+    "n_eval": 177
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.6396825396825396,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      16,
+      26
+     ],
+     [
+      40,
+      95
+     ]
+    ],
+    "n_eval": 177
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.47195767195767196,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      10,
+      32
+     ],
+     [
+      40,
+      95
+     ]
+    ],
+    "n_eval": 177
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB02": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 43,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.8139534883720929,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      32,
+      11
+     ],
+     [
+      3,
+      12
+     ]
+    ],
+    "n_eval": 58
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.8775193798449613,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      30,
+      13
+     ],
+     [
+      2,
+      13
+     ]
+    ],
+    "n_eval": 58
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.9782945736434108,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      27,
+      16
+     ],
+     [
+      0,
+      15
+     ]
+    ],
+    "n_eval": 58
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.8883720930232557,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      32,
+      11
+     ],
+     [
+      2,
+      13
+     ]
+    ],
+    "n_eval": 58
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB03": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB03",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 22,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.5328282828282829,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      10,
+      12
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.5227272727272727,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      13,
+      9
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.42424242424242425,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      13,
+      9
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "n_eval": 40
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.49747474747474746,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      13,
+      9
+     ],
+     [
+      5,
+      13
+     ]
+    ],
+    "n_eval": 40
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB04": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB04",
+  "status": "ok",
+  "n_fault": 29,
+  "n_normal": 25,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.7931034482758621,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      14,
+      11
+     ],
+     [
+      3,
+      26
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.5903448275862069,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      23
+     ],
+     [
+      3,
+      26
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.5048275862068966,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      2,
+      23
+     ],
+     [
+      5,
+      24
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.7641379310344828,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      15,
+      10
+     ],
+     [
+      7,
+      22
+     ]
+    ],
+    "n_eval": 54
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB05": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB05",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 34,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.292156862745098,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      19,
+      15
+     ],
+     [
+      9,
+      6
+     ]
+    ],
+    "n_eval": 49
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.2745098039215686,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      20,
+      14
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "n_eval": 49
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.33529411764705885,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      20,
+      14
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "n_eval": 49
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.2784313725490196,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      16,
+      18
+     ],
+     [
+      9,
+      6
+     ]
+    ],
+    "n_eval": 49
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB06": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB06",
+  "status": "ok",
+  "n_fault": 23,
+  "n_normal": 31,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.12482468443197758,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      24,
+      7
+     ],
+     [
+      23,
+      0
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.22580645161290325,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      20,
+      11
+     ],
+     [
+      23,
+      0
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.32398316970546986,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      29,
+      2
+     ],
+     [
+      23,
+      0
+     ]
+    ],
+    "n_eval": 54
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.31837307152875177,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      6,
+      25
+     ],
+     [
+      13,
+      10
+     ]
+    ],
+    "n_eval": 54
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB07": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB07",
+  "status": "ok",
+  "n_fault": 34,
+  "n_normal": 33,
+  "windows": [
+   {
+    "window": "-4h..-3h",
+    "auc": 0.679144385026738,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      18,
+      15
+     ],
+     [
+      10,
+      24
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-3h..-2h",
+    "auc": 0.661319073083779,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      16,
+      17
+     ],
+     [
+      6,
+      28
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-2h..-1h",
+    "auc": 0.44563279857397503,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      0,
+      33
+     ],
+     [
+      5,
+      29
+     ]
+    ],
+    "n_eval": 67
+   },
+   {
+    "window": "-1h..0h",
+    "auc": 0.3600713012477718,
+    "status": "ok",
+    "confusion_matrix": [
+     [
+      6,
+      27
+     ],
+     [
+      10,
+      24
+     ]
+    ],
+    "n_eval": 67
+   }
+  ]
+ }
+}

@@ -1,0 +1,506 @@
+phase: 09c_enhanced_subclass_discovery
+generated_at: '2026-12-03T22:58:58.423845+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_09c_enhanced_subclass_discovery.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710313'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_categories_analyzed:
+    value: 6
+    fmt: null
+    label: Fault categories with enough events (>=20) to cluster
+    display: '6'
+  n_categories_total:
+    value: 7
+    fmt: null
+    label: Total fault categories
+    display: '7'
+  pickup_threshold_best_k:
+    value: 2
+    fmt: null
+    label: 'Pickup threshold: best k (n=94)'
+    display: '2'
+  pickup_threshold_silhouette:
+    value: 0.0571888069678529
+    fmt: .3f
+    label: 'Pickup threshold: silhouette score'
+    display: '0.057'
+  rf_authorization_absent_best_k:
+    value: 2
+    fmt: null
+    label: 'RF authorization absent: best k (n=329)'
+    display: '2'
+  rf_authorization_absent_silhouette:
+    value: 0.11476991602474351
+    fmt: .3f
+    label: 'RF authorization absent: silhouette score'
+    display: '0.115'
+  vacuum_threshold_best_k:
+    value: 2
+    fmt: null
+    label: 'Vacuum threshold: best k (n=46)'
+    display: '2'
+  vacuum_threshold_silhouette:
+    value: 0.14007013106185337
+    fmt: .3f
+    label: 'Vacuum threshold: silhouette score'
+    display: '0.140'
+  cavity_quench_breakdown_best_k:
+    value: 2
+    fmt: null
+    label: 'Cavity quench/breakdown: best k (n=31)'
+    display: '2'
+  cavity_quench_breakdown_silhouette:
+    value: 0.10534154240175427
+    fmt: .3f
+    label: 'Cavity quench/breakdown: silhouette score'
+    display: '0.105'
+  rf_safety_threshold_exceeded_best_k:
+    value: 2
+    fmt: null
+    label: 'RF safety threshold exceeded: best k (n=86)'
+    display: '2'
+  rf_safety_threshold_exceeded_silhouette:
+    value: 0.3380887295487006
+    fmt: .3f
+    label: 'RF safety threshold exceeded: silhouette score'
+    display: '0.338'
+  pickup_threshold_minority_fraction:
+    value: 0.425531914893617
+    fmt: .0%
+    label: 'Pickup threshold: smallest cluster share, accepted split'
+    display: 43%
+  rf_authorization_absent_minority_fraction:
+    value: 0.22492401215805471
+    fmt: .0%
+    label: 'RF authorization absent: smallest cluster share, accepted split'
+    display: 22%
+  vacuum_threshold_minority_fraction:
+    value: 0.43478260869565216
+    fmt: .0%
+    label: 'Vacuum threshold: smallest cluster share, accepted split'
+    display: 43%
+  cavity_quench_breakdown_minority_fraction:
+    value: 0.16129032258064516
+    fmt: .0%
+    label: 'Cavity quench/breakdown: smallest cluster share, accepted split'
+    display: 16%
+  rf_safety_threshold_exceeded_minority_fraction:
+    value: 0.1744186046511628
+    fmt: .0%
+    label: 'RF safety threshold exceeded: smallest cluster share, accepted split'
+    display: 17%
+  rf_regulation_out_of_tolerance_unconstrained_k:
+    value: 2
+    fmt: null
+    label: 'RF regulation out of tolerance: unconstrained best k (Agglom-average-2)'
+    display: '2'
+  rf_regulation_out_of_tolerance_unconstrained_largest:
+    value: 789
+    fmt: null
+    label: 'RF regulation out of tolerance: largest cluster, unconstrained best'
+    display: '789'
+  rf_regulation_out_of_tolerance_unconstrained_smallest:
+    value: 1
+    fmt: null
+    label: 'RF regulation out of tolerance: smallest cluster, unconstrained best'
+    display: '1'
+  rf_regulation_out_of_tolerance_k2_kmeans_minority_n:
+    value: 103
+    fmt: null
+    label: 'RF regulation out of tolerance: k=2 KMeans-2 minority cluster size'
+    display: '103'
+  rf_regulation_out_of_tolerance_k2_kmeans_silhouette:
+    value: 0.21317436665245695
+    fmt: .2f
+    label: 'RF regulation out of tolerance: k=2 KMeans-2 silhouette'
+    display: '0.21'
+  rf_regulation_out_of_tolerance_k2_agglom_ward_minority_n:
+    value: 103
+    fmt: null
+    label: 'RF regulation out of tolerance: k=2 Agglom-ward-2 minority cluster size'
+    display: '103'
+  rf_regulation_out_of_tolerance_k2_agglom_ward_silhouette:
+    value: 0.21317436665245695
+    fmt: .2f
+    label: 'RF regulation out of tolerance: k=2 Agglom-ward-2 silhouette'
+    display: '0.21'
+  rf_regulation_out_of_tolerance_k2_agglom_complete_minority_n:
+    value: 16
+    fmt: null
+    label: 'RF regulation out of tolerance: k=2 Agglom-complete-2 minority cluster
+      size'
+    display: '16'
+  rf_regulation_out_of_tolerance_k2_agglom_complete_silhouette:
+    value: 0.22081836630636148
+    fmt: .2f
+    label: 'RF regulation out of tolerance: k=2 Agglom-complete-2 silhouette'
+    display: '0.22'
+  rf_regulation_out_of_tolerance_k2_agglom_average_minority_n:
+    value: 1
+    fmt: null
+    label: 'RF regulation out of tolerance: k=2 Agglom-average-2 minority cluster
+      size'
+    display: '1'
+  rf_regulation_out_of_tolerance_k2_agglom_average_silhouette:
+    value: 0.22899243802941263
+    fmt: .2f
+    label: 'RF regulation out of tolerance: k=2 Agglom-average-2 silhouette'
+    display: '0.23'
+  rf_regulation_out_of_tolerance_k2_gmm_minority_n:
+    value: 104
+    fmt: null
+    label: 'RF regulation out of tolerance: k=2 GMM-2 minority cluster size'
+    display: '104'
+  rf_regulation_out_of_tolerance_k2_gmm_silhouette:
+    value: 0.10432457352598647
+    fmt: .2f
+    label: 'RF regulation out of tolerance: k=2 GMM-2 silhouette'
+    display: '0.10'
+  rf_regulation_out_of_tolerance_k2_max_pairwise_ari:
+    value: 1.0
+    fmt: .2f
+    label: 'RF regulation out of tolerance: highest adjusted Rand index between two
+      k=2 methods'
+    display: '1.00'
+  minority_fraction_min:
+    value: 0.16129032258064516
+    fmt: .0%
+    label: Smallest cluster share over accepted splits, minimum
+    display: 16%
+  minority_fraction_max:
+    value: 0.43478260869565216
+    fmt: .0%
+    label: Smallest cluster share over accepted splits, maximum
+    display: 43%
+meta:
+  excluded_categories_note: Fast external cutoff (11 events) excluded from per-fault
+    clustering (minimum 20 events required); this reflects data scarcity, not an absence
+    of substructure.
+  no_valid_clustering_note: 'Categories with >=20 events where every clustering method
+    still returned no usable result: RF regulation out of tolerance.'
+  per_category_table:
+  - Fault Type: Pickup threshold
+    Samples: 94
+    Best Method: GMM-2
+    Best K: 2.0
+    Silhouette: 0.0571888069678529
+  - Fault Type: RF authorization absent
+    Samples: 329
+    Best Method: Agglom-ward-2
+    Best K: 2.0
+    Silhouette: 0.11476991602474351
+  - Fault Type: Vacuum threshold
+    Samples: 46
+    Best Method: KMeans-2
+    Best K: 2.0
+    Silhouette: 0.14007013106185337
+  - Fault Type: Cavity quench/breakdown
+    Samples: 31
+    Best Method: GMM-2
+    Best K: 2.0
+    Silhouette: 0.10534154240175427
+  - Fault Type: RF safety threshold exceeded
+    Samples: 86
+    Best Method: KMeans-2
+    Best K: 2.0
+    Silhouette: 0.3380887295487006
+  - Fault Type: RF regulation out of tolerance
+    Samples: 790
+    Best Method: null
+    Best K: .nan
+    Silhouette: .nan
+  search:
+    Pickup threshold:
+      unconstrained_best:
+        method: Agglom-complete-2
+        k: 2
+        silhouette: 0.3103250691367005
+        sizes: &id001
+        - 89
+        - 5
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.22456611350565472
+        min_fraction: 0.14893617021276595
+        sizes:
+        - 80
+        - 14
+      - method: Agglom-ward-2
+        silhouette: 0.22456611350565472
+        min_fraction: 0.14893617021276595
+        sizes:
+        - 80
+        - 14
+      - method: Agglom-complete-2
+        silhouette: 0.3103250691367005
+        min_fraction: 0.05319148936170213
+        sizes: *id001
+      - method: Agglom-average-2
+        silhouette: 0.3103250691367005
+        min_fraction: 0.05319148936170213
+        sizes:
+        - 89
+        - 5
+      - method: GMM-2
+        silhouette: 0.0571888069678529
+        min_fraction: 0.425531914893617
+        sizes:
+        - 54
+        - 40
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 1.0
+        KMeans-2|Agglom-complete-2: 0.4278027281835582
+        KMeans-2|Agglom-average-2: 0.4278027281835582
+        KMeans-2|GMM-2: 0.006013593753948
+        Agglom-ward-2|Agglom-complete-2: 0.4278027281835582
+        Agglom-ward-2|Agglom-average-2: 0.4278027281835582
+        Agglom-ward-2|GMM-2: 0.006013593753948
+        Agglom-complete-2|Agglom-average-2: 1.0
+        Agglom-complete-2|GMM-2: -0.018385353846739057
+        Agglom-average-2|GMM-2: -0.018385353846739057
+    RF authorization absent:
+      unconstrained_best:
+        method: Agglom-average-2
+        k: 2
+        silhouette: 0.25658784326270995
+        sizes: &id002
+        - 327
+        - 2
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.11370460147113394
+        min_fraction: 0.22796352583586627
+        sizes:
+        - 254
+        - 75
+      - method: Agglom-ward-2
+        silhouette: 0.11476991602474351
+        min_fraction: 0.22492401215805471
+        sizes:
+        - 255
+        - 74
+      - method: Agglom-complete-2
+        silhouette: 0.14240481073550657
+        min_fraction: 0.1458966565349544
+        sizes:
+        - 281
+        - 48
+      - method: Agglom-average-2
+        silhouette: 0.25658784326270995
+        min_fraction: 0.0060790273556231
+        sizes: *id002
+      - method: GMM-2
+        silhouette: 0.1682793132509195
+        min_fraction: 0.060790273556231005
+        sizes:
+        - 309
+        - 20
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 0.9866641239116242
+        KMeans-2|Agglom-complete-2: -0.08587464608419312
+        KMeans-2|Agglom-average-2: 0.028800794840747407
+        KMeans-2|GMM-2: -0.06536383809209431
+        Agglom-ward-2|Agglom-complete-2: -0.08612486587204096
+        Agglom-ward-2|Agglom-average-2: 0.029504751347090435
+        Agglom-ward-2|GMM-2: -0.06574192351939609
+        Agglom-complete-2|Agglom-average-2: 0.05769256919240867
+        Agglom-complete-2|GMM-2: 0.491622418679606
+        Agglom-average-2|GMM-2: -0.010444864912718154
+    Vacuum threshold:
+      unconstrained_best:
+        method: Agglom-complete-2
+        k: 2
+        silhouette: 0.19233943245864488
+        sizes: &id003
+        - 41
+        - 5
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.14007013106185337
+        min_fraction: 0.43478260869565216
+        sizes:
+        - 26
+        - 20
+      - method: Agglom-ward-2
+        silhouette: 0.13248841570384873
+        min_fraction: 0.5
+        sizes:
+        - 23
+        - 23
+      - method: Agglom-complete-2
+        silhouette: 0.19233943245864488
+        min_fraction: 0.10869565217391304
+        sizes: *id003
+      - method: Agglom-average-2
+        silhouette: 0.19233943245864488
+        min_fraction: 0.10869565217391304
+        sizes:
+        - 41
+        - 5
+      - method: GMM-2
+        silhouette: 0.13857764889167248
+        min_fraction: 0.391304347826087
+        sizes:
+        - 28
+        - 18
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 0.7506978741679192
+        KMeans-2|Agglom-complete-2: 0.10406292176664961
+        KMeans-2|Agglom-average-2: 0.10406292176664961
+        KMeans-2|GMM-2: 0.8299731182795699
+        Agglom-ward-2|Agglom-complete-2: 0.03898305084745763
+        Agglom-ward-2|Agglom-average-2: 0.03898305084745763
+        Agglom-ward-2|GMM-2: 0.6040942448821939
+        Agglom-complete-2|Agglom-average-2: 1.0
+        Agglom-complete-2|GMM-2: 0.15774647887323945
+        Agglom-average-2|GMM-2: 0.15774647887323945
+    Cavity quench/breakdown:
+      unconstrained_best:
+        method: KMeans-2
+        k: 2
+        silhouette: 0.1971018876461463
+        sizes: &id004
+        - 28
+        - 3
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.1971018876461463
+        min_fraction: 0.0967741935483871
+        sizes: *id004
+      - method: Agglom-ward-2
+        silhouette: 0.1971018876461463
+        min_fraction: 0.0967741935483871
+        sizes:
+        - 28
+        - 3
+      - method: Agglom-complete-2
+        silhouette: 0.1971018876461463
+        min_fraction: 0.0967741935483871
+        sizes:
+        - 28
+        - 3
+      - method: Agglom-average-2
+        silhouette: 0.1971018876461463
+        min_fraction: 0.0967741935483871
+        sizes:
+        - 28
+        - 3
+      - method: GMM-2
+        silhouette: 0.10534154240175427
+        min_fraction: 0.16129032258064516
+        sizes:
+        - 26
+        - 5
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 1.0
+        KMeans-2|Agglom-complete-2: 1.0
+        KMeans-2|Agglom-average-2: 1.0
+        KMeans-2|GMM-2: 0.10196987253765932
+        Agglom-ward-2|Agglom-complete-2: 1.0
+        Agglom-ward-2|Agglom-average-2: 1.0
+        Agglom-ward-2|GMM-2: 0.10196987253765932
+        Agglom-complete-2|Agglom-average-2: 1.0
+        Agglom-complete-2|GMM-2: 0.10196987253765932
+        Agglom-average-2|GMM-2: 0.10196987253765932
+    RF safety threshold exceeded:
+      unconstrained_best:
+        method: KMeans-2
+        k: 2
+        silhouette: 0.3380887295487006
+        sizes: &id005
+        - 71
+        - 15
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.3380887295487006
+        min_fraction: 0.1744186046511628
+        sizes: *id005
+      - method: Agglom-ward-2
+        silhouette: 0.3380887295487006
+        min_fraction: 0.1744186046511628
+        sizes:
+        - 71
+        - 15
+      - method: Agglom-complete-2
+        silhouette: 0.3236501283680397
+        min_fraction: 0.09302325581395349
+        sizes:
+        - 78
+        - 8
+      - method: Agglom-average-2
+        silhouette: 0.3380887295487006
+        min_fraction: 0.1744186046511628
+        sizes:
+        - 71
+        - 15
+      - method: GMM-2
+        silhouette: -0.009499630312062133
+        min_fraction: 0.06976744186046512
+        sizes:
+        - 80
+        - 6
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 1.0
+        KMeans-2|Agglom-complete-2: 0.5827535132401286
+        KMeans-2|Agglom-average-2: 1.0
+        KMeans-2|GMM-2: -0.07881805355086684
+        Agglom-ward-2|Agglom-complete-2: 0.5827535132401286
+        Agglom-ward-2|Agglom-average-2: 1.0
+        Agglom-ward-2|GMM-2: -0.07881805355086684
+        Agglom-complete-2|Agglom-average-2: 0.5827535132401286
+        Agglom-complete-2|GMM-2: -0.07222183418313892
+        Agglom-average-2|GMM-2: -0.07881805355086684
+    RF regulation out of tolerance:
+      unconstrained_best:
+        method: Agglom-average-2
+        k: 2
+        silhouette: 0.22899243802941263
+        sizes: &id006
+        - 789
+        - 1
+      k2_candidates:
+      - method: KMeans-2
+        silhouette: 0.21317436665245695
+        min_fraction: 0.13037974683544304
+        sizes:
+        - 687
+        - 103
+      - method: Agglom-ward-2
+        silhouette: 0.21317436665245695
+        min_fraction: 0.13037974683544304
+        sizes:
+        - 687
+        - 103
+      - method: Agglom-complete-2
+        silhouette: 0.22081836630636148
+        min_fraction: 0.020253164556962026
+        sizes:
+        - 774
+        - 16
+      - method: Agglom-average-2
+        silhouette: 0.22899243802941263
+        min_fraction: 0.0012658227848101266
+        sizes: *id006
+      - method: GMM-2
+        silhouette: 0.10432457352598647
+        min_fraction: 0.13164556962025317
+        sizes:
+        - 686
+        - 104
+      k2_pairwise_ari:
+        KMeans-2|Agglom-ward-2: 1.0
+        KMeans-2|Agglom-complete-2: 0.2110441372997994
+        KMeans-2|Agglom-average-2: -0.0021390626871395364
+        KMeans-2|GMM-2: -0.10002193640310889
+        Agglom-ward-2|Agglom-complete-2: 0.2110441372997994
+        Agglom-ward-2|Agglom-average-2: -0.0021390626871395364
+        Agglom-ward-2|GMM-2: -0.10002193640310889
+        Agglom-complete-2|Agglom-average-2: -0.0023419606234697746
+        Agglom-complete-2|GMM-2: -0.030001821112047373
+        Agglom-average-2|GMM-2: -0.0021350379774536347

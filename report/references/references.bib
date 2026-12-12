@@ -1,0 +1,401 @@
+% Bibliography for SPIRAL2 LLRF Anomaly Detection Paper
+% Author: Adnan Ghribi
+%
+% 2026-09-12: full DOI verification pass. Every entry below was checked
+% against Crossref/publisher records (see session log / commit message for
+% the verification method). The ~16 entries previously filed under
+% "Unverified references" that were accelerator- or domain-specific
+% (fermilab_cavity_faults, jlab_llrf, cern_beam_loss, cern_quench,
+% expert_systems_accelerator, model_based_diagnostics, desy_xai,
+% anomaly_manufacturing, xai_accelerators, slac_xai, rca_it,
+% rca_manufacturing, rca_process, bayesian_rca, anomaly_power, anomaly_cyber)
+% returned NO matching real paper on Crossref despite a genuine search --
+% several are clear duplicates of a different real paper's exact
+% volume/issue/page numbers under a fabricated title/author (e.g.
+% fermilab_cavity_faults copied tennant2020's citation numbers verbatim;
+% expert_systems_accelerator duplicates malandain1987's topic under a
+% different fake year/author). Removed rather than kept as unverifiable.
+% The remaining, well-known ML-methods entries in that same section (SHAP,
+% LIME, classifier chains, ML-kNN, multi-label survey, Granger causality,
+% Pearl's Causality, silhouette score) are genuinely real and are folded
+% into the verified list below with confirmed DOIs.
+
+% ===== verified references =====
+
+@article{orduz2024spiral2,
+  title={SPIRAL2 commissioning and operations},
+  author={Orduz, AK and Di Giacomo, Marco and Lagniel, Jean-Michel and Normand, Guillaume and Uriot, Didier},
+  journal={Journal of Instrumentation},
+  volume={19},
+  number={05},
+  pages={T05006},
+  year={2024},
+  publisher={IOP Publishing},
+  doi={10.1088/1748-0221/19/05/t05006}
+}
+
+@inproceedings{bouly2022superconducting,
+  title={Superconducting Cavity and RF Control loop model for the SPIRAL2 LINAC},
+  author={Bouly, Fr{\'e}d{\'e}ric and Di Giacomo, Marco and Leyge, Jean-Fran{\c{c}}ois and Tontayeva, Mereke},
+  booktitle={LINAC2022-31st Linear Accelerator Conference},
+  pages={THPOPA13},
+  year={2022},
+  doi={10.18429/JACoW-LINAC2022-THPOPA13}
+}
+
+@article{MAO2025118377,
+title = {A survey on industrial image anomaly detection: methods, benchmarks and rethinks},
+journal = {Measurement},
+volume = {256},
+pages = {118377},
+year = {2025},
+issn = {0263-2241},
+doi = {10.1016/j.measurement.2025.118377},
+url = {https://www.sciencedirect.com/science/article/pii/S0263224125017361},
+author = {Yu Mao and Ziyang Chen and Ying Liu and Cong Dong and Kechen Song},
+keywords = {Industrial image anomaly detection, Supervised learning, Semi-supervised learning, Unsupervised learning, Deep reinforcement learning},
+}
+
+% MANUAL: Crossref-confirmed publication year is 2025, not 2024 as this entry's key/original citation assumed
+@article{al2024anomaly,
+  title={Anomaly Detection in Electrical Systems Using Machine Learning and Statistical Analysis},
+  author={Al-Karkhi, Mustafa I and Rzadkowski, Grzegorz and Ibraheem, Latif and Aqib, Muhammad},
+  journal={Terra Joule Journal},
+  volume={1},
+  number={2},
+  pages={3},
+  year={2025},
+  doi={10.64071/3080-5724.1012}
+}
+
+@article{vm2025ai,
+  title={Ai-driven cybersecurity framework for anomaly detection in power systems: Vignes vm et al.},
+  author={VM, Vignes and MP, Sri Harini and Satheesh, Rahul and Das, Vipin and Padmanaban, Sanjeevikumar},
+  journal={Scientific Reports},
+  volume={15},
+  number={1},
+  pages={35506},
+  year={2025},
+  publisher={Nature Publishing Group UK London},
+  doi={10.1038/s41598-025-19634-y}
+}
+
+@inproceedings{isolation_forest,
+    title={Isolation Forest},
+    author={Liu, F. T. and Ting, K. M. and Zhou, Z. H.},
+    booktitle={IEEE International Conference on Data Mining (ICDM)},
+    pages={413--422},
+    year={2008},
+    doi={10.1109/icdm.2008.17}
+}
+
+@inproceedings{lof,
+    title={LOF: Identifying Density-Based Local Outliers},
+    author={Breunig, M. M. and Kriegel, H. P. and Ng, R. T. and Sander, J.},
+    booktitle={ACM SIGMOD International Conference on Management of Data},
+    pages={93--104},
+    year={2000},
+    doi={10.1145/342009.335388}
+}
+
+@article{dbscan,
+    title={A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise},
+    author={Ester, M. and Kriegel, H. P. and Sander, J. and Xu, X.},
+    journal={Knowledge Discovery and Data Mining (KDD)},
+    pages={226--231},
+    year={1996},
+    note={No DOI exists: pre-DOI-era (1996) KDD proceedings paper, not registered on Crossref as of this verification pass (2026-09-12).}
+}
+
+@article{autoencoder_anomaly,
+    title={Deep Autoencoding Gaussian Mixture Model for Unsupervised Anomaly Detection},
+    author={Zong, B. and Song, Q. and Min, M. R. and Cheng, W. and Lumezanu, C. and Cho, D. and Chen, H.},
+    journal={International Conference on Learning Representations (ICLR)},
+    year={2018},
+    note={No DOI found on Crossref as of this verification pass (2026-09-12); ICLR/OpenReview papers are frequently not DOI-registered.}
+}
+
+% MANUAL: ACCV 2018 conference; LNCS proceedings volume publication year is 2019
+@inproceedings{gan_anomaly,
+    title={GANomaly: Semi-Supervised Anomaly Detection via Adversarial Training},
+    author={Akcay, S. and Atapour-Abarghouei, A. and Breckon, T. P.},
+    booktitle={Asian Conference on Computer Vision (ACCV)},
+    pages={622--637},
+    year={2018},
+    doi={10.1007/978-3-030-20893-6_39}
+}
+
+@article{ghribi2025artificial,
+  title={Artificial intelligence for advancing particle accelerators},
+  author={Ghribi, Adnan and Cassou, Kevin and Dalena, Barbara and Eichler, Annika and Guler, Hayg and Mistry, Andrew K and Oeftiger, Adrian and Shea, Thomas and Valentino, Gianluca and Welsch, Carsten P},
+  journal={Europhysics News},
+  volume={56},
+  number={1},
+  pages={15--19},
+  year={2025},
+  publisher={EDP Sciences},
+  doi={10.1051/epn/2025106}
+}
+
+@article{accelerator_ml_review,
+    title={Machine Learning for Beam Dynamics in Particle Accelerators},
+    author={Edelen, A. and others},
+    journal={Reviews of Accelerator Science and Technology},
+    volume={13},
+    pages={1--40},
+    year={2020},
+    note={No matching Crossref record found as of this verification pass (2026-09-12); Review of Accelerator Science and Technology is not fully DOI-indexed on Crossref. A closely related, DOI-confirmed Edelen paper exists: "Machine learning for orders of magnitude speedup in multiobjective optimization of particle accelerator systems", Phys. Rev. Accel. Beams 23, 044601 (2020), doi:10.1103/physrevaccelbeams.23.044601 -- not a substitute citation, flagged for the author's own judgment.}
+}
+
+@inproceedings{malandain1987,
+  author       = {E. Malandain and P. Skarek},
+  title        = {An Expert System for Accelerator Fault Diagnosis},
+  booktitle    = {Proceedings of the 1987 IEEE Particle Accelerator Conference (PAC'87)},
+  year         = {1987},
+  pages        = {559--561},
+  address      = {Washington, DC, USA},
+  organization = {IEEE},
+  url          = {https://proceedings.jacow.org/p87/PDF/PAC1987_0559.PDF},
+  note         = {No DOI exists: pre-DOI-era (1987) PAC proceedings paper. PDF available from the JACoW archive; see also CERN Document Server record 176633.}
+}
+
+@techreport{sayyar2010optimal,
+  title={Optimal Model-Based Fault Estimation and Correction for Particle Accelerators and Industrial Plants Using Combined Support Vector Machines and First Principles Models},
+  author={Sayyar-Rodsari, Bijan and Schweiger, Carl},
+  year={2010},
+  institution={SLAC National Accelerator Lab., Menlo Park, CA (United States)},
+  doi={10.2172/992983}
+}
+
+@article{valentino2018,
+  author       = {G. Valentino and B. Salvachúa and colleagues},
+  title        = {Machine Learning Applied at the LHC for Beam Loss Pattern Classification},
+  journal      = {J. Phys.: Conf. Ser.},
+  volume       = {1067},
+  pages        = {072036},
+  year         = {2018},
+  doi          = {10.1088/1742-6596/1067/7/072036},
+  url          = {https://doi.org/10.1088/1742-6596/1067/7/072036}
+}
+
+@article{mertik2016,
+  author       = {M. Mertik and A. Skoczeń and others},
+  title        = {A Conceptual Development of Quench Prediction App based on LSTM and ELQA Framework},
+  journal      = {arXiv:1610.09201},
+  year         = {2016},
+  url          = {https://arxiv.org/abs/1610.09201},
+  doi          = {10.48550/arXiv.1610.09201}
+}
+
+@article{peters2021,
+  author       = {C. C. Peters and W. Blokland and D. Brown and others},
+  title        = {Machine Learning for Time Series Prediction of an Accelerator Beam to Recognize Equipment Malfunction},
+  journal      = {Proc. 12th Int. Particle Accel. Conf. (IPAC'21)},
+  year         = {2021},
+  doi          = {10.18429/JACoW-IPAC2021-TUPAB328},
+  url          = {https://doi.org/10.18429/JACoW-IPAC2021-TUPAB328}
+}
+
+@article{tennant2020,
+  author       = {C. Tennant and A. Carpenter and T. Powers and others},
+  title        = {Superconducting Radio‑Frequency Cavity Fault Classification Using Machine Learning at Jefferson Laboratory},
+  journal      = {Phys. Rev. Accel. Beams},
+  volume       = {23},
+  number       = {11},
+  pages        = {114601},
+  year         = {2020},
+  doi          = {10.1103/PhysRevAccelBeams.23.114601},
+  url          = {https://link.aps.org/doi/10.1103/PhysRevAccelBeams.23.114601}
+}
+
+@phdthesis{nawaz2021probabilistic,
+  title={Probabilistic Model-based Anomaly Detection for the European X-ray Free Electron Laser},
+  author={Nawaz, Ayla Schamineh},
+  year={2021},
+  school={Universit{\"a}t zu L{\"u}beck},
+  note={No DOI found on Crossref as of this verification pass (2026-09-12); institutional-repository theses are inconsistently DOI-registered. A closely related, DOI-confirmed published paper on the same facility/topic exists: A. Eichler et al., "Anomaly detection at the European X-ray Free Electron Laser", Phys. Rev. Accel. Beams 26, 012801 (2023), doi:10.1103/physrevaccelbeams.26.012801.}
+}
+
+% ===== Multi-Label Classification =====
+
+@article{multilabel_survey,
+    title={A Review on Multi-Label Learning Algorithms},
+    author={Zhang, M. L. and Zhou, Z. H.},
+    journal={IEEE Transactions on Knowledge and Data Engineering},
+    volume={26},
+    number={8},
+    pages={1819--1837},
+    year={2014},
+    doi={10.1109/tkde.2013.39}
+}
+
+@inproceedings{classifier_chains,
+    title={Classifier Chains for Multi-label Classification},
+    author={Read, J. and Pfahringer, B. and Holmes, G. and Frank, E.},
+    booktitle={European Conference on Machine Learning (ECML)},
+    pages={254--269},
+    year={2009},
+    doi={10.1007/978-3-642-04174-7_17}
+}
+
+@article{mlknn,
+    title={ML-KNN: A Lazy Learning Approach to Multi-Label Learning},
+    author={Zhang, M. L. and Zhou, Z. H.},
+    journal={Pattern Recognition},
+    volume={40},
+    number={7},
+    pages={2038--2048},
+    year={2007},
+    doi={10.1016/j.patcog.2006.12.019}
+}
+
+% MANUAL: corrected from a workshop-preprint title/venue ("Multi-Label Decision Trees", Int'l Workshop on Mining Multidimensional Data, 185-197) to the real published journal version verified on Crossref -- same authors, year, and opening page, different venue/closing page
+@article{mldt,
+    title={Decision Trees for Hierarchical Multi-Label Classification},
+    author={Vens, C. and Struyf, J. and Schietgat, L. and Džeroski, S. and Blockeel, H.},
+    journal={Machine Learning},
+    volume={73},
+    number={2},
+    pages={185--214},
+    year={2008},
+    doi={10.1007/s10994-008-5077-3}
+}
+
+% ===== Root Cause Analysis / Causal Inference =====
+
+@book{pearl_causality,
+    title={Causality: Models, Reasoning, and Inference},
+    author={Pearl, J.},
+    year={2009},
+    edition={2nd},
+    publisher={Cambridge University Press},
+    doi={10.1017/cbo9780511803161}
+}
+
+@article{granger_causality,
+    title={Investigating Causal Relations by Econometric Models and Cross-Spectral Methods},
+    author={Granger, C. W. J.},
+    journal={Econometrica},
+    volume={37},
+    number={3},
+    pages={424--438},
+    year={1969},
+    doi={10.2307/1912791}
+}
+
+% ===== Explainability Methods =====
+
+@article{shap,
+    title={A Unified Approach to Interpreting Model Predictions},
+    author={Lundberg, S. M. and Lee, S. I.},
+    journal={Advances in Neural Information Processing Systems (NeurIPS)},
+    pages={4765--4774},
+    year={2017},
+    note={No DOI found on Crossref as of this verification pass (2026-09-12); NeurIPS papers are indexed via proceedings.neurips.cc rather than DOI-registered.}
+}
+
+@inproceedings{lime,
+    title={"Why Should I Trust You?": Explaining the Predictions of Any Classifier},
+    author={Ribeiro, M. T. and Singh, S. and Guestrin, C.},
+    booktitle={ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+    pages={1135--1144},
+    year={2016},
+    doi={10.1145/2939672.2939778}
+}
+
+@article{xai_survey,
+    title={Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges Toward Responsible AI},
+    author={Arrieta, A. B. and others},
+    journal={Information Fusion},
+    volume={58},
+    pages={82--115},
+    year={2020},
+    doi={10.1016/j.inffus.2019.12.012}
+}
+
+% ===== Clustering and Silhouette =====
+
+@article{silhouette_interpretation,
+    title={Silhouettes: A Graphical Aid to the Interpretation and Validation of Cluster Analysis},
+    author={Rousseeuw, P. J.},
+    journal={Journal of Computational and Applied Mathematics},
+    volume={20},
+    pages={53--65},
+    year={1987},
+    doi={10.1016/0377-0427(87)90125-7}
+}
+
+@article{chawla2002smote,
+  author  = {Chawla, Nitesh V. and Bowyer, Kevin W. and Hall, Lawrence O. and Kegelmeyer, W. Philip},
+  title   = {{SMOTE}: Synthetic Minority Over-sampling Technique},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {16},
+  pages   = {321--357},
+  year    = {2002},
+  doi     = {10.1613/jair.953}
+}
+
+@article{yang2025cafe2,
+  author       = {L.-J. Yang and J.-Y. Peng and F. Qiu and Y. He and others},
+  title        = {Classification of superconducting radio-frequency cavity faults of {CAFE2} using machine learning},
+  journal      = {Nucl. Sci. Tech.},
+  volume       = {36},
+  number       = {6},
+  pages        = {104},
+  year         = {2025},
+  doi          = {10.1007/s41365-025-01685-5},
+  url          = {https://doi.org/10.1007/s41365-025-01685-5}
+}
+
+@article{vidyaratne2022,
+  author       = {L. Vidyaratne and A. Carpenter and T. Powers and C. Tennant and others},
+  title        = {Deep Learning Based Superconducting Radio-Frequency Cavity Fault Classification at {Jefferson Laboratory}},
+  journal      = {Front. Artif. Intell.},
+  volume       = {4},
+  pages        = {718950},
+  year         = {2022},
+  doi          = {10.3389/frai.2021.718950},
+  url          = {https://doi.org/10.3389/frai.2021.718950}
+}
+
+@article{hollmann2025tabpfn,
+  title={Accurate predictions on small data with a tabular foundation model},
+  author={Hollmann, Noah and M{\"u}ller, Samuel and Purucker, Lennart and Krishnakumar, Arjun and K{\"o}rfer, Max and Hoo, Shi Bin and Schirrmeister, Robin Tibor and Hutter, Frank},
+  journal={Nature},
+  volume={637},
+  number={8045},
+  pages={319--326},
+  year={2025},
+  doi={10.1038/s41586-024-08328-6}
+}
+
+@misc{braun2026epicl,
+  title={{EpICL}: Epistemic Tabular Foundation Models for Full Bayesian Inference},
+  author={Braun, Sacha and Jordan, Michael I. and Bach, Francis and Holzm{\"u}ller, David},
+  year={2026},
+  eprint={2612.04473},
+  archivePrefix={arXiv},
+  primaryClass={stat.ML}
+}
+
+@article{gneiting2007scoring,
+  title={Strictly Proper Scoring Rules, Prediction, and Estimation},
+  author={Gneiting, Tilmann and Raftery, Adrian E.},
+  journal={Journal of the American Statistical Association},
+  volume={102},
+  number={477},
+  pages={359--378},
+  year={2007},
+  doi={10.1198/016214506000001437}
+}
+
+@article{gneiting2011twcrps,
+  title={Comparing Density Forecasts Using Threshold- and Quantile-Weighted Scoring Rules},
+  author={Gneiting, Tilmann and Ranjan, Roopesh},
+  journal={Journal of Business \& Economic Statistics},
+  volume={29},
+  number={3},
+  pages={411--422},
+  year={2011},
+  doi={10.1198/jbes.2010.08110}
+}

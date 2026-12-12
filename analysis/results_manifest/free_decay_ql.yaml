@@ -1,0 +1,400 @@
+phase: free_decay_ql
+generated_at: '2026-12-04T18:08:11.416722+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_ucav_drop_decay.py
+  code_branch: main
+  code_version: v7.1-68-g076682a
+  code_commit: 076682af4b972006315c0659a43432eab0819b15
+  slurm_job: '65851409'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_events:
+    value: 1403
+    fmt: null
+    label: Events read
+    display: '1403'
+  n_drive_off:
+    value: 1387
+    fmt: null
+    label: Events with A Uamp >= 20 dB below pre-trigger and a converged fit
+    display: '1387'
+  n_accepted:
+    value: 1340
+    fmt: null
+    label: Accepted free decays
+    display: '1340'
+  n_cavities:
+    value: 26
+    fmt: null
+    label: Cavities with an accepted decay
+    display: '26'
+  ql_median_all:
+    value: 804079.5660188417
+    fmt: .3g
+    label: Median Q_L over accepted free decays
+    display: '8.04e+05'
+  n_ucr_paired:
+    value: 890
+    fmt: null
+    label: Accepted decays with an accepted A Ucr slope
+    display: '890'
+  ratio_ucr_median:
+    value: 1.0066886728032336
+    fmt: .3f
+    label: Median tau_ucr / tau_ucav
+    display: '1.007'
+  ratio_ucr_q1:
+    value: 0.9989755671116582
+    fmt: .3f
+    label: First quartile of tau_ucr / tau_ucav
+    display: '0.999'
+  ratio_ucr_q3:
+    value: 1.0121099730363006
+    fmt: .3f
+    label: Third quartile of tau_ucr / tau_ucav
+    display: '1.012'
+  n_cavities_ucr_tested:
+    value: 26
+    fmt: null
+    label: Cavities with at least 5 pairs
+    display: '26'
+  n_cavities_ucr_within:
+    value: 26
+    fmt: null
+    label: Of those, median ratio within 1 +- 0.05
+    display: '26'
+  ucr_agreement:
+    value: true
+    fmt: null
+    label: Agreement criterion of Design d met
+    display: 'True'
+meta:
+  method: 'Ucav field drop of the cavity quench/breakdown events and free decays
+
+    after RF drive off, from the raw post-mortem traces.
+
+
+    Rules fixed before the first run (anomalies_llrf_local/reviews/
+
+    quench_vote_20261203.md, Design b and c):
+
+
+    Quench drop (manifest 09c_quench_drop), cavity quench/breakdown events:
+
+    steepest dUcav/dt over the whole record, relative to the median
+
+    pre-trigger Ucav. One-sample collapse: one sample interval loses at
+
+    least 50 % of the pre-trigger field (|relative drop| x dt >= 0.5);
+
+    counts at 25 % and 75 % and 2-means on log|drop| as sensitivity. A Ucr
+
+    and A Uamp change across the steepest drop (median of the 5 samples
+
+    after minus the 5 before, dB) are descriptive.
+
+
+    Free decay (manifest free_decay_ql), every event: drive off at the
+
+    first sample where A Uamp (forward) is at least 20 dB below its
+
+    pre-trigger median; fit_exponential_decay() on |Ucav| from the next
+
+    sample over the extraction decay window (5.68 ms). Accepted: fit
+
+    converged, R^2 >= 0.99, sigma_tau / tau <= 5 %. Q_L = pi f0 tau, tau
+
+    the field amplitude decay time. The thresholds are choices; the
+
+    sensitivity grid reports 10 and 30 dB and R^2 0.98 and 0.995.
+
+
+    Second instrument (Design d): after the cut the reflected wave is the
+
+    field emitted through the coupler, so A Ucr (dBm) falls on a straight
+
+    line of slope -20 / (ln 10 tau). One point per A Ucr update (the
+
+    channel holds each value 22 samples), from 0.5 ms after the cut to the
+
+    end of the window; accepted with at least 10 updates, R^2 >= 0.99 and
+
+    a negative slope. Agreement: median tau_ucr / tau within 1 +- 0.02,
+
+    every cavity with at least 5 pairs within 1 +- 0.05.'
+  n_unreadable: 0
+  f0_hz: 88050000.0
+  per_cavity:
+    CMA01:
+      n: 67
+      ql_median: 691684.8612035465
+      ql_q1: 687581.9723921828
+      ql_q3: 694336.3500191967
+      tau_ms_median: 2.5005125433816238
+      n_ucr: 40
+      ratio_ucr_median: 1.009560917263744
+      ql_ucr_median: 695593.9793827282
+    CMA02:
+      n: 80
+      ql_median: 839376.4783753667
+      ql_q1: 824013.9560554019
+      ql_q3: 848360.3986765378
+      tau_ms_median: 3.034433064134174
+      n_ucr: 32
+      ratio_ucr_median: 1.013694987072763
+      ql_ucr_median: 840206.6432971023
+    CMA03:
+      n: 47
+      ql_median: 613696.2410744476
+      ql_q1: 604007.1626438412
+      ql_q3: 616814.2423735021
+      tau_ms_median: 2.218575589413147
+      n_ucr: 32
+      ratio_ucr_median: 1.006961055676878
+      ql_ucr_median: 619031.231672919
+    CMA04:
+      n: 61
+      ql_median: 1042570.152265966
+      ql_q1: 1022215.6059341128
+      ql_q3: 1060562.0360826508
+      tau_ms_median: 3.768999278891505
+      n_ucr: 25
+      ratio_ucr_median: 1.0158034704470729
+      ql_ucr_median: 1035822.5670542204
+    CMA05:
+      n: 75
+      ql_median: 750422.9925471406
+      ql_q1: 741980.8221650351
+      ql_q3: 761311.1941246684
+      tau_ms_median: 2.7128569829344684
+      n_ucr: 52
+      ratio_ucr_median: 1.0123794899166225
+      ql_ucr_median: 754780.4584029102
+    CMA06:
+      n: 59
+      ql_median: 480927.4191832424
+      ql_q1: 479038.96828812966
+      ql_q3: 484497.0263762545
+      tau_ms_median: 1.7386025220088823
+      n_ucr: 29
+      ratio_ucr_median: 1.0048608246378559
+      ql_ucr_median: 485120.2170808434
+    CMA07:
+      n: 95
+      ql_median: 811538.0358075273
+      ql_q1: 803918.0294382006
+      ql_q3: 814577.4201343547
+      tau_ms_median: 2.9337942056980246
+      n_ucr: 27
+      ratio_ucr_median: 1.0021061655904113
+      ql_ucr_median: 805359.4005994692
+    CMA08:
+      n: 35
+      ql_median: 807198.4047061974
+      ql_q1: 793379.6657352541
+      ql_q3: 811733.3781097
+      tau_ms_median: 2.9181059889808876
+      n_ucr: 18
+      ratio_ucr_median: 1.0036476372083594
+      ql_ucr_median: 793454.0544540496
+    CMA09:
+      n: 50
+      ql_median: 565368.1656700356
+      ql_q1: 556422.1555900373
+      ql_q3: 579674.2689562353
+      tau_ms_median: 2.04386458224154
+      n_ucr: 30
+      ratio_ucr_median: 1.0098601291746259
+      ql_ucr_median: 571911.4232221533
+    CMA10:
+      n: 92
+      ql_median: 810556.9893644932
+      ql_q1: 797500.8387287391
+      ql_q3: 821789.5238837296
+      tau_ms_median: 2.9302476210117874
+      n_ucr: 20
+      ratio_ucr_median: 0.9988769712160768
+      ql_ucr_median: 765045.5045087748
+    CMA11:
+      n: 43
+      ql_median: 1099647.5384541985
+      ql_q1: 1093118.9250827301
+      ql_q3: 1116310.3942356901
+      tau_ms_median: 3.975339952386616
+      n_ucr: 30
+      ratio_ucr_median: 1.0034744973270753
+      ql_ucr_median: 1103415.3045329906
+    CMA12:
+      n: 58
+      ql_median: 807562.5573637008
+      ql_q1: 791919.9205401938
+      ql_q3: 821763.1738944894
+      tau_ms_median: 2.9194224386227208
+      n_ucr: 53
+      ratio_ucr_median: 0.9949988155769011
+      ql_ucr_median: 800593.0924177127
+    CMB01A:
+      n: 64
+      ql_median: 901322.2767863765
+      ql_q1: 896371.0275438956
+      ql_q3: 905484.958402422
+      tau_ms_median: 3.25837355296748
+      n_ucr: 55
+      ratio_ucr_median: 1.0102638287628516
+      ql_ucr_median: 909901.7554224203
+    CMB01B:
+      n: 150
+      ql_median: 783316.6267254897
+      ql_q1: 779503.0775659177
+      ql_q3: 786056.03708655
+      tau_ms_median: 2.8317708835759396
+      n_ucr: 139
+      ratio_ucr_median: 1.0076741561627678
+      ql_ucr_median: 790048.8438751383
+    CMB02A:
+      n: 98
+      ql_median: 924741.3422752616
+      ql_q1: 919324.6684593793
+      ql_q3: 936463.850630966
+      tau_ms_median: 3.343035904702832
+      n_ucr: 91
+      ratio_ucr_median: 1.0099450815652968
+      ql_ucr_median: 934046.0824731326
+    CMB02B:
+      n: 22
+      ql_median: 776440.8794425032
+      ql_q1: 772472.4222318237
+      ql_q3: 778794.2223391277
+      tau_ms_median: 2.8069143437113637
+      n_ucr: 14
+      ratio_ucr_median: 1.005838205110998
+      ql_ucr_median: 783997.4356556991
+    CMB03A:
+      n: 31
+      ql_median: 787952.0774046192
+      ql_q1: 785060.6195950999
+      ql_q3: 791152.1548882932
+      tau_ms_median: 2.848528518761451
+      n_ucr: 26
+      ratio_ucr_median: 1.005021356650386
+      ql_ucr_median: 792974.2705646054
+    CMB03B:
+      n: 21
+      ql_median: 822176.9294218927
+      ql_q1: 820155.1710888989
+      ql_q3: 867456.9041425266
+      tau_ms_median: 2.972254910019548
+      n_ucr: 16
+      ratio_ucr_median: 1.0108283011470953
+      ql_ucr_median: 831027.4050900042
+    CMB04A:
+      n: 20
+      ql_median: 799908.8761388747
+      ql_q1: 788435.0214744287
+      ql_q3: 815112.7247743929
+      tau_ms_median: 2.891753586838945
+      n_ucr: 15
+      ratio_ucr_median: 0.9872403733243822
+      ql_ucr_median: 801085.4748656863
+    CMB04B:
+      n: 38
+      ql_median: 450899.00812958064
+      ql_q1: 435257.4004399769
+      ql_q3: 838726.309494623
+      tau_ms_median: 1.6300467002624752
+      n_ucr: 33
+      ratio_ucr_median: 0.9985089209272399
+      ql_ucr_median: 445217.8805902625
+    CMB05A:
+      n: 22
+      ql_median: 930811.9696332025
+      ql_q1: 924989.0684922871
+      ql_q3: 950415.5300647882
+      tau_ms_median: 3.3649818524980666
+      n_ucr: 16
+      ratio_ucr_median: 1.0033663111413966
+      ql_ucr_median: 936458.1023097294
+    CMB05B:
+      n: 13
+      ql_median: 855659.3927333925
+      ql_q1: 853492.6283865094
+      ql_q3: 859641.9820554688
+      tau_ms_median: 3.093297489075044
+      n_ucr: 11
+      ratio_ucr_median: 1.0008630344733638
+      ql_ucr_median: 860387.5303367196
+    CMB06A:
+      n: 12
+      ql_median: 753036.9757998483
+      ql_q1: 743884.6610526452
+      ql_q3: 762023.9354887176
+      tau_ms_median: 2.7223068036233466
+      n_ucr: 7
+      ratio_ucr_median: 1.0002866532863124
+      ql_ucr_median: 744148.5110110991
+    CMB06B:
+      n: 29
+      ql_median: 795819.1179765078
+      ql_q1: 777793.0904148228
+      ql_q3: 825408.5565328094
+      tau_ms_median: 2.8769686867233037
+      n_ucr: 26
+      ratio_ucr_median: 1.0004121813970888
+      ql_ucr_median: 789012.5345487421
+    CMB07A:
+      n: 30
+      ql_median: 851122.0869805287
+      ql_q1: 841982.967188857
+      ql_q3: 857694.081176063
+      tau_ms_median: 3.0768946579816294
+      n_ucr: 26
+      ratio_ucr_median: 1.0075018251861283
+      ql_ucr_median: 857800.5302396783
+    CMB07B:
+      n: 28
+      ql_median: 871949.9115670482
+      ql_q1: 851608.5497947127
+      ql_q3: 879441.0035354218
+      tau_ms_median: 3.152189404984367
+      n_ucr: 27
+      ratio_ucr_median: 1.0008451410987693
+      ql_ucr_median: 875745.4325370946
+  sensitivity:
+    10dB_r2_0.98:
+      n: 1266
+      n_cavities: 26
+      ql_median: 802414.4585008455
+    10dB_r2_0.99:
+      n: 1266
+      n_cavities: 26
+      ql_median: 802414.4585008455
+    10dB_r2_0.995:
+      n: 1261
+      n_cavities: 26
+      ql_median: 802337.7932656191
+    20dB_r2_0.98:
+      n: 1340
+      n_cavities: 26
+      ql_median: 804079.5660188417
+    20dB_r2_0.99:
+      n: 1340
+      n_cavities: 26
+      ql_median: 804079.5660188417
+    20dB_r2_0.995:
+      n: 1336
+      n_cavities: 26
+      ql_median: 804079.5660188417
+    30dB_r2_0.98:
+      n: 1347
+      n_cavities: 26
+      ql_median: 804410.0332987731
+    30dB_r2_0.99:
+      n: 1347
+      n_cavities: 26
+      ql_median: 804410.0332987731
+    30dB_r2_0.995:
+      n: 1342
+      n_cavities: 26
+      ql_median: 804506.332853996

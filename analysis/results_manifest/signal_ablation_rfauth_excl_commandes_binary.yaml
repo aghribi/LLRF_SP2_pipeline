@@ -1,0 +1,100 @@
+phase: signal_ablation_rfauth_excl_commandes_binary
+generated_at: '2026-12-03T23:03:16.704908+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_category_signal_ablation.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710314'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_category_events:
+    value: 329
+    fmt: null
+    label: Category events
+    display: '329'
+  n_normal_events:
+    value: 1478
+    fmt: null
+    label: Normal events (comparison set)
+    display: '1478'
+  n_features_used:
+    value: 396
+    fmt: null
+    label: Pre-trigger features used
+    display: '396'
+  n_features_excluded:
+    value: 13
+    fmt: null
+    label: Features excluded (channel-derived)
+    display: '13'
+  logistic_regression_accuracy:
+    value: 0.8029465930018416
+    fmt: .1%
+    label: logistic_regression accuracy
+    display: 80.3%
+  logistic_regression_roc_auc:
+    value: 0.7252934752934753
+    fmt: .4f
+    label: logistic_regression ROC AUC
+    display: '0.7253'
+  logistic_regression_f1:
+    value: 0.4022346368715084
+    fmt: .3f
+    label: logistic_regression F1
+    display: '0.402'
+  random_forest_accuracy:
+    value: 0.856353591160221
+    fmt: .1%
+    label: random_forest accuracy
+    display: 85.6%
+  random_forest_roc_auc:
+    value: 0.8657293657293657
+    fmt: .4f
+    label: random_forest ROC AUC
+    display: '0.8657'
+  random_forest_f1:
+    value: 0.390625
+    fmt: .3f
+    label: random_forest F1
+    display: '0.391'
+  xgboost_accuracy:
+    value: 0.858195211786372
+    fmt: .1%
+    label: xgboost accuracy
+    display: 85.8%
+  xgboost_roc_auc:
+    value: 0.8643188643188644
+    fmt: .4f
+    label: xgboost ROC AUC
+    display: '0.8643'
+  xgboost_f1:
+    value: 0.4689655172413793
+    fmt: .3f
+    label: xgboost F1
+    display: '0.469'
+  svm_accuracy:
+    value: 0.8158379373848987
+    fmt: .1%
+    label: svm accuracy
+    display: 81.6%
+  svm_roc_auc:
+    value: 0.7471107471107471
+    fmt: .4f
+    label: svm ROC AUC
+    display: '0.7471'
+  svm_f1:
+    value: 0.0
+    fmt: .3f
+    label: svm F1
+    display: '0.000'
+meta:
+  category: Absence autorisation RF
+  excluded_channels:
+  - commandes binary
+  purpose: Category-vs-Normal, pre-trigger-only, testing whether early detection survives
+    excluding the raw signal(s) this category's own deterministic classification criterion
+    is based on -- distinguishes a real independent early-warning signal from the
+    model just reading out the same quantity that will trip the deterministic cut.

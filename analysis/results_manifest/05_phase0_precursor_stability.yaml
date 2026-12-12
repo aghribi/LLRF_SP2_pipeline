@@ -1,0 +1,36 @@
+phase: 05_phase0_precursor_stability
+generated_at: '2026-12-03T22:58:40.921741+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_05_phase0_precursor.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710309'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_events:
+    value: 2865
+    fmt: null
+    label: Total events used
+    display: '2865'
+stability:
+  n_repeats: 10
+  metrics:
+    roc_auc:
+      mean: 0.8943693693693693
+      std: 0.011413954669074227
+      min: 0.8750324844074844
+      max: 0.9094767844767846
+      values:
+      - 0.9032830907830909
+      - 0.8894501472626473
+      - 0.9094767844767846
+      - 0.9058872574497574
+      - 0.8811070686070687
+      - 0.8878854816354816
+      - 0.9038948804573804
+      - 0.8850322678447679
+      - 0.8750324844074844
+      - 0.9026442307692308

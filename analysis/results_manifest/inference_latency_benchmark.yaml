@@ -1,0 +1,80 @@
+phase: inference_latency_benchmark
+generated_at: '2026-12-03T22:59:32.664629+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/benchmark_inference_latency.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710323'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  cpu_model:
+    value: AMD EPYC 7302 16-Core Processor
+    fmt: null
+    label: CPU model of the benchmark node
+    display: AMD EPYC 7302 16-Core Processor
+  step06_binary_rf_mean_ms:
+    value: 5.217953626997769
+    fmt: .3f
+    label: 'step06_binary_rf: mean inference latency (ms/event)'
+    display: '5.218'
+  step06_binary_rf_p95_ms:
+    value: 6.320979888550936
+    fmt: .3f
+    label: 'step06_binary_rf: p95 inference latency (ms/event)'
+    display: '6.321'
+  step08_rootcause_rf_mean_ms:
+    value: 5.272637195885181
+    fmt: .3f
+    label: 'step08_rootcause_rf: mean inference latency (ms/event)'
+    display: '5.273'
+  step08_rootcause_rf_p95_ms:
+    value: 5.556588317267597
+    fmt: .3f
+    label: 'step08_rootcause_rf: p95 inference latency (ms/event)'
+    display: '5.557'
+  step05_precursor_rf_mean_ms:
+    value: 5.290527816396207
+    fmt: .3f
+    label: 'step05_precursor_rf: mean inference latency (ms/event)'
+    display: '5.291'
+  step05_precursor_rf_p95_ms:
+    value: 5.648150411434472
+    fmt: .3f
+    label: 'step05_precursor_rf: p95 inference latency (ms/event)'
+    display: '5.648'
+meta:
+  method: Single-event, single-threaded (n_jobs=1, BLAS/OpenMP threads=1) wall-clock
+    timing on 2 cores reserved for the job (Slurm cgroup; the node may run other jobs)
+    (scaler.transform + predict, one row at a time, no batching) over each model's
+    own V8 test set -- the realistic "one new postmortem file arrives" deployment
+    scenario. Replaces the unverified "45ms/event"/"<100ms" claims, which predate
+    this session's leakage fixes and V6, with a real, reproducible number. Feature
+    engineering time (reading the raw postmortem file, computing the ~766/382 features)
+    is NOT included -- this times model inference only, given per-file feature engineering
+    already runs as part of the existing offline pipeline, not per-event online in
+    this benchmark's scope.
+  full_summary:
+    step06_binary_rf:
+      mean_ms: 5.217953626997769
+      median_ms: 4.9871583469212055
+      p95_ms: 6.320979888550936
+      max_ms: 10.629843920469284
+      n_timed: 200
+    step08_rootcause_rf:
+      mean_ms: 5.272637195885181
+      median_ms: 5.244329106062651
+      p95_ms: 5.556588317267597
+      max_ms: 7.987744174897671
+      n_timed: 200
+    step05_precursor_rf:
+      mean_ms: 5.290527816396207
+      median_ms: 5.222678184509277
+      p95_ms: 5.648150411434472
+      max_ms: 7.818956393748522
+      n_timed: 200
+  node: ccwslurm0027
+  threads: 1
+  n_warmup: 10

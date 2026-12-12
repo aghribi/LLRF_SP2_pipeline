@@ -1,0 +1,54 @@
+[
+ {
+  "module": "CMA01",
+  "trigger": "2021-07-28T14:05:51"
+ },
+ {
+  "module": "CMA01",
+  "trigger": "2021-09-28T10:17:33"
+ },
+ {
+  "module": "CMA03",
+  "trigger": "2021-07-30T11:56:21"
+ },
+ {
+  "module": "CMA05",
+  "trigger": "2021-07-30T11:56:23"
+ },
+ {
+  "module": "CMA07",
+  "trigger": "2021-07-30T11:56:26"
+ },
+ {
+  "module": "CMA08",
+  "trigger": "2021-11-16T12:32:58"
+ },
+ {
+  "module": "CMA08",
+  "trigger": "2022-08-31T15:20:01"
+ },
+ {
+  "module": "CMA12",
+  "trigger": "2024-11-25T08:12:33"
+ },
+ {
+  "module": "CMB01",
+  "trigger": "2022-10-11T10:54:53"
+ },
+ {
+  "module": "CMB04",
+  "trigger": "2021-11-16T12:34:27"
+ },
+ {
+  "module": "CMB04",
+  "trigger": "2022-10-11T10:54:52"
+ },
+ {
+  "module": "CMB07",
+  "trigger": "2022-09-29T08:43:38"
+ },
+ {
+  "module": "CMB07",
+  "trigger": "2022-10-14T17:33:33"
+ }
+]

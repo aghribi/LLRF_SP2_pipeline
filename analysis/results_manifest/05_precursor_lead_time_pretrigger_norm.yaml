@@ -1,0 +1,334 @@
+phase: 05_precursor_lead_time_pretrigger_norm
+generated_at: '2026-12-02T12:10:08.728440+00:00'
+pipeline_run:
+  dataset_version: V7
+  dataset_path: $LLRF_STORE/verify_20261202/cooked_data_v7/step_05_pretrigger_norm/precursor_features_pretrigger.parquet
+  script: pipeline/00_scripts/investigate_precursor_lead_time.py
+  code_branch: main
+  code_version: v7.1-44-g45e8dae
+  code_commit: 45e8daefa69b3fdc4c2a4f3eb1468294fc5ea896
+  slurm_job: '65510654'
+  dataset_sha256: 337f317588f62a0445be1d98c8cbc451d31e7ab6590e084f3038403086f1df02
+metrics:
+  n_events_total:
+    value: 40
+    fmt: null
+    label: True-positive fault events evaluated
+    display: '40'
+  n_censored:
+    value: 12
+    fmt: null
+    label: Fault events still >= 0.5 at the start of their pre-trigger buffer
+    display: '12'
+  censored_fraction:
+    value: 0.3
+    fmt: .1%
+    label: Fraction of evaluated fault events that were censored
+    display: 30.0%
+  buffer_ms_median:
+    value: 568.3768206466754
+    fmt: .0f
+    label: Median pre-trigger buffer of the evaluated fault events (ms)
+    display: '568'
+  n_normal_total:
+    value: 40
+    fmt: null
+    label: Normal control events evaluated
+    display: '40'
+  normal_fraction_offsets_ge_0p5_mean:
+    value: 0.027756410256410256
+    fmt: .1%
+    label: 'Normal events: mean fraction of probed offsets scored >= 0.5'
+    display: 2.8%
+  n_fault_trend:
+    value: 39
+    fmt: null
+    label: Fault events with >= 5 probed offsets (trend test)
+    display: '39'
+  fault_spearman_rho_median:
+    value: -0.18787878787878787
+    fmt: .2f
+    label: Median Spearman rho, offset vs fault probability
+    display: '-0.19'
+  fault_fraction_rho_lt_m0p5:
+    value: 0.38461538461538464
+    fmt: .1%
+    label: Fault events with rho < -0.5 (probability falls away from the trip)
+    display: 38.5%
+  lead_time_ms_median_bounded:
+    value: 0.0
+    fmt: .1f
+    label: Median lead time, drop below 0.5 observed in the buffer (ms)
+    display: '0.0'
+  lead_time_ms_lower_bound_median_censored:
+    value: 385.4632179664876
+    fmt: .1f
+    label: Median lower bound for censored events = buffer reached (ms)
+    display: '385.5'
+meta:
+  method: 'Fault (true positive at offset 0) and normal test events, 40 each, seed
+    0. Features recomputed with prepare_data_cluster_v7.py at a trigger index shifted
+    earlier by each offset, scored with the step 05 RF retrained on pre-trigger-normalized
+    features. Offsets grow geometrically until the pre-trigger buffer ends. A fault
+    event whose probability never drops below 0.5 before the buffer ends is censored:
+    its lead time is at least the buffer length.'
+  offset_multiples:
+  - 0.0
+  - 0.5
+  - 1.0
+  - 1.5
+  - 2.0
+  - 2.8284271247461903
+  - 4.0
+  - 5.656854249492381
+  - 8.0
+  - 11.313708498984761
+  - 16.0
+  - 22.627416997969522
+  - 32.0
+  - 45.254833995939045
+  - 64.0
+  - 90.50966799187809
+  - 128.0
+  - 181.01933598375618
+  - 256.0
+  - 362.03867196751236
+  - 512.0
+  - 724.0773439350247
+  - 1024.0
+  - 1448.1546878700494
+  - 2048.0
+  - 2896.309375740099
+  - 4096.0
+  - 5792.618751480198
+  - 8192.0
+  - 11585.237502960395
+  - 16384.0
+  - 23170.47500592079
+  - 32768.0
+  - 46340.95001184158
+  - 65536.0
+  - 92681.90002368316
+  - 131072.0
+  - 185363.80004736633
+  - 262144.0
+  - 370727.60009473265
+  - 524288.0
+  - 741455.2001894653
+  - 1048576.0
+  - 1482910.4003789306
+  - 2097152.0
+  - 2965820.800757861
+  - 4194304.0
+  - 5931641.601515722
+  - 8388608.0
+  - 11863283.203031445
+  - 16777216.0
+  - 23726566.40606289
+  - 33554432.0
+  - 47453132.81212578
+  - 67108864.0
+  - 94906265.62425156
+  - 134217728.0
+  - 189812531.24850312
+  - 268435456.0
+  - 379625062.49700624
+  - 536870912.0
+  - 759250124.9940125
+  - 1073741824.0
+  n_failed_reads: 0
+  norm_window: pretrigger
+  importance:
+    top:
+    - feature: Uci_segment_late_std
+      importance: 0.028633124821259036
+    - feature: DPCI_segment_late_std
+      importance: 0.024825583485886052
+    - feature: IQ_segment_late_std
+      importance: 0.024298573116471364
+    - feature: Ucav_cusum_max
+      importance: 0.02193292452636764
+    - feature: Ucav_segment_late_std
+      importance: 0.019708295492562884
+    - feature: A Ucr_segment_late_std
+      importance: 0.01762491209148047
+    - feature: I modulateur binary_segment_late_std
+      importance: 0.015597809273773243
+    - feature: Q Ucav binary_cusum_max
+      importance: 0.014623477610924718
+    - feature: Q Uci binary_segment_late_std
+      importance: 0.014113719250152378
+    - feature: PhaseUci_segment_late_std
+      importance: 0.014053153556243448
+    - feature: I Ucav binary_cusum_max
+      importance: 0.01384974135670532
+    - feature: I Uci binary_segment_late_std
+      importance: 0.013714452992381719
+    - feature: Q modulateur binary_segment_late_std
+      importance: 0.013319209312625918
+    - feature: MODP_segment_late_std
+      importance: 0.011353921380942036
+    - feature: I Ucav binary_cusum_min
+      importance: 0.011136246148422974
+    - feature: vide binary_segment_early_std
+      importance: 0.011070916220542586
+    - feature: I Ucav binary_segment_early_std
+      importance: 0.010890620821578077
+    - feature: I Ucav binary_segment_late_std
+      importance: 0.010528742318117679
+    - feature: Uci_cusum_max
+      importance: 0.01043444796610836
+    - feature: DPCI_segment_mid_late_std
+      importance: 0.009924858054163573
+    by_family:
+      segment_std: 0.4554473296500809
+      window_trend: 0.3345968739689537
+      segment_mean: 0.12072905554988933
+      segment_slope: 0.08922674083107603
+    by_signal:
+      Ucav: 0.07532571508227455
+      DPCI: 0.06285778728777416
+      I Ucav binary: 0.06061098201504889
+      Uci: 0.055581415376383614
+      IQ: 0.05175421097713259
+      I Uci binary: 0.04888621174061491
+      courant pickup: 0.04762690806246713
+      Q Ucav binary: 0.04759566717802758
+      vide binary: 0.045415639339736975
+      A Ucr: 0.04074311951619287
+  fault_curve:
+  - offset_multiple: 0.0
+    n_events: 40
+    median: 0.8524579223399815
+    q1: 0.7172825694500989
+    q3: 0.9623129604051566
+    fraction_ge_0p5: 1.0
+  - offset_multiple: 0.5
+    n_events: 40
+    median: 0.6004758174835415
+    q1: 0.3903015273130181
+    q3: 0.7694943746484317
+    fraction_ge_0p5: 0.625
+  - offset_multiple: 1.0
+    n_events: 39
+    median: 0.6305759178171442
+    q1: 0.425847166967747
+    q3: 0.7929700521925458
+    fraction_ge_0p5: 0.6153846153846154
+  - offset_multiple: 1.5
+    n_events: 39
+    median: 0.5541689160155702
+    q1: 0.411245923357789
+    q3: 0.729974280836063
+    fraction_ge_0p5: 0.6153846153846154
+  - offset_multiple: 2.0
+    n_events: 39
+    median: 0.5629635478776247
+    q1: 0.45772599673602954
+    q3: 0.7198176718502982
+    fraction_ge_0p5: 0.6666666666666666
+  - offset_multiple: 2.8284271247461903
+    n_events: 39
+    median: 0.5566597622844704
+    q1: 0.4150367397036794
+    q3: 0.7004007976812474
+    fraction_ge_0p5: 0.5641025641025641
+  - offset_multiple: 4.0
+    n_events: 39
+    median: 0.5283508769837827
+    q1: 0.43714917086134286
+    q3: 0.6733433168960452
+    fraction_ge_0p5: 0.5384615384615384
+  - offset_multiple: 5.656854249492381
+    n_events: 39
+    median: 0.5422918589775265
+    q1: 0.4358972393218337
+    q3: 0.6644809120427007
+    fraction_ge_0p5: 0.6153846153846154
+  - offset_multiple: 8.0
+    n_events: 39
+    median: 0.5008516172367501
+    q1: 0.4426392855012202
+    q3: 0.6234772379677757
+    fraction_ge_0p5: 0.5128205128205128
+  - offset_multiple: 11.313708498984761
+    n_events: 39
+    median: 0.5050329859811903
+    q1: 0.4146419310300419
+    q3: 0.5522702285292658
+    fraction_ge_0p5: 0.5384615384615384
+  normal_curve:
+  - offset_multiple: 0.0
+    n_events: 40
+    median: 0.21679572684279966
+    q1: 0.15555509220624672
+    q3: 0.33648917295733444
+    fraction_ge_0p5: 0.0
+  - offset_multiple: 0.5
+    n_events: 40
+    median: 0.23763536090557819
+    q1: 0.16829915540811677
+    q3: 0.3329925206862808
+    fraction_ge_0p5: 0.05
+  - offset_multiple: 1.0
+    n_events: 40
+    median: 0.23175000045808936
+    q1: 0.18173293514719863
+    q3: 0.3147709844994443
+    fraction_ge_0p5: 0.05
+  - offset_multiple: 1.5
+    n_events: 40
+    median: 0.24204860426327446
+    q1: 0.15515917128759887
+    q3: 0.3270057659761346
+    fraction_ge_0p5: 0.025
+  - offset_multiple: 2.0
+    n_events: 40
+    median: 0.22458958163845177
+    q1: 0.16638646484468753
+    q3: 0.29470227023837364
+    fraction_ge_0p5: 0.025
+  - offset_multiple: 2.8284271247461903
+    n_events: 40
+    median: 0.23193954400064382
+    q1: 0.17759347775645767
+    q3: 0.3288126162434394
+    fraction_ge_0p5: 0.025
+  - offset_multiple: 4.0
+    n_events: 40
+    median: 0.25805049240149774
+    q1: 0.19666326824125052
+    q3: 0.3482980412417523
+    fraction_ge_0p5: 0.0
+  - offset_multiple: 5.656854249492381
+    n_events: 40
+    median: 0.28683390266666586
+    q1: 0.2088141836239796
+    q3: 0.33832155050872736
+    fraction_ge_0p5: 0.0
+  - offset_multiple: 8.0
+    n_events: 40
+    median: 0.2758549083449667
+    q1: 0.23117482094503544
+    q3: 0.3467182604990485
+    fraction_ge_0p5: 0.0
+  - offset_multiple: 11.313708498984761
+    n_events: 40
+    median: 0.321080598161391
+    q1: 0.2772123971239002
+    q3: 0.37436945311937697
+    fraction_ge_0p5: 0.025
+  - offset_multiple: 16.0
+    n_events: 19
+    median: 0.33765873920514416
+    q1: 0.31022973775869006
+    q3: 0.3931636272571294
+    fraction_ge_0p5: 0.10526315789473684
+  - offset_multiple: 22.627416997969522
+    n_events: 19
+    median: 0.3571406524690371
+    q1: 0.334766383757958
+    q3: 0.43721739297924356
+    fraction_ge_0p5: 0.05263157894736842
+  caveat: Offsets are measured from the acquisition trigger (zero_idx), which can
+    lag the physical onset.

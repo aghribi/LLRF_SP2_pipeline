@@ -1,0 +1,44 @@
+phase: 08_phase3a_rootcause
+generated_at: '2026-12-03T22:58:40.084197+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_08_phase3a_rootcause.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710312'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  headline_accuracy:
+    value: 0.9424460431654677
+    fmt: .1%
+    label: Single-split (seed=42) accuracy
+    display: 94.2%
+  headline_macro_f1:
+    value: 0.8117348438990766
+    fmt: .3f
+    label: Single-split (seed=42) macro-F1
+    display: '0.812'
+  headline_weighted_f1:
+    value: 0.940076747633783
+    fmt: .3f
+    label: Single-split (seed=42) weighted-F1
+    display: '0.940'
+  n_test:
+    value: 417
+    fmt: null
+    label: Test-set events
+    display: '417'
+  n_fault_events:
+    value: 1387
+    fmt: null
+    label: Total fault events used (root-cause task, fault-only subset)
+    display: '1387'
+meta:
+  stability_cross_reference: 'See 08_phase3a_rootcause_stability.yaml for the repeated-split
+    (10x) mean/std: class_weight=''balanced'' accuracy=0.9230, macro_f1=0.7809 --
+    prefer citing that mean/std over this single-split number where both fit.'
+  ground_truth_caveat: y_root is the Classify_PostMortemFile category of each fault
+    event (single-label ground truth, argmax of its one-hot y_multilabel). The RF
+    learns the labelling rule's categories from waveform features.

@@ -1,0 +1,463 @@
+phase: 09c_quench_drop
+generated_at: '2026-12-04T18:08:11.291328+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_ucav_drop_decay.py
+  code_branch: main
+  code_version: v7.1-68-g076682a
+  code_commit: 076682af4b972006315c0659a43432eab0819b15
+  slurm_job: '65851409'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_events:
+    value: 31
+    fmt: null
+    label: Cavity quench/breakdown events
+    display: '31'
+  n_collapse_25pct:
+    value: 23
+    fmt: null
+    label: Events losing >= 25% of the pre-trigger field in one sample
+    display: '23'
+  n_collapse_50pct:
+    value: 23
+    fmt: null
+    label: Events losing >= 50% of the pre-trigger field in one sample
+    display: '23'
+  n_collapse_75pct:
+    value: 23
+    fmt: null
+    label: Events losing >= 75% of the pre-trigger field in one sample
+    display: '23'
+  n_fast_2means_relative:
+    value: 24
+    fmt: null
+    label: Fast group size, 2-means on log10 |relative drop|
+    display: '24'
+  n_fast_2means_absolute:
+    value: 23
+    fmt: null
+    label: Fast group size, 2-means on log10 |absolute drop|
+    display: '23'
+  collapse_ucr_step_db_median:
+    value: 0.0
+    fmt: .1f
+    label: 'collapse events: median ucr_step_db across the steepest drop (dB)'
+    display: '0.0'
+  collapse_uamp_step_db_median:
+    value: 0.0
+    fmt: .1f
+    label: 'collapse events: median uamp_step_db across the steepest drop (dB)'
+    display: '0.0'
+  decay_ucr_step_db_median:
+    value: 0.0
+    fmt: .1f
+    label: 'decay events: median ucr_step_db across the steepest drop (dB)'
+    display: '0.0'
+  decay_uamp_step_db_median:
+    value: 0.0
+    fmt: .1f
+    label: 'decay events: median uamp_step_db across the steepest drop (dB)'
+    display: '0.0'
+  n_cavities:
+    value: 8
+    fmt: null
+    label: Cavities with quench events
+    display: '8'
+  max_events_one_cavity:
+    value: 15
+    fmt: null
+    label: Largest number of quench events on one cavity
+    display: '15'
+meta:
+  method: 'Ucav field drop of the cavity quench/breakdown events and free decays
+
+    after RF drive off, from the raw post-mortem traces.
+
+
+    Rules fixed before the first run (anomalies_llrf_local/reviews/
+
+    quench_vote_20261203.md, Design b and c):
+
+
+    Quench drop (manifest 09c_quench_drop), cavity quench/breakdown events:
+
+    steepest dUcav/dt over the whole record, relative to the median
+
+    pre-trigger Ucav. One-sample collapse: one sample interval loses at
+
+    least 50 % of the pre-trigger field (|relative drop| x dt >= 0.5);
+
+    counts at 25 % and 75 % and 2-means on log|drop| as sensitivity. A Ucr
+
+    and A Uamp change across the steepest drop (median of the 5 samples
+
+    after minus the 5 before, dB) are descriptive.
+
+
+    Free decay (manifest free_decay_ql), every event: drive off at the
+
+    first sample where A Uamp (forward) is at least 20 dB below its
+
+    pre-trigger median; fit_exponential_decay() on |Ucav| from the next
+
+    sample over the extraction decay window (5.68 ms). Accepted: fit
+
+    converged, R^2 >= 0.99, sigma_tau / tau <= 5 %. Q_L = pi f0 tau, tau
+
+    the field amplitude decay time. The thresholds are choices; the
+
+    sensitivity grid reports 10 and 30 dB and R^2 0.98 and 0.995.
+
+
+    Second instrument (Design d): after the cut the reflected wave is the
+
+    field emitted through the coupler, so A Ucr (dBm) falls on a straight
+
+    line of slope -20 / (ln 10 tau). One point per A Ucr update (the
+
+    channel holds each value 22 samples), from 0.5 ms after the cut to the
+
+    end of the window; accepted with at least 10 updates, R^2 >= 0.99 and
+
+    a negative slope. Agreement: median tau_ucr / tau within 1 +- 0.02,
+
+    every cavity with at least 5 pairs within 1 +- 0.05.'
+  n_unreadable: 0
+  per_cavity:
+    CMA02:
+      n: 2
+      n_collapse: 2
+    CMA05:
+      n: 2
+      n_collapse: 0
+    CMA09:
+      n: 2
+      n_collapse: 2
+    CMA10:
+      n: 2
+      n_collapse: 2
+    CMA11:
+      n: 3
+      n_collapse: 3
+    CMB01A:
+      n: 1
+      n_collapse: 1
+    CMB01B:
+      n: 4
+      n_collapse: 2
+    CMB07B:
+      n: 15
+      n_collapse: 11
+  events:
+  - event: 125
+    cavity: CMA02
+    dt_us: 11.356861
+    pre_ucav: 8.457808
+    drop_fraction: 1.000709
+    rel_drop_per_s: -88114.911045
+    abs_drop_per_s: -745259.014103
+    t_steepest_ms: 0.079498
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 546
+    cavity: CMA09
+    dt_us: 11.356861
+    pre_ucav: 8.835523
+    drop_fraction: 0.999927
+    rel_drop_per_s: -88046.068231
+    abs_drop_per_s: -777933.033148
+    t_steepest_ms: 0.158996
+    ucr_step_db: -0.375308
+    uamp_step_db: 0.0
+  - event: 584
+    cavity: CMA10
+    dt_us: 11.356861
+    pre_ucav: 8.833945
+    drop_fraction: 0.999696
+    rel_drop_per_s: -88025.699469
+    abs_drop_per_s: -777614.184666
+    t_steepest_ms: 0.011357
+    ucr_step_db: 0.0
+    uamp_step_db: -0.129015
+  - event: 938
+    cavity: CMA05
+    dt_us: 11.356861
+    pre_ucav: 2.074101
+    drop_fraction: 0.167428
+    rel_drop_per_s: -14742.427304
+    abs_drop_per_s: -30577.276155
+    t_steepest_ms: 0.124925
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1335
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.627811
+    drop_fraction: 0.99944
+    rel_drop_per_s: -88003.21874
+    abs_drop_per_s: -583268.724939
+    t_steepest_ms: 0.0
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1336
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.627811
+    drop_fraction: 0.999668
+    rel_drop_per_s: -88023.264519
+    abs_drop_per_s: -583401.58458
+    t_steepest_ms: 0.045427
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1337
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.627811
+    drop_fraction: 0.999681
+    rel_drop_per_s: -88024.375852
+    abs_drop_per_s: -583408.95028
+    t_steepest_ms: 0.056784
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1338
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.627811
+    drop_fraction: 0.998997
+    rel_drop_per_s: -87964.206585
+    abs_drop_per_s: -583010.159737
+    t_steepest_ms: 0.136282
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1339
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.627811
+    drop_fraction: 0.997297
+    rel_drop_per_s: -87814.519178
+    abs_drop_per_s: -582018.059855
+    t_steepest_ms: 0.124925
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1340
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.345826
+    drop_fraction: 1.008115
+    rel_drop_per_s: -88767.032753
+    abs_drop_per_s: -563300.102471
+    t_steepest_ms: 0.045427
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1428
+    cavity: CMA09
+    dt_us: 11.356861
+    pre_ucav: 6.646878
+    drop_fraction: 0.999744
+    rel_drop_per_s: -88029.970374
+    abs_drop_per_s: -585124.489605
+    t_steepest_ms: 0.056784
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1437
+    cavity: CMA11
+    dt_us: 11.356861
+    pre_ucav: 4.788924
+    drop_fraction: 0.986282
+    rel_drop_per_s: -86844.566377
+    abs_drop_per_s: -415892.007761
+    t_steepest_ms: 0.136282
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1443
+    cavity: CMA11
+    dt_us: 11.356861
+    pre_ucav: 5.225277
+    drop_fraction: 0.999073
+    rel_drop_per_s: -87970.856288
+    abs_drop_per_s: -459672.112302
+    t_steepest_ms: 0.022714
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1536
+    cavity: CMB01B
+    dt_us: 11.356861
+    pre_ucav: 6.402899
+    drop_fraction: 0.003984
+    rel_drop_per_s: -350.809523
+    abs_drop_per_s: -2246.198054
+    t_steepest_ms: 0.147639
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1555
+    cavity: CMB01B
+    dt_us: 11.356861
+    pre_ucav: 6.402899
+    drop_fraction: 0.005911
+    rel_drop_per_s: -520.467663
+    abs_drop_per_s: -3332.502041
+    t_steepest_ms: 0.136282
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1569
+    cavity: CMB01B
+    dt_us: 11.356861
+    pre_ucav: 6.402899
+    drop_fraction: 0.993374
+    rel_drop_per_s: -87469.059921
+    abs_drop_per_s: -560055.583578
+    t_steepest_ms: 0.102212
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1570
+    cavity: CMB01B
+    dt_us: 11.356861
+    pre_ucav: 6.402899
+    drop_fraction: 0.998894
+    rel_drop_per_s: -87955.088067
+    abs_drop_per_s: -563167.57286
+    t_steepest_ms: 0.090855
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1726
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.003644
+    rel_drop_per_s: -320.83059
+    abs_drop_per_s: -1988.78832
+    t_steepest_ms: 0.034071
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1732
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.005452
+    rel_drop_per_s: -480.028357
+    abs_drop_per_s: -2975.635182
+    t_steepest_ms: 0.056784
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1735
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.003678
+    rel_drop_per_s: -323.886247
+    abs_drop_per_s: -2007.729951
+    t_steepest_ms: 0.261208
+    ucr_step_db: 6.145303
+    uamp_step_db: -53.876808
+  - event: 1740
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198877
+    drop_fraction: 0.993358
+    rel_drop_per_s: -87467.684571
+    abs_drop_per_s: -542201.416569
+    t_steepest_ms: 0.068141
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1741
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.999533
+    rel_drop_per_s: -88011.386369
+    abs_drop_per_s: -545571.472377
+    t_steepest_ms: 0.045427
+    ucr_step_db: 0.226671
+    uamp_step_db: 0.077409
+  - event: 1743
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.034957
+    rel_drop_per_s: -3078.022267
+    abs_drop_per_s: -19080.271423
+    t_steepest_ms: 0.158996
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1751
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.999688
+    rel_drop_per_s: -88025.025507
+    abs_drop_per_s: -545656.019673
+    t_steepest_ms: 0.158996
+    ucr_step_db: 0.125928
+    uamp_step_db: 0.0
+  - event: 1752
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.999575
+    rel_drop_per_s: -88015.102508
+    abs_drop_per_s: -545594.50825
+    t_steepest_ms: 0.011357
+    ucr_step_db: 0.0
+    uamp_step_db: -0.154818
+  - event: 1753
+    cavity: CMB07B
+    dt_us: 11.356861
+    pre_ucav: 6.198874
+    drop_fraction: 0.999521
+    rel_drop_per_s: -88010.284724
+    abs_drop_per_s: -545564.643417
+    t_steepest_ms: 0.113569
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1789
+    cavity: CMA02
+    dt_us: 11.356861
+    pre_ucav: 6.731804
+    drop_fraction: 0.999589
+    rel_drop_per_s: -88016.321379
+    abs_drop_per_s: -592508.583877
+    t_steepest_ms: 0.113569
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1858
+    cavity: CMA05
+    dt_us: 11.356861
+    pre_ucav: 6.608753
+    drop_fraction: 0.063975
+    rel_drop_per_s: -5633.163196
+    abs_drop_per_s: -37228.18369
+    t_steepest_ms: 0.090855
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 1969
+    cavity: CMA11
+    dt_us: 11.356861
+    pre_ucav: 5.233497
+    drop_fraction: 0.999785
+    rel_drop_per_s: -88033.556729
+    abs_drop_per_s: -460723.375405
+    t_steepest_ms: 0.0
+    ucr_step_db: -0.247668
+    uamp_step_db: 0.051606
+  - event: 2306
+    cavity: CMA10
+    dt_us: 11.356861
+    pre_ucav: 6.509754
+    drop_fraction: 0.999042
+    rel_drop_per_s: -87968.145932
+    abs_drop_per_s: -572650.955502
+    t_steepest_ms: 0.056784
+    ucr_step_db: 0.0
+    uamp_step_db: 0.0
+  - event: 2675
+    cavity: CMB01A
+    dt_us: 11.356861
+    pre_ucav: 6.476721
+    drop_fraction: 0.999826
+    rel_drop_per_s: -88037.190684
+    abs_drop_per_s: -570192.325587
+    t_steepest_ms: 0.0
+    ucr_step_db: 0.0
+    uamp_step_db: 0.67088

@@ -1,0 +1,692 @@
+phase: L_D0_epicl_coding
+generated_at: '2026-12-07T05:14:42.453689+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_epicl_coding.py
+  code_commit: 2b42265e3cba916fa29ab9ec4f7e64e62b7554ab
+  code_version: v7.1-80-g2b42265
+  slurm_job: '3446245'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  tabpfn35_main_log_loss_mean:
+    value: 0.16384093351475648
+    fmt: .3f
+    label: tabpfn35, main, log_loss mean
+    display: '0.164'
+  tabpfn35_main_macro_f1_mean:
+    value: 0.850550439101102
+    fmt: .3f
+    label: tabpfn35, main, macro_f1 mean
+    display: '0.851'
+  tabpfn35_main_brier_mean:
+    value: 0.07459484431507477
+    fmt: .3f
+    label: tabpfn35, main, brier mean
+    display: '0.075'
+  epicl_A_main_log_loss_mean:
+    value: 0.22605114450323077
+    fmt: .3f
+    label: epicl_A, main, log_loss mean
+    display: '0.226'
+  epicl_A_main_macro_f1_mean:
+    value: 0.8794971263900159
+    fmt: .3f
+    label: epicl_A, main, macro_f1 mean
+    display: '0.879'
+  epicl_A_main_brier_mean:
+    value: 0.06662145070733122
+    fmt: .3f
+    label: epicl_A, main, brier mean
+    display: '0.067'
+  epicl_B_main_log_loss_mean:
+    value: 0.226948027730485
+    fmt: .3f
+    label: epicl_B, main, log_loss mean
+    display: '0.227'
+  epicl_B_main_macro_f1_mean:
+    value: 0.8712660884613532
+    fmt: .3f
+    label: epicl_B, main, macro_f1 mean
+    display: '0.871'
+  epicl_B_main_brier_mean:
+    value: 0.06887585008388739
+    fmt: .3f
+    label: epicl_B, main, brier mean
+    display: '0.069'
+  main_tv_mean:
+    value: 0.014404015905178877
+    fmt: .3f
+    label: 'main: total variation between the two code orders, mean over events and
+      splits'
+    display: '0.014'
+  main_epicl_min_probability:
+    value: 0.0
+    fmt: .2e
+    label: 'main: smallest EpICL category probability before clipping, both orders,
+      all splits'
+    display: '0.00e+00'
+  main_order_A_vs_B_holds:
+    value: false
+    fmt: null
+    label: 'main: order_A_vs_B, R-0027 rule on log loss'
+    display: 'False'
+  main_order_B_vs_A_holds:
+    value: false
+    fmt: null
+    label: 'main: order_B_vs_A, R-0027 rule on log loss'
+    display: 'False'
+  main_tabpfn35_vs_order_A_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_order_A, R-0027 rule on log loss'
+    display: 'False'
+  main_tabpfn35_vs_order_B_holds:
+    value: false
+    fmt: null
+    label: 'main: tabpfn35_vs_order_B, R-0027 rule on log loss'
+    display: 'False'
+  main_order_dependent:
+    value: false
+    fmt: null
+    label: 'main: EpICL probabilities depend on the code order'
+    display: 'False'
+  tabpfn35_top100_log_loss_mean:
+    value: 0.17405183808482
+    fmt: .3f
+    label: tabpfn35, top100, log_loss mean
+    display: '0.174'
+  tabpfn35_top100_macro_f1_mean:
+    value: 0.8430975645288523
+    fmt: .3f
+    label: tabpfn35, top100, macro_f1 mean
+    display: '0.843'
+  tabpfn35_top100_brier_mean:
+    value: 0.08222928290010281
+    fmt: .3f
+    label: tabpfn35, top100, brier mean
+    display: '0.082'
+  epicl_A_top100_log_loss_mean:
+    value: 0.2611069417239178
+    fmt: .3f
+    label: epicl_A, top100, log_loss mean
+    display: '0.261'
+  epicl_A_top100_macro_f1_mean:
+    value: 0.8569961561167425
+    fmt: .3f
+    label: epicl_A, top100, macro_f1 mean
+    display: '0.857'
+  epicl_A_top100_brier_mean:
+    value: 0.07877122579016012
+    fmt: .3f
+    label: epicl_A, top100, brier mean
+    display: '0.079'
+  epicl_B_top100_log_loss_mean:
+    value: 0.2581792305738117
+    fmt: .3f
+    label: epicl_B, top100, log_loss mean
+    display: '0.258'
+  epicl_B_top100_macro_f1_mean:
+    value: 0.8444814441148439
+    fmt: .3f
+    label: epicl_B, top100, macro_f1 mean
+    display: '0.844'
+  epicl_B_top100_brier_mean:
+    value: 0.08013115331719949
+    fmt: .3f
+    label: epicl_B, top100, brier mean
+    display: '0.080'
+  top100_tv_mean:
+    value: 0.016880663337139643
+    fmt: .3f
+    label: 'top100: total variation between the two code orders, mean over events
+      and splits'
+    display: '0.017'
+  top100_epicl_min_probability:
+    value: 0.0
+    fmt: .2e
+    label: 'top100: smallest EpICL category probability before clipping, both orders,
+      all splits'
+    display: '0.00e+00'
+  top100_order_A_vs_B_holds:
+    value: false
+    fmt: null
+    label: 'top100: order_A_vs_B, R-0027 rule on log loss'
+    display: 'False'
+  top100_order_B_vs_A_holds:
+    value: false
+    fmt: null
+    label: 'top100: order_B_vs_A, R-0027 rule on log loss'
+    display: 'False'
+  top100_tabpfn35_vs_order_A_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_order_A, R-0027 rule on log loss'
+    display: 'False'
+  top100_tabpfn35_vs_order_B_holds:
+    value: false
+    fmt: null
+    label: 'top100: tabpfn35_vs_order_B, R-0027 rule on log loss'
+    display: 'False'
+  top100_order_dependent:
+    value: false
+    fmt: null
+    label: 'top100: EpICL probabilities depend on the code order'
+    display: 'False'
+meta:
+  method: 'EpICL regression on the root-cause codes against a classifier.
+
+
+    Workstream L-D0, design fixed before the run in
+
+    anomalies_llrf_local/LLRF_SP2_design_L_D0_epicl_coding_20261206.md.
+
+    Data, splits and columns of investigate_tabular_fm.py (R-0027).
+
+
+    EpICL (epicl EpICLRegressor, defaults) is fit on the category code as
+
+    a number, in two code orders: A, the dataset''s column order; B, the
+
+    permutation default_rng(0).permutation(7) of A. Category probabilities
+
+    come from the predictive CDF F: P(k) = F(k + 0.5) - F(k - 0.5), the end
+
+    codes taking the tails. Reference: the TabPFN-3.5 classifier.
+
+    Configurations: main (all columns) and top 100 columns by RF
+
+    importance on the train fold. Metrics: log loss (primary), macro-F1,
+
+    Brier score; total variation distance between the two orders.
+
+
+    Rule of R-0027 on log loss (at least 9 of the 10 paired splits in one
+
+    direction and mean paired difference above the reference split std):
+
+    order A against order B (order dependence), each order against
+
+    TabPFN-3.5 (usefulness).'
+  categories:
+  - Seuil pick-up
+  - Coupure externe rapide
+  - Absence autorisation RF
+  - Seuil de vide
+  - Claquage ou quench cavité
+  - Dép seuil de sécurité RF
+  - Rég signal RF hors tolérance
+  orders:
+    A:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    B:
+    - 2
+    - 4
+    - 3
+    - 6
+    - 5
+    - 0
+    - 1
+  packages:
+    epicl: 0.1.0
+    torch: 2.14.1+cu126
+    tabpfn: 10.3.0
+    scikit-learn: 1.6.1
+    numpy: 1.26.4
+  device: NVIDIA A100-SXM4-80GB
+  summary:
+    main:
+      tests:
+        order_A_vs_B:
+          n_lower: 7
+          mean_diff: 0.0008968832272542735
+          ref_std: 0.08934611020527496
+          holds: false
+        order_B_vs_A:
+          n_lower: 3
+          mean_diff: -0.0008968832272542735
+          ref_std: 0.09221057155604398
+          holds: false
+        tabpfn35_vs_order_A:
+          n_lower: 9
+          mean_diff: 0.06221021098847427
+          ref_std: 0.09221057155604398
+          holds: false
+        tabpfn35_vs_order_B:
+          n_lower: 9
+          mean_diff: 0.06310709421572855
+          ref_std: 0.08934611020527496
+          holds: false
+      tv_per_split:
+      - 0.012837004852407203
+      - 0.013687308888538407
+      - 0.016444930170600634
+      - 0.015745714554406143
+      - 0.012591449929347635
+      - 0.016025687582611945
+      - 0.01492773966723262
+      - 0.014665429972568159
+      - 0.013574048701763904
+      - 0.013540844732312127
+      epicl_min_probability_per_split:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+    top100:
+      tests:
+        order_A_vs_B:
+          n_lower: 5
+          mean_diff: -0.0029277111501061466
+          ref_std: 0.11371143281396572
+          holds: false
+        order_B_vs_A:
+          n_lower: 5
+          mean_diff: 0.0029277111501061466
+          ref_std: 0.12098791847957703
+          holds: false
+        tabpfn35_vs_order_A:
+          n_lower: 8
+          mean_diff: 0.08705510363909781
+          ref_std: 0.12098791847957703
+          holds: false
+        tabpfn35_vs_order_B:
+          n_lower: 8
+          mean_diff: 0.08412739248899166
+          ref_std: 0.11371143281396572
+          holds: false
+      tv_per_split:
+      - 0.014597849781898332
+      - 0.015976735914786717
+      - 0.018904349942813158
+      - 0.01876536629423835
+      - 0.01618947089301469
+      - 0.018308608608412717
+      - 0.017636008376546
+      - 0.014703490047935718
+      - 0.016602706782020055
+      - 0.017122046729730656
+      epicl_min_probability_per_split:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+  rows:
+  - model: tabpfn35
+    config: main
+    split: 0
+    log_loss: 0.1793352916929006
+    macro_f1: 0.8639159766522918
+    brier: 0.07534558382457386
+  - model: epicl_A
+    config: main
+    split: 0
+    log_loss: 0.2960281562878155
+    macro_f1: 0.9047585812094586
+    brier: 0.06456719849663195
+  - model: epicl_B
+    config: main
+    split: 0
+    log_loss: 0.30078958056385563
+    macro_f1: 0.8488919249190329
+    brier: 0.06840331596037447
+  - model: tabpfn35
+    config: top100
+    split: 0
+    log_loss: 0.19767874000775051
+    macro_f1: 0.8639976246595876
+    brier: 0.08729080439917464
+  - model: epicl_A
+    config: top100
+    split: 0
+    log_loss: 0.33116174718866265
+    macro_f1: 0.909433204506546
+    brier: 0.0745274031440074
+  - model: epicl_B
+    config: top100
+    split: 0
+    log_loss: 0.3228091695323469
+    macro_f1: 0.8696972453561613
+    brier: 0.07818227547149775
+  - model: tabpfn35
+    config: main
+    split: 1
+    log_loss: 0.22241881256364784
+    macro_f1: 0.7804972925846523
+    brier: 0.08946970657406504
+  - model: epicl_A
+    config: main
+    split: 1
+    log_loss: 0.41179675663483756
+    macro_f1: 0.7845058065950653
+    brier: 0.08392955138231732
+  - model: epicl_B
+    config: main
+    split: 1
+    log_loss: 0.4247445748836942
+    macro_f1: 0.779569374703888
+    brier: 0.08812299987604724
+  - model: tabpfn35
+    config: top100
+    split: 1
+    log_loss: 0.2384907495172646
+    macro_f1: 0.7810899243449654
+    brier: 0.10083882664787161
+  - model: epicl_A
+    config: top100
+    split: 1
+    log_loss: 0.5118261894538378
+    macro_f1: 0.7845712368930154
+    brier: 0.09437038206195819
+  - model: epicl_B
+    config: top100
+    split: 1
+    log_loss: 0.5177913765938147
+    macro_f1: 0.776829915787955
+    brier: 0.09350201432877209
+  - model: tabpfn35
+    config: main
+    split: 2
+    log_loss: 0.14599533932649283
+    macro_f1: 0.8855733263381659
+    brier: 0.07016761653279571
+  - model: epicl_A
+    config: main
+    split: 2
+    log_loss: 0.18114607542564043
+    macro_f1: 0.8841905520737595
+    brier: 0.06715443150822034
+  - model: epicl_B
+    config: main
+    split: 2
+    log_loss: 0.17592341188745567
+    macro_f1: 0.886138272019517
+    brier: 0.07452742733019127
+  - model: tabpfn35
+    config: top100
+    split: 2
+    log_loss: 0.1588937354951968
+    macro_f1: 0.8941966494663179
+    brier: 0.07825329633584785
+  - model: epicl_A
+    config: top100
+    split: 2
+    log_loss: 0.22958421180954444
+    macro_f1: 0.8875159006499505
+    brier: 0.08087792973841101
+  - model: epicl_B
+    config: top100
+    split: 2
+    log_loss: 0.20086120364982438
+    macro_f1: 0.8811864695738946
+    brier: 0.0870494941178263
+  - model: tabpfn35
+    config: main
+    split: 3
+    log_loss: 0.15807921967540697
+    macro_f1: 0.8196899522492069
+    brier: 0.07388581225366475
+  - model: epicl_A
+    config: main
+    split: 3
+    log_loss: 0.19039284359913156
+    macro_f1: 0.914470262434824
+    brier: 0.06164030465141093
+  - model: epicl_B
+    config: main
+    split: 3
+    log_loss: 0.19704182787794075
+    macro_f1: 0.9109461576192233
+    brier: 0.06259673595116996
+  - model: tabpfn35
+    config: top100
+    split: 3
+    log_loss: 0.14662537574394907
+    macro_f1: 0.8112188691112289
+    brier: 0.07186472642968329
+  - model: epicl_A
+    config: top100
+    split: 3
+    log_loss: 0.16564758848468597
+    macro_f1: 0.8819836217973486
+    brier: 0.0675669612585331
+  - model: epicl_B
+    config: top100
+    split: 3
+    log_loss: 0.19923699688213434
+    macro_f1: 0.8181167121323866
+    brier: 0.06690088580063729
+  - model: tabpfn35
+    config: main
+    split: 4
+    log_loss: 0.1270864531748308
+    macro_f1: 0.8105026984344395
+    brier: 0.0615286912711371
+  - model: epicl_A
+    config: main
+    split: 4
+    log_loss: 0.10768795262754453
+    macro_f1: 0.8694281475367239
+    brier: 0.05268602682820708
+  - model: epicl_B
+    config: main
+    split: 4
+    log_loss: 0.10818271665330328
+    macro_f1: 0.8690442695034841
+    brier: 0.056603679743084966
+  - model: tabpfn35
+    config: top100
+    split: 4
+    log_loss: 0.12840010749258193
+    macro_f1: 0.8089561319788379
+    brier: 0.06480687738400394
+  - model: epicl_A
+    config: top100
+    split: 4
+    log_loss: 0.12044058142042435
+    macro_f1: 0.8664706292099282
+    brier: 0.061214944552522146
+  - model: epicl_B
+    config: top100
+    split: 4
+    log_loss: 0.12256284610044355
+    macro_f1: 0.8077228090821196
+    brier: 0.06716847813987567
+  - model: tabpfn35
+    config: main
+    split: 5
+    log_loss: 0.20729429738408559
+    macro_f1: 0.7895837132927391
+    brier: 0.0954535482371864
+  - model: epicl_A
+    config: main
+    split: 5
+    log_loss: 0.34897565883350923
+    macro_f1: 0.7946212689916595
+    brier: 0.08365115773070547
+  - model: epicl_B
+    config: main
+    split: 5
+    log_loss: 0.31294348176032893
+    macro_f1: 0.7750098937394218
+    brier: 0.08405395745992925
+  - model: tabpfn35
+    config: top100
+    split: 5
+    log_loss: 0.22866050471300148
+    macro_f1: 0.7790895830435873
+    brier: 0.10888670332462985
+  - model: epicl_A
+    config: top100
+    split: 5
+    log_loss: 0.4341816892956601
+    macro_f1: 0.7806302996831326
+    brier: 0.10453086321355502
+  - model: epicl_B
+    config: top100
+    split: 5
+    log_loss: 0.3625098946882076
+    macro_f1: 0.7621874129137206
+    brier: 0.10512099456195473
+  - model: tabpfn35
+    config: main
+    split: 6
+    log_loss: 0.17527066430460908
+    macro_f1: 0.8999185020265383
+    brier: 0.08551860454876666
+  - model: epicl_A
+    config: main
+    split: 6
+    log_loss: 0.23538734519320048
+    macro_f1: 0.8983763282803416
+    brier: 0.08253032627776184
+  - model: epicl_B
+    config: main
+    split: 6
+    log_loss: 0.23819744173007526
+    macro_f1: 0.8900092154425318
+    brier: 0.0869727627998739
+  - model: tabpfn35
+    config: top100
+    split: 6
+    log_loss: 0.1833480542346052
+    macro_f1: 0.9051248045195787
+    brier: 0.08841620290655774
+  - model: epicl_A
+    config: top100
+    split: 6
+    log_loss: 0.2536231553165533
+    macro_f1: 0.791794386709016
+    brier: 0.09248341530368784
+  - model: epicl_B
+    config: top100
+    split: 6
+    log_loss: 0.2682453290458539
+    macro_f1: 0.8472328310835066
+    brier: 0.09367016234854077
+  - model: tabpfn35
+    config: main
+    split: 7
+    log_loss: 0.12412011799656074
+    macro_f1: 0.863126486184253
+    brier: 0.05781312828741305
+  - model: epicl_A
+    config: main
+    split: 7
+    log_loss: 0.14948799341923874
+    macro_f1: 0.9043742236396997
+    brier: 0.053580981431213814
+  - model: epicl_B
+    config: main
+    split: 7
+    log_loss: 0.1750120852032043
+    macro_f1: 0.9342824417274617
+    brier: 0.052456763871777626
+  - model: tabpfn35
+    config: top100
+    split: 7
+    log_loss: 0.13187428797064318
+    macro_f1: 0.8557004738273859
+    brier: 0.0659230150514488
+  - model: epicl_A
+    config: top100
+    split: 7
+    log_loss: 0.18351470090703187
+    macro_f1: 0.8915936603803533
+    brier: 0.07233711755764237
+  - model: epicl_B
+    config: top100
+    split: 7
+    log_loss: 0.1702553598577607
+    macro_f1: 0.9179434723472782
+    brier: 0.07062519109186388
+  - model: tabpfn35
+    config: main
+    split: 8
+    log_loss: 0.14282009673824977
+    macro_f1: 0.8981103907484139
+    brier: 0.06934391718731464
+  - model: epicl_A
+    config: main
+    split: 8
+    log_loss: 0.14806806338167097
+    macro_f1: 0.9163295381079308
+    brier: 0.06275444406680263
+  - model: epicl_B
+    config: main
+    split: 8
+    log_loss: 0.15166218236032109
+    macro_f1: 0.9031413764908013
+    brier: 0.06201374810373382
+  - model: tabpfn35
+    config: top100
+    split: 8
+    log_loss: 0.1582726257793593
+    macro_f1: 0.8736525076408084
+    brier: 0.07842094085294485
+  - model: epicl_A
+    config: top100
+    split: 8
+    log_loss: 0.15359696027682224
+    macro_f1: 0.8766377342419804
+    brier: 0.07186789680920982
+  - model: epicl_B
+    config: top100
+    split: 8
+    log_loss: 0.14177227279387986
+    macro_f1: 0.876961846964609
+    brier: 0.07078048144910265
+  - model: tabpfn35
+    config: main
+    split: 9
+    log_loss: 0.1559890422907806
+    macro_f1: 0.8945860525003188
+    brier: 0.06742183443383046
+  - model: epicl_A
+    config: main
+    split: 9
+    log_loss: 0.19154059962971856
+    macro_f1: 0.9239165550306954
+    brier: 0.05372008470004074
+  - model: epicl_B
+    config: main
+    split: 9
+    log_loss: 0.18498297438467115
+    macro_f1: 0.91562795844817
+    brier: 0.053007109742691155
+  - model: tabpfn35
+    config: top100
+    split: 9
+    log_loss: 0.16827419989384804
+    macro_f1: 0.8579490766962253
+    brier: 0.07759143566886563
+  - model: epicl_A
+    config: top100
+    split: 9
+    log_loss: 0.22749259308595546
+    macro_f1: 0.8993308870961533
+    brier: 0.0679353442620742
+  - model: epicl_B
+    config: top100
+    split: 9
+    log_loss: 0.2757478565938508
+    macro_f1: 0.8869357259068086
+    brier: 0.06831155586192367

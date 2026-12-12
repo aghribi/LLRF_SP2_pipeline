@@ -1,0 +1,449 @@
+phase: L_D1d_onsets
+generated_at: '2026-12-09T22:13:30.522468+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8
+  script: pipeline/00_scripts/excursion_onset.py
+  code_branch: main
+  code_version: v7.1-102-gbab902c
+  code_commit: bab902c54b40e8abf9ba826e6105519456fb4003
+  slurm_job: '66528361'
+metrics:
+  positive_control:
+    value: 0.34550766983199416
+    fmt: .3f
+    label: Fault events whose block ending at the current onset is above threshold
+      (alpha 5 %)
+    display: '0.346'
+  moved_fault_with_room:
+    value: 258
+    fmt: d
+    label: Fault events moved by at least one window, with room for a criterion window
+      (alpha 5 %)
+    display: '258'
+  moved_fault:
+    value: 0.19576333089846604
+    fmt: .3f
+    label: Share of fault events moved (alpha 5 %)
+    display: '0.196'
+  moved_normal:
+    value: 0.00205761316872428
+    fmt: .3f
+    label: Share of normal events moved (alpha 5 %)
+    display: '0.002'
+  gate0_passed:
+    value: false
+    fmt: null
+    label: Gate 0 passed
+    display: 'False'
+  n_events:
+    value: 2827
+    fmt: d
+    label: Events with block statistics
+    display: '2827'
+  n_excluded:
+    value: 38
+    fmt: d
+    label: Events excluded before the blocks
+    display: '38'
+meta:
+  method: 'Excursion onset of every event, stage 1a of L-D1d, and gate 0.
+
+
+    Design: anomalies_llrf_local/LLRF_SP2_design_L_D1d_excursion_onset_20261209.md
+
+    (approved 2026-12-09).
+
+
+    Blocks of one window (34 ms), stepped by a quarter window, counted back
+
+    from the current onset (the earlier of the trigger and the AMPT onset)
+
+    to the end of the fixed reference (the 100 ms after high-pass
+
+    settling). Per block and analog channel: level, |mean - reference mean|
+
+    of the unfiltered signal, and spread, std of the high-pass filtered
+
+    signal (filter from the steady state of the first sample), each over
+
+    its reference std floored at the 5th percentile of normal events of
+
+    the same dt class. Thresholds: one upper quantile q of each part over
+
+    the normal blocks of a dt class, q set so that a share alpha of normal
+
+    search ranges, cut to lengths drawn from the fault search lengths of
+
+    the class, hold one block above threshold. Excursion onset: end of the
+
+    first block of the last run of blocks above threshold (gaps of at most
+
+    one block) that reaches the current onset; moved if at least one
+
+    window before it.
+
+
+    --chunk i --n-chunks n writes the block statistics of part i;
+
+    --calibrate joins them, writes the onsets per alpha and the manifest
+
+    L_D1d_onsets with gate 0.'
+  gate0:
+    positive_control: false
+    power: false
+  gate0_bars:
+    positive_control: 0.5
+    moved_fault_with_room: 300
+  per_alpha:
+    '0.01':
+      q:
+        -1.0: 0.9999888916045165
+        11.356860963627696: 0.9999949195253066
+      rate_reached:
+        -1.0: 0.0
+        11.356860963627696: 0.0
+      positive_control: 0.2483564645726808
+      positive_control_per_dt:
+        1.1356860963860527: 0.0
+        2.839215240906924: 0.0
+        5.678430481813848: 0.619
+        11.356860963627696: 0.2457
+        22.713721927255392: 0.0714
+        113.56860963627696: 0.0
+      moved_fault: 0.1760409057706355
+      moved_normal: 0.0
+      moved_fault_with_room: 232
+      moved_per_category:
+        Absence autorisation RF: 0.0183
+        Claquage ou quench cavité: 0.0
+        Coupure externe rapide: 0.0
+        Dép seuil de sécurité RF: 0.8765
+        Normal: 0.0
+        Rég signal RF hors tolérance: 0.1438
+        Seuil de vide: 0.6
+        Seuil pick-up: 0.266
+      shift_ms_quantiles_moved_fault:
+        '0.05': 34.07058289088309
+        '0.5': 59.623520059045404
+        '0.95': 417.36464041331783
+      excluded_no_room:
+        fault: 9
+        normal: 0
+      channel_setting_onset:
+        spread|PhaseCav: 118
+        spread|Ucav: 27
+        spread|vide: 22
+        level|PhaseCav: 14
+        spread|I modulateur: 13
+        spread|DPCI: 13
+        level|vide: 8
+        level|Ucav: 5
+    '0.05':
+      q:
+        -1.0: 0.9999666748130949
+        11.356860963627696: 0.9995681596492432
+      rate_reached:
+        -1.0: 0.0455
+        11.356860963627696: 0.0497
+      positive_control: 0.34550766983199416
+      positive_control_per_dt:
+        1.1356860963860527: 0.0
+        2.839215240906924: 0.0
+        5.678430481813848: 0.619
+        11.356860963627696: 0.3459
+        22.713721927255392: 0.0714
+        113.56860963627696: 0.0
+      moved_fault: 0.19576333089846604
+      moved_normal: 0.00205761316872428
+      moved_fault_with_room: 258
+      moved_per_category:
+        Absence autorisation RF: 0.0366
+        Claquage ou quench cavité: 0.0
+        Coupure externe rapide: 0.0
+        Dép seuil de sécurité RF: 0.8889
+        Normal: 0.0021
+        Rég signal RF hors tolérance: 0.1605
+        Seuil de vide: 0.6222
+        Seuil pick-up: 0.3298
+      shift_ms_quantiles_moved_fault:
+        '0.05': 34.07058289088309
+        '0.5': 59.623520059045404
+        '0.95': 417.36464041331783
+      excluded_no_room:
+        fault: 10
+        normal: 0
+      channel_setting_onset:
+        spread|PhaseCav: 86
+        spread|Ucav: 77
+        spread|vide: 31
+        spread|DPCI: 14
+        spread|I modulateur: 11
+        level|I modulateur: 11
+        level|PhaseCav: 10
+        level|DPCI: 8
+    '0.1':
+      q:
+        -1.0: 0.9994779054009086
+        11.356860963627696: 0.9986841570480465
+      rate_reached:
+        -1.0: 0.1
+        11.356860963627696: 0.0987
+      positive_control: 0.40321402483564645
+      positive_control_per_dt:
+        1.1356860963860527: 0.0
+        2.839215240906924: 0.0
+        5.678430481813848: 0.619
+        11.356860963627696: 0.4054
+        22.713721927255392: 0.0714
+        113.56860963627696: 0.0
+      moved_fault: 0.2205989773557341
+      moved_normal: 0.0075445816186556925
+      moved_fault_with_room: 292
+      moved_per_category:
+        Absence autorisation RF: 0.064
+        Claquage ou quench cavité: 0.0
+        Coupure externe rapide: 0.0
+        Dép seuil de sécurité RF: 0.9383
+        Normal: 0.0075
+        Rég signal RF hors tolérance: 0.1797
+        Seuil de vide: 0.6667
+        Seuil pick-up: 0.3723
+      shift_ms_quantiles_moved_fault:
+        '0.05': 34.07058289088309
+        '0.5': 59.623520059045404
+        '0.95': 425.8822861360386
+      excluded_no_room:
+        fault: 10
+        normal: 0
+      channel_setting_onset:
+        spread|PhaseCav: 99
+        spread|Ucav: 79
+        spread|vide: 39
+        level|DPCI: 32
+        spread|DPCI: 15
+        level|PhaseCav: 10
+        level|Ucav: 7
+        spread|MODP: 6
+    '0.2':
+      q:
+        -1.0: 0.9945902112817748
+        11.356860963627696: 0.9957069988622607
+      rate_reached:
+        -1.0: 0.2
+        11.356860963627696: 0.1988
+      positive_control: 0.5178962746530315
+      positive_control_per_dt:
+        1.1356860963860527: 0.3333
+        2.839215240906924: 0.0
+        5.678430481813848: 0.7143
+        11.356860963627696: 0.5154
+        22.713721927255392: 0.5714
+        113.56860963627696: 0.3333
+      moved_fault: 0.26004382761139516
+      moved_normal: 0.019890260631001373
+      moved_fault_with_room: 344
+      moved_per_category:
+        Absence autorisation RF: 0.1006
+        Claquage ou quench cavité: 0.0
+        Coupure externe rapide: 0.0
+        Dép seuil de sécurité RF: 0.963
+        Normal: 0.0199
+        Rég signal RF hors tolérance: 0.2092
+        Seuil de vide: 0.7333
+        Seuil pick-up: 0.5213
+      shift_ms_quantiles_moved_fault:
+        '0.05': 34.07058289088309
+        '0.5': 76.65881150448695
+        '0.95': 581.3293205756927
+      excluded_no_room:
+        fault: 12
+        normal: 0
+      channel_setting_onset:
+        spread|Ucav: 155
+        spread|vide: 47
+        level|DPCI: 41
+        spread|PhaseCav: 38
+        level|courant pickup: 20
+        spread|PhaseUci: 14
+        level|Ucav: 13
+        level|PhaseCav: 11
+  floors:
+    level|A Uamp:
+      -1.0: 0.09292619842332846
+      11.356860963627696: 0.06756112544542417
+    level|A Ucr:
+      -1.0: 0.0778844859927238
+      11.356860963627696: 0.06942789552653711
+    level|DPCI:
+      -1.0: 0.6942262261311722
+      11.356860963627696: 0.5233936153554055
+    level|I modulateur:
+      -1.0: 0.37729689663129073
+      11.356860963627696: 0.3667608513579203
+    level|IQ:
+      -1.0: 0.280988207794314
+      11.356860963627696: 0.3140800012300189
+    level|MODP:
+      -1.0: 0.7717750275815299
+      11.356860963627696: 0.5572484332053912
+    level|PhaseCav:
+      -1.0: 0.020464638240701924
+      11.356860963627696: 0.020703733688732576
+    level|PhaseUci:
+      -1.0: 0.5628918567946232
+      11.356860963627696: 0.5163541913157998
+    level|Q modulateur:
+      -1.0: 0.39974828574365623
+      11.356860963627696: 0.4139756677131607
+    level|Ucav:
+      -1.0: 0.0003484595653203867
+      11.356860963627696: 0.00035028696126487635
+    level|Uci:
+      -1.0: 0.0021316729937096365
+      11.356860963627696: 0.0023724183183777654
+    level|courant pickup:
+      -1.0: 0.02081901199217617
+      11.356860963627696: 0.02061648626785053
+    level|vide:
+      -1.0: 1.8423905838915386e-11
+      11.356860963627696: 1.4195870799998841e-11
+    spread|A Uamp:
+      -1.0: 0.06210384590347563
+      11.356860963627696: 0.05749919069019307
+    spread|A Ucr:
+      -1.0: 0.07100325867936497
+      11.356860963627696: 0.05982266947115459
+    spread|DPCI:
+      -1.0: 0.6492802566673974
+      11.356860963627696: 0.4576436704543297
+    spread|I modulateur:
+      -1.0: 0.375351069694351
+      11.356860963627696: 0.3264056492021846
+    spread|IQ:
+      -1.0: 0.2768903378353178
+      11.356860963627696: 0.30279473836836973
+    spread|MODP:
+      -1.0: 0.7217476522438759
+      11.356860963627696: 0.4577030776294835
+    spread|PhaseCav:
+      -1.0: 0.02039132622269047
+      11.356860963627696: 0.020618542789884186
+    spread|PhaseUci:
+      -1.0: 0.4899606989592481
+      11.356860963627696: 0.4505743089699971
+    spread|Q modulateur:
+      -1.0: 0.340197443102814
+      11.356860963627696: 0.35801613871235627
+    spread|Ucav:
+      -1.0: 0.00034556665868156324
+      11.356860963627696: 0.00034839392526636153
+    spread|Uci:
+      -1.0: 0.0021121380890121375
+      11.356860963627696: 0.0023275407590758503
+    spread|courant pickup:
+      -1.0: 0.01630237316755419
+      11.356860963627696: 0.019799317806736383
+    spread|vide:
+      -1.0: 6.29805544096799e-12
+      11.356860963627696: 1.1023230121926734e-11
+  event_channels_at_floor:
+    level|A Uamp: 214
+    level|A Ucr: 255
+    level|DPCI: 313
+    level|I modulateur: 321
+    level|IQ: 300
+    level|MODP: 310
+    level|PhaseCav: 174
+    level|PhaseUci: 315
+    level|Q modulateur: 293
+    level|Ucav: 135
+    level|Uci: 246
+    level|courant pickup: 117
+    level|vide: 111
+    spread|A Uamp: 214
+    spread|A Ucr: 257
+    spread|DPCI: 333
+    spread|I modulateur: 337
+    spread|IQ: 311
+    spread|MODP: 325
+    spread|PhaseCav: 166
+    spread|PhaseUci: 337
+    spread|Q modulateur: 298
+    spread|Ucav: 171
+    spread|Uci: 253
+    spread|courant pickup: 116
+    spread|vide: 111
+  ref_std_median:
+    normal:
+      ref_std|level|A Uamp: 0.245021
+      ref_std|level|A Ucr: 0.12287
+      ref_std|level|DPCI: 1.500895
+      ref_std|level|I modulateur: 1.387737
+      ref_std|level|IQ: 0.836156
+      ref_std|level|MODP: 1.668805
+      ref_std|level|PhaseCav: 0.022278
+      ref_std|level|PhaseUci: 1.522615
+      ref_std|level|Q modulateur: 1.465218
+      ref_std|level|Ucav: 0.000509
+      ref_std|level|Uci: 0.011829
+      ref_std|level|courant pickup: 0.022878
+      ref_std|level|vide: 0.0
+      ref_std|spread|A Uamp: 0.19004
+      ref_std|spread|A Ucr: 0.104463
+      ref_std|spread|DPCI: 1.251161
+      ref_std|spread|I modulateur: 1.265653
+      ref_std|spread|IQ: 0.788524
+      ref_std|spread|MODP: 1.425917
+      ref_std|spread|PhaseCav: 0.022183
+      ref_std|spread|PhaseUci: 1.256112
+      ref_std|spread|Q modulateur: 1.343631
+      ref_std|spread|Ucav: 0.000504
+      ref_std|spread|Uci: 0.011342
+      ref_std|spread|courant pickup: 0.020746
+      ref_std|spread|vide: 0.0
+    fault:
+      ref_std|level|A Uamp: 0.233965
+      ref_std|level|A Ucr: 0.114055
+      ref_std|level|DPCI: 1.667066
+      ref_std|level|I modulateur: 1.177695
+      ref_std|level|IQ: 0.941897
+      ref_std|level|MODP: 1.803331
+      ref_std|level|PhaseCav: 0.022237
+      ref_std|level|PhaseUci: 1.667835
+      ref_std|level|Q modulateur: 1.44699
+      ref_std|level|Ucav: 0.000497
+      ref_std|level|Uci: 0.011915
+      ref_std|level|courant pickup: 0.022559
+      ref_std|level|vide: 0.0
+      ref_std|spread|A Uamp: 0.191691
+      ref_std|spread|A Ucr: 0.096688
+      ref_std|spread|DPCI: 1.519784
+      ref_std|spread|I modulateur: 1.116479
+      ref_std|spread|IQ: 0.922823
+      ref_std|spread|MODP: 1.710683
+      ref_std|spread|PhaseCav: 0.022054
+      ref_std|spread|PhaseUci: 1.53378
+      ref_std|spread|Q modulateur: 1.370156
+      ref_std|spread|Ucav: 0.000472
+      ref_std|spread|Uci: 0.011162
+      ref_std|spread|courant pickup: 0.020759
+      ref_std|spread|vide: 0.0
+  excluded_per_reason:
+  - category: Absence autorisation RF
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  - category: Dép seuil de sécurité RF
+    reason: buffer shorter than settling, reference and window
+    n: 5
+  - category: Normal
+    reason: buffer shorter than settling, reference and window
+    n: 20
+  - category: Rég signal RF hors tolérance
+    reason: buffer shorter than settling, reference and window
+    n: 11
+  - category: Seuil de vide
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  n_blocks: 224587
+  output: $LLRF_STORE/d1d_excursion_v8/onsets_all.parquet

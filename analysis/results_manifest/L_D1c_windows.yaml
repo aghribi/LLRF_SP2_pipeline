@@ -1,0 +1,2166 @@
+phase: L_D1c_windows
+generated_at: '2026-12-09T07:53:40.646582+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8
+  script: pipeline/00_scripts/extract_time_to_trip_windows.py
+  code_branch: main
+  code_version: v7.1-99-g15032f9
+  code_commit: 15032f91277ce88a7fb336ec452ebbf04e7f7d7b
+  slurm_job: '66396860'
+metrics:
+  n_rows:
+    value: 33904
+    fmt: d
+    label: Window rows
+    display: '33904'
+  n_features:
+    value: 594
+    fmt: d
+    label: Feature columns per row
+    display: '594'
+  n_fault_events:
+    value: 1369
+    fmt: d
+    label: Fault events kept
+    display: '1369'
+  n_normal_events:
+    value: 1458
+    fmt: d
+    label: Normal events kept
+    display: '1458'
+  n_excluded:
+    value: 40
+    fmt: d
+    label: Events excluded or without a criterion window
+    display: '40'
+  n_onset_ampt_earlier:
+    value: 745
+    fmt: d
+    label: Events with the AMPT onset before the trigger
+    display: '745'
+  n_onset_ampt_later:
+    value: 0
+    fmt: d
+    label: Events with the AMPT onset after the trigger
+    display: '0'
+  settle_ms_max:
+    value: 165.24232702078297
+    fmt: .1f
+    label: High-pass settling time, largest dt (ms)
+    display: '165.2'
+  n_nan_cells:
+    value: 0
+    fmt: d
+    label: Feature cells that are NaN
+    display: '0'
+  n_ampt_fallback:
+    value: 0
+    fmt: d
+    label: Events whose AMPT refinement failed (trigger kept)
+    display: '0'
+meta:
+  method: 'Pre-onset windows with their time to onset, stage 1 of L-D1 and L-D1c.
+
+
+    Designs: anomalies_llrf_local/LLRF_SP2_design_L_D1_time_to_trip_20261207.md
+
+    (approved 2026-12-07), and for --reference local
+
+    LLRF_SP2_design_L_D1c_local_reference_20261208.md (approved 2026-12-08).
+
+
+    Every fault and normal event of the dataset. Onset: the earlier of the
+
+    informatic trigger and the AMPT-refined onset. Per event, one window
+
+    ending at the onset and 5 windows ending t before it, t log-uniform in
+
+    [window, buffer - settling - reference - window], default_rng(event).
+
+    Signals are z-scored with a fixed reference, the 100 ms after the
+
+    high-pass filter has settled, the same for all windows of the event.
+
+    Two arms: high-pass from the steady state of the first sample
+
+    (''filtered''), no high-pass (''unfiltered''). Features: the step 05
+
+    columns (true_precursor_columns), recomputed on each window.
+
+
+    --reference local (L-D1c, design of 2026-12-08): each window is
+
+    z-scored with the 100 ms ending at its start instead; same events,
+
+    onsets, windows and t. It also writes, per window and channel, the
+
+    ratio of the local to the fixed reference std (filtered or raw,
+
+    before z-scoring).
+
+
+    --chunk i --n-chunks n writes part i; --merge joins the parts and
+
+    writes the manifest (L_D1_windows, or L_D1c_windows).'
+  feature_columns:
+  - A Uamp binary_cusum_max
+  - A Uamp binary_cusum_min
+  - A Uamp binary_early_late_diff
+  - A Uamp binary_early_late_ratio
+  - A Uamp binary_segment_early_mean
+  - A Uamp binary_segment_early_slope
+  - A Uamp binary_segment_early_std
+  - A Uamp binary_segment_late_mean
+  - A Uamp binary_segment_late_slope
+  - A Uamp binary_segment_late_std
+  - A Uamp binary_segment_mid_early_mean
+  - A Uamp binary_segment_mid_early_slope
+  - A Uamp binary_segment_mid_early_std
+  - A Uamp binary_segment_mid_late_mean
+  - A Uamp binary_segment_mid_late_slope
+  - A Uamp binary_segment_mid_late_std
+  - A Uamp binary_segment_mid_mean
+  - A Uamp binary_segment_mid_slope
+  - A Uamp binary_segment_mid_std
+  - A Uamp binary_trend_acceleration
+  - A Uamp binary_trend_slope
+  - A Uamp binary_var_ratio_late_early
+  - A Uamp_cusum_max
+  - A Uamp_cusum_min
+  - A Uamp_early_late_diff
+  - A Uamp_early_late_ratio
+  - A Uamp_segment_early_mean
+  - A Uamp_segment_early_slope
+  - A Uamp_segment_early_std
+  - A Uamp_segment_late_mean
+  - A Uamp_segment_late_slope
+  - A Uamp_segment_late_std
+  - A Uamp_segment_mid_early_mean
+  - A Uamp_segment_mid_early_slope
+  - A Uamp_segment_mid_early_std
+  - A Uamp_segment_mid_late_mean
+  - A Uamp_segment_mid_late_slope
+  - A Uamp_segment_mid_late_std
+  - A Uamp_segment_mid_mean
+  - A Uamp_segment_mid_slope
+  - A Uamp_segment_mid_std
+  - A Uamp_trend_acceleration
+  - A Uamp_trend_slope
+  - A Uamp_var_ratio_late_early
+  - A Ucr binary_cusum_max
+  - A Ucr binary_cusum_min
+  - A Ucr binary_early_late_diff
+  - A Ucr binary_early_late_ratio
+  - A Ucr binary_segment_early_mean
+  - A Ucr binary_segment_early_slope
+  - A Ucr binary_segment_early_std
+  - A Ucr binary_segment_late_mean
+  - A Ucr binary_segment_late_slope
+  - A Ucr binary_segment_late_std
+  - A Ucr binary_segment_mid_early_mean
+  - A Ucr binary_segment_mid_early_slope
+  - A Ucr binary_segment_mid_early_std
+  - A Ucr binary_segment_mid_late_mean
+  - A Ucr binary_segment_mid_late_slope
+  - A Ucr binary_segment_mid_late_std
+  - A Ucr binary_segment_mid_mean
+  - A Ucr binary_segment_mid_slope
+  - A Ucr binary_segment_mid_std
+  - A Ucr binary_trend_acceleration
+  - A Ucr binary_trend_slope
+  - A Ucr binary_var_ratio_late_early
+  - A Ucr_cusum_max
+  - A Ucr_cusum_min
+  - A Ucr_early_late_diff
+  - A Ucr_early_late_ratio
+  - A Ucr_segment_early_mean
+  - A Ucr_segment_early_slope
+  - A Ucr_segment_early_std
+  - A Ucr_segment_late_mean
+  - A Ucr_segment_late_slope
+  - A Ucr_segment_late_std
+  - A Ucr_segment_mid_early_mean
+  - A Ucr_segment_mid_early_slope
+  - A Ucr_segment_mid_early_std
+  - A Ucr_segment_mid_late_mean
+  - A Ucr_segment_mid_late_slope
+  - A Ucr_segment_mid_late_std
+  - A Ucr_segment_mid_mean
+  - A Ucr_segment_mid_slope
+  - A Ucr_segment_mid_std
+  - A Ucr_trend_acceleration
+  - A Ucr_trend_slope
+  - A Ucr_var_ratio_late_early
+  - DPCI_cusum_max
+  - DPCI_cusum_min
+  - DPCI_early_late_diff
+  - DPCI_early_late_ratio
+  - DPCI_segment_early_mean
+  - DPCI_segment_early_slope
+  - DPCI_segment_early_std
+  - DPCI_segment_late_mean
+  - DPCI_segment_late_slope
+  - DPCI_segment_late_std
+  - DPCI_segment_mid_early_mean
+  - DPCI_segment_mid_early_slope
+  - DPCI_segment_mid_early_std
+  - DPCI_segment_mid_late_mean
+  - DPCI_segment_mid_late_slope
+  - DPCI_segment_mid_late_std
+  - DPCI_segment_mid_mean
+  - DPCI_segment_mid_slope
+  - DPCI_segment_mid_std
+  - DPCI_trend_acceleration
+  - DPCI_trend_slope
+  - DPCI_var_ratio_late_early
+  - I Fref binary_cusum_max
+  - I Fref binary_cusum_min
+  - I Fref binary_early_late_diff
+  - I Fref binary_early_late_ratio
+  - I Fref binary_segment_early_mean
+  - I Fref binary_segment_early_slope
+  - I Fref binary_segment_early_std
+  - I Fref binary_segment_late_mean
+  - I Fref binary_segment_late_slope
+  - I Fref binary_segment_late_std
+  - I Fref binary_segment_mid_early_mean
+  - I Fref binary_segment_mid_early_slope
+  - I Fref binary_segment_mid_early_std
+  - I Fref binary_segment_mid_late_mean
+  - I Fref binary_segment_mid_late_slope
+  - I Fref binary_segment_mid_late_std
+  - I Fref binary_segment_mid_mean
+  - I Fref binary_segment_mid_slope
+  - I Fref binary_segment_mid_std
+  - I Fref binary_trend_acceleration
+  - I Fref binary_trend_slope
+  - I Fref binary_var_ratio_late_early
+  - I Ucav binary_cusum_max
+  - I Ucav binary_cusum_min
+  - I Ucav binary_early_late_diff
+  - I Ucav binary_early_late_ratio
+  - I Ucav binary_segment_early_mean
+  - I Ucav binary_segment_early_slope
+  - I Ucav binary_segment_early_std
+  - I Ucav binary_segment_late_mean
+  - I Ucav binary_segment_late_slope
+  - I Ucav binary_segment_late_std
+  - I Ucav binary_segment_mid_early_mean
+  - I Ucav binary_segment_mid_early_slope
+  - I Ucav binary_segment_mid_early_std
+  - I Ucav binary_segment_mid_late_mean
+  - I Ucav binary_segment_mid_late_slope
+  - I Ucav binary_segment_mid_late_std
+  - I Ucav binary_segment_mid_mean
+  - I Ucav binary_segment_mid_slope
+  - I Ucav binary_segment_mid_std
+  - I Ucav binary_trend_acceleration
+  - I Ucav binary_trend_slope
+  - I Ucav binary_var_ratio_late_early
+  - I Uci binary_cusum_max
+  - I Uci binary_cusum_min
+  - I Uci binary_early_late_diff
+  - I Uci binary_early_late_ratio
+  - I Uci binary_segment_early_mean
+  - I Uci binary_segment_early_slope
+  - I Uci binary_segment_early_std
+  - I Uci binary_segment_late_mean
+  - I Uci binary_segment_late_slope
+  - I Uci binary_segment_late_std
+  - I Uci binary_segment_mid_early_mean
+  - I Uci binary_segment_mid_early_slope
+  - I Uci binary_segment_mid_early_std
+  - I Uci binary_segment_mid_late_mean
+  - I Uci binary_segment_mid_late_slope
+  - I Uci binary_segment_mid_late_std
+  - I Uci binary_segment_mid_mean
+  - I Uci binary_segment_mid_slope
+  - I Uci binary_segment_mid_std
+  - I Uci binary_trend_acceleration
+  - I Uci binary_trend_slope
+  - I Uci binary_var_ratio_late_early
+  - I modulateur binary_cusum_max
+  - I modulateur binary_cusum_min
+  - I modulateur binary_early_late_diff
+  - I modulateur binary_early_late_ratio
+  - I modulateur binary_segment_early_mean
+  - I modulateur binary_segment_early_slope
+  - I modulateur binary_segment_early_std
+  - I modulateur binary_segment_late_mean
+  - I modulateur binary_segment_late_slope
+  - I modulateur binary_segment_late_std
+  - I modulateur binary_segment_mid_early_mean
+  - I modulateur binary_segment_mid_early_slope
+  - I modulateur binary_segment_mid_early_std
+  - I modulateur binary_segment_mid_late_mean
+  - I modulateur binary_segment_mid_late_slope
+  - I modulateur binary_segment_mid_late_std
+  - I modulateur binary_segment_mid_mean
+  - I modulateur binary_segment_mid_slope
+  - I modulateur binary_segment_mid_std
+  - I modulateur binary_trend_acceleration
+  - I modulateur binary_trend_slope
+  - I modulateur binary_var_ratio_late_early
+  - I modulateur_cusum_max
+  - I modulateur_cusum_min
+  - I modulateur_early_late_diff
+  - I modulateur_early_late_ratio
+  - I modulateur_segment_early_mean
+  - I modulateur_segment_early_slope
+  - I modulateur_segment_early_std
+  - I modulateur_segment_late_mean
+  - I modulateur_segment_late_slope
+  - I modulateur_segment_late_std
+  - I modulateur_segment_mid_early_mean
+  - I modulateur_segment_mid_early_slope
+  - I modulateur_segment_mid_early_std
+  - I modulateur_segment_mid_late_mean
+  - I modulateur_segment_mid_late_slope
+  - I modulateur_segment_mid_late_std
+  - I modulateur_segment_mid_mean
+  - I modulateur_segment_mid_slope
+  - I modulateur_segment_mid_std
+  - I modulateur_trend_acceleration
+  - I modulateur_trend_slope
+  - I modulateur_var_ratio_late_early
+  - IQ_cusum_max
+  - IQ_cusum_min
+  - IQ_early_late_diff
+  - IQ_early_late_ratio
+  - IQ_segment_early_mean
+  - IQ_segment_early_slope
+  - IQ_segment_early_std
+  - IQ_segment_late_mean
+  - IQ_segment_late_slope
+  - IQ_segment_late_std
+  - IQ_segment_mid_early_mean
+  - IQ_segment_mid_early_slope
+  - IQ_segment_mid_early_std
+  - IQ_segment_mid_late_mean
+  - IQ_segment_mid_late_slope
+  - IQ_segment_mid_late_std
+  - IQ_segment_mid_mean
+  - IQ_segment_mid_slope
+  - IQ_segment_mid_std
+  - IQ_trend_acceleration
+  - IQ_trend_slope
+  - IQ_var_ratio_late_early
+  - MODP_cusum_max
+  - MODP_cusum_min
+  - MODP_early_late_diff
+  - MODP_early_late_ratio
+  - MODP_segment_early_mean
+  - MODP_segment_early_slope
+  - MODP_segment_early_std
+  - MODP_segment_late_mean
+  - MODP_segment_late_slope
+  - MODP_segment_late_std
+  - MODP_segment_mid_early_mean
+  - MODP_segment_mid_early_slope
+  - MODP_segment_mid_early_std
+  - MODP_segment_mid_late_mean
+  - MODP_segment_mid_late_slope
+  - MODP_segment_mid_late_std
+  - MODP_segment_mid_mean
+  - MODP_segment_mid_slope
+  - MODP_segment_mid_std
+  - MODP_trend_acceleration
+  - MODP_trend_slope
+  - MODP_var_ratio_late_early
+  - PhaseCav_cusum_max
+  - PhaseCav_cusum_min
+  - PhaseCav_early_late_diff
+  - PhaseCav_early_late_ratio
+  - PhaseCav_segment_early_mean
+  - PhaseCav_segment_early_slope
+  - PhaseCav_segment_early_std
+  - PhaseCav_segment_late_mean
+  - PhaseCav_segment_late_slope
+  - PhaseCav_segment_late_std
+  - PhaseCav_segment_mid_early_mean
+  - PhaseCav_segment_mid_early_slope
+  - PhaseCav_segment_mid_early_std
+  - PhaseCav_segment_mid_late_mean
+  - PhaseCav_segment_mid_late_slope
+  - PhaseCav_segment_mid_late_std
+  - PhaseCav_segment_mid_mean
+  - PhaseCav_segment_mid_slope
+  - PhaseCav_segment_mid_std
+  - PhaseCav_trend_acceleration
+  - PhaseCav_trend_slope
+  - PhaseCav_var_ratio_late_early
+  - PhaseUci_cusum_max
+  - PhaseUci_cusum_min
+  - PhaseUci_early_late_diff
+  - PhaseUci_early_late_ratio
+  - PhaseUci_segment_early_mean
+  - PhaseUci_segment_early_slope
+  - PhaseUci_segment_early_std
+  - PhaseUci_segment_late_mean
+  - PhaseUci_segment_late_slope
+  - PhaseUci_segment_late_std
+  - PhaseUci_segment_mid_early_mean
+  - PhaseUci_segment_mid_early_slope
+  - PhaseUci_segment_mid_early_std
+  - PhaseUci_segment_mid_late_mean
+  - PhaseUci_segment_mid_late_slope
+  - PhaseUci_segment_mid_late_std
+  - PhaseUci_segment_mid_mean
+  - PhaseUci_segment_mid_slope
+  - PhaseUci_segment_mid_std
+  - PhaseUci_trend_acceleration
+  - PhaseUci_trend_slope
+  - PhaseUci_var_ratio_late_early
+  - Q Fref binary_cusum_max
+  - Q Fref binary_cusum_min
+  - Q Fref binary_early_late_diff
+  - Q Fref binary_early_late_ratio
+  - Q Fref binary_segment_early_mean
+  - Q Fref binary_segment_early_slope
+  - Q Fref binary_segment_early_std
+  - Q Fref binary_segment_late_mean
+  - Q Fref binary_segment_late_slope
+  - Q Fref binary_segment_late_std
+  - Q Fref binary_segment_mid_early_mean
+  - Q Fref binary_segment_mid_early_slope
+  - Q Fref binary_segment_mid_early_std
+  - Q Fref binary_segment_mid_late_mean
+  - Q Fref binary_segment_mid_late_slope
+  - Q Fref binary_segment_mid_late_std
+  - Q Fref binary_segment_mid_mean
+  - Q Fref binary_segment_mid_slope
+  - Q Fref binary_segment_mid_std
+  - Q Fref binary_trend_acceleration
+  - Q Fref binary_trend_slope
+  - Q Fref binary_var_ratio_late_early
+  - Q Ucav binary_cusum_max
+  - Q Ucav binary_cusum_min
+  - Q Ucav binary_early_late_diff
+  - Q Ucav binary_early_late_ratio
+  - Q Ucav binary_segment_early_mean
+  - Q Ucav binary_segment_early_slope
+  - Q Ucav binary_segment_early_std
+  - Q Ucav binary_segment_late_mean
+  - Q Ucav binary_segment_late_slope
+  - Q Ucav binary_segment_late_std
+  - Q Ucav binary_segment_mid_early_mean
+  - Q Ucav binary_segment_mid_early_slope
+  - Q Ucav binary_segment_mid_early_std
+  - Q Ucav binary_segment_mid_late_mean
+  - Q Ucav binary_segment_mid_late_slope
+  - Q Ucav binary_segment_mid_late_std
+  - Q Ucav binary_segment_mid_mean
+  - Q Ucav binary_segment_mid_slope
+  - Q Ucav binary_segment_mid_std
+  - Q Ucav binary_trend_acceleration
+  - Q Ucav binary_trend_slope
+  - Q Ucav binary_var_ratio_late_early
+  - Q Uci binary_cusum_max
+  - Q Uci binary_cusum_min
+  - Q Uci binary_early_late_diff
+  - Q Uci binary_early_late_ratio
+  - Q Uci binary_segment_early_mean
+  - Q Uci binary_segment_early_slope
+  - Q Uci binary_segment_early_std
+  - Q Uci binary_segment_late_mean
+  - Q Uci binary_segment_late_slope
+  - Q Uci binary_segment_late_std
+  - Q Uci binary_segment_mid_early_mean
+  - Q Uci binary_segment_mid_early_slope
+  - Q Uci binary_segment_mid_early_std
+  - Q Uci binary_segment_mid_late_mean
+  - Q Uci binary_segment_mid_late_slope
+  - Q Uci binary_segment_mid_late_std
+  - Q Uci binary_segment_mid_mean
+  - Q Uci binary_segment_mid_slope
+  - Q Uci binary_segment_mid_std
+  - Q Uci binary_trend_acceleration
+  - Q Uci binary_trend_slope
+  - Q Uci binary_var_ratio_late_early
+  - Q modulateur binary_cusum_max
+  - Q modulateur binary_cusum_min
+  - Q modulateur binary_early_late_diff
+  - Q modulateur binary_early_late_ratio
+  - Q modulateur binary_segment_early_mean
+  - Q modulateur binary_segment_early_slope
+  - Q modulateur binary_segment_early_std
+  - Q modulateur binary_segment_late_mean
+  - Q modulateur binary_segment_late_slope
+  - Q modulateur binary_segment_late_std
+  - Q modulateur binary_segment_mid_early_mean
+  - Q modulateur binary_segment_mid_early_slope
+  - Q modulateur binary_segment_mid_early_std
+  - Q modulateur binary_segment_mid_late_mean
+  - Q modulateur binary_segment_mid_late_slope
+  - Q modulateur binary_segment_mid_late_std
+  - Q modulateur binary_segment_mid_mean
+  - Q modulateur binary_segment_mid_slope
+  - Q modulateur binary_segment_mid_std
+  - Q modulateur binary_trend_acceleration
+  - Q modulateur binary_trend_slope
+  - Q modulateur binary_var_ratio_late_early
+  - Q modulateur_cusum_max
+  - Q modulateur_cusum_min
+  - Q modulateur_early_late_diff
+  - Q modulateur_early_late_ratio
+  - Q modulateur_segment_early_mean
+  - Q modulateur_segment_early_slope
+  - Q modulateur_segment_early_std
+  - Q modulateur_segment_late_mean
+  - Q modulateur_segment_late_slope
+  - Q modulateur_segment_late_std
+  - Q modulateur_segment_mid_early_mean
+  - Q modulateur_segment_mid_early_slope
+  - Q modulateur_segment_mid_early_std
+  - Q modulateur_segment_mid_late_mean
+  - Q modulateur_segment_mid_late_slope
+  - Q modulateur_segment_mid_late_std
+  - Q modulateur_segment_mid_mean
+  - Q modulateur_segment_mid_slope
+  - Q modulateur_segment_mid_std
+  - Q modulateur_trend_acceleration
+  - Q modulateur_trend_slope
+  - Q modulateur_var_ratio_late_early
+  - Ucav_cusum_max
+  - Ucav_cusum_min
+  - Ucav_early_late_diff
+  - Ucav_early_late_ratio
+  - Ucav_segment_early_mean
+  - Ucav_segment_early_slope
+  - Ucav_segment_early_std
+  - Ucav_segment_late_mean
+  - Ucav_segment_late_slope
+  - Ucav_segment_late_std
+  - Ucav_segment_mid_early_mean
+  - Ucav_segment_mid_early_slope
+  - Ucav_segment_mid_early_std
+  - Ucav_segment_mid_late_mean
+  - Ucav_segment_mid_late_slope
+  - Ucav_segment_mid_late_std
+  - Ucav_segment_mid_mean
+  - Ucav_segment_mid_slope
+  - Ucav_segment_mid_std
+  - Ucav_trend_acceleration
+  - Ucav_trend_slope
+  - Ucav_var_ratio_late_early
+  - Uci_cusum_max
+  - Uci_cusum_min
+  - Uci_early_late_diff
+  - Uci_early_late_ratio
+  - Uci_segment_early_mean
+  - Uci_segment_early_slope
+  - Uci_segment_early_std
+  - Uci_segment_late_mean
+  - Uci_segment_late_slope
+  - Uci_segment_late_std
+  - Uci_segment_mid_early_mean
+  - Uci_segment_mid_early_slope
+  - Uci_segment_mid_early_std
+  - Uci_segment_mid_late_mean
+  - Uci_segment_mid_late_slope
+  - Uci_segment_mid_late_std
+  - Uci_segment_mid_mean
+  - Uci_segment_mid_slope
+  - Uci_segment_mid_std
+  - Uci_trend_acceleration
+  - Uci_trend_slope
+  - Uci_var_ratio_late_early
+  - commandes binary_cusum_max
+  - commandes binary_cusum_min
+  - commandes binary_early_late_diff
+  - commandes binary_early_late_ratio
+  - commandes binary_segment_early_mean
+  - commandes binary_segment_early_slope
+  - commandes binary_segment_early_std
+  - commandes binary_segment_late_mean
+  - commandes binary_segment_late_slope
+  - commandes binary_segment_late_std
+  - commandes binary_segment_mid_early_mean
+  - commandes binary_segment_mid_early_slope
+  - commandes binary_segment_mid_early_std
+  - commandes binary_segment_mid_late_mean
+  - commandes binary_segment_mid_late_slope
+  - commandes binary_segment_mid_late_std
+  - commandes binary_segment_mid_mean
+  - commandes binary_segment_mid_slope
+  - commandes binary_segment_mid_std
+  - commandes binary_trend_acceleration
+  - commandes binary_trend_slope
+  - commandes binary_var_ratio_late_early
+  - courant pickup binary_cusum_max
+  - courant pickup binary_cusum_min
+  - courant pickup binary_early_late_diff
+  - courant pickup binary_early_late_ratio
+  - courant pickup binary_segment_early_mean
+  - courant pickup binary_segment_early_slope
+  - courant pickup binary_segment_early_std
+  - courant pickup binary_segment_late_mean
+  - courant pickup binary_segment_late_slope
+  - courant pickup binary_segment_late_std
+  - courant pickup binary_segment_mid_early_mean
+  - courant pickup binary_segment_mid_early_slope
+  - courant pickup binary_segment_mid_early_std
+  - courant pickup binary_segment_mid_late_mean
+  - courant pickup binary_segment_mid_late_slope
+  - courant pickup binary_segment_mid_late_std
+  - courant pickup binary_segment_mid_mean
+  - courant pickup binary_segment_mid_slope
+  - courant pickup binary_segment_mid_std
+  - courant pickup binary_trend_acceleration
+  - courant pickup binary_trend_slope
+  - courant pickup binary_var_ratio_late_early
+  - courant pickup_cusum_max
+  - courant pickup_cusum_min
+  - courant pickup_early_late_diff
+  - courant pickup_early_late_ratio
+  - courant pickup_segment_early_mean
+  - courant pickup_segment_early_slope
+  - courant pickup_segment_early_std
+  - courant pickup_segment_late_mean
+  - courant pickup_segment_late_slope
+  - courant pickup_segment_late_std
+  - courant pickup_segment_mid_early_mean
+  - courant pickup_segment_mid_early_slope
+  - courant pickup_segment_mid_early_std
+  - courant pickup_segment_mid_late_mean
+  - courant pickup_segment_mid_late_slope
+  - courant pickup_segment_mid_late_std
+  - courant pickup_segment_mid_mean
+  - courant pickup_segment_mid_slope
+  - courant pickup_segment_mid_std
+  - courant pickup_trend_acceleration
+  - courant pickup_trend_slope
+  - courant pickup_var_ratio_late_early
+  - frequence DSTF binary_cusum_max
+  - frequence DSTF binary_cusum_min
+  - frequence DSTF binary_early_late_diff
+  - frequence DSTF binary_early_late_ratio
+  - frequence DSTF binary_segment_early_mean
+  - frequence DSTF binary_segment_early_slope
+  - frequence DSTF binary_segment_early_std
+  - frequence DSTF binary_segment_late_mean
+  - frequence DSTF binary_segment_late_slope
+  - frequence DSTF binary_segment_late_std
+  - frequence DSTF binary_segment_mid_early_mean
+  - frequence DSTF binary_segment_mid_early_slope
+  - frequence DSTF binary_segment_mid_early_std
+  - frequence DSTF binary_segment_mid_late_mean
+  - frequence DSTF binary_segment_mid_late_slope
+  - frequence DSTF binary_segment_mid_late_std
+  - frequence DSTF binary_segment_mid_mean
+  - frequence DSTF binary_segment_mid_slope
+  - frequence DSTF binary_segment_mid_std
+  - frequence DSTF binary_trend_acceleration
+  - frequence DSTF binary_trend_slope
+  - frequence DSTF binary_var_ratio_late_early
+  - vide binary_cusum_max
+  - vide binary_cusum_min
+  - vide binary_early_late_diff
+  - vide binary_early_late_ratio
+  - vide binary_segment_early_mean
+  - vide binary_segment_early_slope
+  - vide binary_segment_early_std
+  - vide binary_segment_late_mean
+  - vide binary_segment_late_slope
+  - vide binary_segment_late_std
+  - vide binary_segment_mid_early_mean
+  - vide binary_segment_mid_early_slope
+  - vide binary_segment_mid_early_std
+  - vide binary_segment_mid_late_mean
+  - vide binary_segment_mid_late_slope
+  - vide binary_segment_mid_late_std
+  - vide binary_segment_mid_mean
+  - vide binary_segment_mid_slope
+  - vide binary_segment_mid_std
+  - vide binary_trend_acceleration
+  - vide binary_trend_slope
+  - vide binary_var_ratio_late_early
+  - vide_cusum_max
+  - vide_cusum_min
+  - vide_early_late_diff
+  - vide_early_late_ratio
+  - vide_segment_early_mean
+  - vide_segment_early_slope
+  - vide_segment_early_std
+  - vide_segment_late_mean
+  - vide_segment_late_slope
+  - vide_segment_late_std
+  - vide_segment_mid_early_mean
+  - vide_segment_mid_early_slope
+  - vide_segment_mid_early_std
+  - vide_segment_mid_late_mean
+  - vide_segment_mid_late_slope
+  - vide_segment_mid_late_std
+  - vide_segment_mid_mean
+  - vide_segment_mid_slope
+  - vide_segment_mid_std
+  - vide_trend_acceleration
+  - vide_trend_slope
+  - vide_var_ratio_late_early
+  bookkeeping_columns:
+  - event
+  - is_fault
+  - category
+  - cavity
+  - dt_us
+  - buffer_ms
+  - onset_lag_ms
+  - ampt_fallback
+  - settle_ms
+  - arm
+  - kind
+  - t_ms
+  - y
+  - position_ms
+  - t_lo_ms
+  - t_hi_ms
+  - window_samples
+  events_per_category:
+    Rég signal RF hors tolérance: 779
+    Absence autorisation RF: 328
+    Seuil pick-up: 94
+    Dép seuil de sécurité RF: 81
+    Seuil de vide: 45
+    Claquage ou quench cavité: 31
+    Coupure externe rapide: 11
+  excluded_per_reason:
+  - category: Absence autorisation RF
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  - category: Dép seuil de sécurité RF
+    reason: buffer shorter than settling, reference and window
+    n: 5
+  - category: Normal
+    reason: buffer shorter than settling, reference and window
+    n: 20
+  - category: Rég signal RF hors tolérance
+    reason: buffer shorter than settling, reference and window
+    n: 11
+  - category: Rég signal RF hors tolérance
+    reason: no room for a criterion window
+    n: 2
+  - category: Seuil de vide
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  onset_lag_ms_quantiles:
+    '0.0': -57.749638000046836
+    '0.05': -1.4127935038752852
+    '0.5': -0.011356860963627697
+    '0.95': -0.011356860963627697
+    '1.0': -0.0011356860963860527
+  settle_ms_per_dt_us:
+    1.1356860963860527: 0.3304846540483413
+    2.839215240906924: 0.8262116351039149
+    5.678430481813848: 1.6524232702078299
+    11.356860963627696: 3.3048465404156597
+    17.035291445441544: 4.95726981062349
+    22.713721927255392: 6.6096930808313195
+    28.39215240906924: 8.262116351039149
+    56.78430481813848: 16.524232702078297
+    113.56860963627696: 33.048465404156595
+    283.9215240906924: 82.62116351039148
+    454.27443854510784: 132.19386161662638
+    567.8430481813848: 165.24232702078297
+  onset_moved_by_ampt:
+    normal:
+      n_moved: 278
+      n_events: 1458
+    fault:
+      n_moved: 467
+      n_events: 1369
+  output: $LLRF_STORE/d1c_windows_v8/d1c_windows.parquet
+  refstd_ratio:
+    filtered/criterion/fault/34:
+      per_channel:
+        A Uamp:
+          median: 1.0038
+          share_high: 0.0273
+        A Uamp binary:
+          median: 1.0038
+          share_high: 0.0273
+        A Ucr:
+          median: 1.0009
+          share_high: 0.0322
+        A Ucr binary:
+          median: 1.0009
+          share_high: 0.0322
+        DPCI:
+          median: 0.9992
+          share_high: 0.0322
+        I Fref binary:
+          median: 1.0
+          share_high: 0.0025
+        I Ucav binary:
+          median: 1.0007
+          share_high: 0.0336
+        I Uci binary:
+          median: 1.0003
+          share_high: 0.0389
+        I modulateur:
+          median: 0.9991
+          share_high: 0.0343
+        I modulateur binary:
+          median: 0.9991
+          share_high: 0.0343
+        IQ:
+          median: 0.9995
+          share_high: 0.048
+        MODP:
+          median: 0.9982
+          share_high: 0.041
+        PhaseCav:
+          median: 0.9997
+          share_high: 0.0294
+        PhaseUci:
+          median: 0.9992
+          share_high: 0.0365
+        Q Fref binary:
+          median: 1.0011
+          share_high: 0.0025
+        Q Ucav binary:
+          median: 0.9995
+          share_high: 0.0358
+        Q Uci binary:
+          median: 1.0006
+          share_high: 0.0351
+        Q modulateur:
+          median: 0.9994
+          share_high: 0.0421
+        Q modulateur binary:
+          median: 0.9994
+          share_high: 0.0421
+        Ucav:
+          median: 1.0007
+          share_high: 0.0368
+        Uci:
+          median: 1.0018
+          share_high: 0.0375
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0112
+        courant pickup:
+          median: 0.9995
+          share_high: 0.0182
+        courant pickup binary:
+          median: 0.9995
+          share_high: 0.0182
+        frequence DSTF binary:
+          median: 0.9206
+          share_high: 0.014
+        vide:
+          median: 1.0021
+          share_high: 0.0207
+        vide binary:
+          median: 1.0006
+          share_high: 0.0123
+      analog_max_quantiles:
+        '0.5': 1.0646
+        '0.95': 9.5832
+        '0.99': 106879706711015.14
+    filtered/criterion/fault/100:
+      per_channel:
+        A Uamp:
+          median: 1.0023
+          share_high: 0.0131
+        A Uamp binary:
+          median: 1.0023
+          share_high: 0.0131
+        A Ucr:
+          median: 1.0022
+          share_high: 0.0151
+        A Ucr binary:
+          median: 1.0022
+          share_high: 0.0151
+        DPCI:
+          median: 0.9992
+          share_high: 0.0144
+        I Fref binary:
+          median: 0.9998
+          share_high: 0.0021
+        I Ucav binary:
+          median: 1.0
+          share_high: 0.0158
+        I Uci binary:
+          median: 0.9997
+          share_high: 0.0182
+        I modulateur:
+          median: 0.9989
+          share_high: 0.0158
+        I modulateur binary:
+          median: 0.9989
+          share_high: 0.0158
+        IQ:
+          median: 0.999
+          share_high: 0.0203
+        MODP:
+          median: 0.9979
+          share_high: 0.0148
+        PhaseCav:
+          median: 0.9999
+          share_high: 0.01
+        PhaseUci:
+          median: 0.9992
+          share_high: 0.0172
+        Q Fref binary:
+          median: 1.0004
+          share_high: 0.0021
+        Q Ucav binary:
+          median: 0.9998
+          share_high: 0.0161
+        Q Uci binary:
+          median: 1.0006
+          share_high: 0.0134
+        Q modulateur:
+          median: 0.9988
+          share_high: 0.0182
+        Q modulateur binary:
+          median: 0.9988
+          share_high: 0.0182
+        Ucav:
+          median: 1.0001
+          share_high: 0.0165
+        Uci:
+          median: 1.0011
+          share_high: 0.0165
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0158
+        courant pickup:
+          median: 1.0001
+          share_high: 0.0134
+        courant pickup binary:
+          median: 1.0001
+          share_high: 0.0134
+        frequence DSTF binary:
+          median: 0.9198
+          share_high: 0.012
+        vide:
+          median: 1.003
+          share_high: 0.0131
+        vide binary:
+          median: 1.0014
+          share_high: 0.0117
+      analog_max_quantiles:
+        '0.5': 1.0589
+        '0.95': 2.0545
+        '0.99': 107.1434
+    filtered/criterion/fault/300:
+      per_channel:
+        A Uamp:
+          median: 1.0008
+          share_high: 0.0028
+        A Uamp binary:
+          median: 1.0008
+          share_high: 0.0028
+        A Ucr:
+          median: 1.0009
+          share_high: 0.0037
+        A Ucr binary:
+          median: 1.0009
+          share_high: 0.0037
+        DPCI:
+          median: 1.0005
+          share_high: 0.0037
+        I Fref binary:
+          median: 0.9999
+          share_high: 0.0009
+        I Ucav binary:
+          median: 1.0006
+          share_high: 0.0028
+        I Uci binary:
+          median: 1.0002
+          share_high: 0.0037
+        I modulateur:
+          median: 0.9992
+          share_high: 0.0056
+        I modulateur binary:
+          median: 0.9992
+          share_high: 0.0056
+        IQ:
+          median: 0.9997
+          share_high: 0.0084
+        MODP:
+          median: 0.9994
+          share_high: 0.0075
+        PhaseCav:
+          median: 1.0
+          share_high: 0.0019
+        PhaseUci:
+          median: 1.0003
+          share_high: 0.0037
+        Q Fref binary:
+          median: 1.0001
+          share_high: 0.0009
+        Q Ucav binary:
+          median: 1.0001
+          share_high: 0.0028
+        Q Uci binary:
+          median: 1.0004
+          share_high: 0.0028
+        Q modulateur:
+          median: 0.9999
+          share_high: 0.0047
+        Q modulateur binary:
+          median: 0.9999
+          share_high: 0.0047
+        Ucav:
+          median: 1.0006
+          share_high: 0.0028
+        Uci:
+          median: 1.0004
+          share_high: 0.0047
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0112
+        courant pickup:
+          median: 1.0
+          share_high: 0.0047
+        courant pickup binary:
+          median: 1.0
+          share_high: 0.0047
+        frequence DSTF binary:
+          median: 0.9155
+          share_high: 0.0047
+        vide:
+          median: 0.9968
+          share_high: 0.0075
+        vide binary:
+          median: 0.9978
+          share_high: 0.0056
+      analog_max_quantiles:
+        '0.5': 1.0428
+        '0.95': 1.2674
+        '0.99': 5.4975
+    filtered/criterion/normal/34:
+      per_channel:
+        A Uamp:
+          median: 1.0002
+          share_high: 0.0091
+        A Uamp binary:
+          median: 1.0002
+          share_high: 0.0091
+        A Ucr:
+          median: 0.9972
+          share_high: 0.0212
+        A Ucr binary:
+          median: 0.9972
+          share_high: 0.0212
+        DPCI:
+          median: 1.0
+          share_high: 0.0084
+        I Fref binary:
+          median: 1.0003
+          share_high: 0.0
+        I Ucav binary:
+          median: 1.0001
+          share_high: 0.004
+        I Uci binary:
+          median: 1.0001
+          share_high: 0.0139
+        I modulateur:
+          median: 1.0001
+          share_high: 0.0176
+        I modulateur binary:
+          median: 1.0001
+          share_high: 0.0176
+        IQ:
+          median: 0.9997
+          share_high: 0.0212
+        MODP:
+          median: 1.0006
+          share_high: 0.0139
+        PhaseCav:
+          median: 0.9998
+          share_high: 0.0011
+        PhaseUci:
+          median: 0.9999
+          share_high: 0.0113
+        Q Fref binary:
+          median: 1.0
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9998
+          share_high: 0.0011
+        Q Uci binary:
+          median: 1.0007
+          share_high: 0.0157
+        Q modulateur:
+          median: 1.0008
+          share_high: 0.0121
+        Q modulateur binary:
+          median: 1.0008
+          share_high: 0.0121
+        Ucav:
+          median: 1.0
+          share_high: 0.0051
+        Uci:
+          median: 1.0001
+          share_high: 0.0234
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0091
+        courant pickup:
+          median: 1.0007
+          share_high: 0.0216
+        courant pickup binary:
+          median: 1.0007
+          share_high: 0.0216
+        frequence DSTF binary:
+          median: 0.9251
+          share_high: 0.0069
+        vide:
+          median: 0.9984
+          share_high: 0.0007
+        vide binary:
+          median: 0.9998
+          share_high: 0.0004
+      analog_max_quantiles:
+        '0.5': 1.0597
+        '0.95': 2.059
+        '0.99': 72.3763
+    filtered/criterion/normal/100:
+      per_channel:
+        A Uamp:
+          median: 1.0046
+          share_high: 0.0153
+        A Uamp binary:
+          median: 1.0046
+          share_high: 0.0153
+        A Ucr:
+          median: 1.0
+          share_high: 0.0266
+        A Ucr binary:
+          median: 1.0
+          share_high: 0.0266
+        DPCI:
+          median: 0.9999
+          share_high: 0.0078
+        I Fref binary:
+          median: 0.9999
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9998
+          share_high: 0.0044
+        I Uci binary:
+          median: 0.9997
+          share_high: 0.017
+        I modulateur:
+          median: 1.0003
+          share_high: 0.0201
+        I modulateur binary:
+          median: 1.0003
+          share_high: 0.0201
+        IQ:
+          median: 0.9999
+          share_high: 0.0331
+        MODP:
+          median: 1.0002
+          share_high: 0.0095
+        PhaseCav:
+          median: 0.9999
+          share_high: 0.0014
+        PhaseUci:
+          median: 0.9998
+          share_high: 0.0102
+        Q Fref binary:
+          median: 1.0003
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9996
+          share_high: 0.0034
+        Q Uci binary:
+          median: 1.0003
+          share_high: 0.0198
+        Q modulateur:
+          median: 1.0003
+          share_high: 0.0187
+        Q modulateur binary:
+          median: 1.0003
+          share_high: 0.0187
+        Ucav:
+          median: 0.9998
+          share_high: 0.0068
+        Uci:
+          median: 1.0003
+          share_high: 0.0331
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0068
+        courant pickup:
+          median: 1.0007
+          share_high: 0.0204
+        courant pickup binary:
+          median: 1.0007
+          share_high: 0.0204
+        frequence DSTF binary:
+          median: 0.9232
+          share_high: 0.0034
+        vide:
+          median: 1.0012
+          share_high: 0.0024
+        vide binary:
+          median: 1.0014
+          share_high: 0.001
+      analog_max_quantiles:
+        '0.5': 1.0611
+        '0.95': 2.8043
+        '0.99': 63.3632
+    filtered/criterion/normal/300:
+      per_channel:
+        A Uamp:
+          median: 1.0042
+          share_high: 0.021
+        A Uamp binary:
+          median: 1.0042
+          share_high: 0.021
+        A Ucr:
+          median: 1.0018
+          share_high: 0.0216
+        A Ucr binary:
+          median: 1.0018
+          share_high: 0.0216
+        DPCI:
+          median: 1.0002
+          share_high: 0.008
+        I Fref binary:
+          median: 1.0002
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9999
+          share_high: 0.0123
+        I Uci binary:
+          median: 1.0002
+          share_high: 0.0173
+        I modulateur:
+          median: 1.0
+          share_high: 0.0271
+        I modulateur binary:
+          median: 1.0
+          share_high: 0.0271
+        IQ:
+          median: 0.9999
+          share_high: 0.0321
+        MODP:
+          median: 1.0003
+          share_high: 0.0173
+        PhaseCav:
+          median: 0.9999
+          share_high: 0.0019
+        PhaseUci:
+          median: 1.0002
+          share_high: 0.0099
+        Q Fref binary:
+          median: 0.9999
+          share_high: 0.0
+        Q Ucav binary:
+          median: 1.0007
+          share_high: 0.0068
+        Q Uci binary:
+          median: 1.0002
+          share_high: 0.0204
+        Q modulateur:
+          median: 1.0002
+          share_high: 0.0154
+        Q modulateur binary:
+          median: 1.0002
+          share_high: 0.0154
+        Ucav:
+          median: 1.0003
+          share_high: 0.0142
+        Uci:
+          median: 0.9998
+          share_high: 0.0247
+        commandes binary:
+          median: 0.8521
+          share_high: 0.008
+        courant pickup:
+          median: 1.0009
+          share_high: 0.0123
+        courant pickup binary:
+          median: 1.0009
+          share_high: 0.0123
+        frequence DSTF binary:
+          median: 0.9151
+          share_high: 0.0056
+        vide:
+          median: 1.0014
+          share_high: 0.0019
+        vide binary:
+          median: 1.0001
+          share_high: 0.0
+      analog_max_quantiles:
+        '0.5': 1.0519
+        '0.95': 2.6625
+        '0.99': 352.7003
+    filtered/onset/fault/0:
+      per_channel:
+        A Uamp:
+          median: 1.0161
+          share_high: 0.114
+        A Uamp binary:
+          median: 1.0161
+          share_high: 0.114
+        A Ucr:
+          median: 1.0095
+          share_high: 0.1476
+        A Ucr binary:
+          median: 1.0095
+          share_high: 0.1476
+        DPCI:
+          median: 1.0018
+          share_high: 0.1344
+        I Fref binary:
+          median: 1.0007
+          share_high: 0.0029
+        I Ucav binary:
+          median: 1.0028
+          share_high: 0.1446
+        I Uci binary:
+          median: 1.0025
+          share_high: 0.1468
+        I modulateur:
+          median: 1.0021
+          share_high: 0.1446
+        I modulateur binary:
+          median: 1.0021
+          share_high: 0.1446
+        IQ:
+          median: 1.0034
+          share_high: 0.1607
+        MODP:
+          median: 0.9994
+          share_high: 0.141
+        PhaseCav:
+          median: 1.0015
+          share_high: 0.1256
+        PhaseUci:
+          median: 1.0011
+          share_high: 0.1329
+        Q Fref binary:
+          median: 1.0016
+          share_high: 0.0029
+        Q Ucav binary:
+          median: 1.0019
+          share_high: 0.1373
+        Q Uci binary:
+          median: 1.003
+          share_high: 0.1424
+        Q modulateur:
+          median: 1.0015
+          share_high: 0.1439
+        Q modulateur binary:
+          median: 1.0015
+          share_high: 0.1439
+        Ucav:
+          median: 1.0031
+          share_high: 0.149
+        Uci:
+          median: 1.0043
+          share_high: 0.1483
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0124
+        courant pickup:
+          median: 1.0009
+          share_high: 0.0256
+        courant pickup binary:
+          median: 1.0009
+          share_high: 0.0256
+        frequence DSTF binary:
+          median: 0.9198
+          share_high: 0.0124
+        vide:
+          median: 0.9991
+          share_high: 0.0197
+        vide binary:
+          median: 0.998
+          share_high: 0.0015
+      analog_max_quantiles:
+        '0.5': 1.0795
+        '0.95': 86.1103
+        '0.99': 407614241677031.7
+    filtered/onset/normal/0:
+      per_channel:
+        A Uamp:
+          median: 1.0017
+          share_high: 0.0144
+        A Uamp binary:
+          median: 1.0017
+          share_high: 0.0144
+        A Ucr:
+          median: 0.9999
+          share_high: 0.0171
+        A Ucr binary:
+          median: 0.9999
+          share_high: 0.0171
+        DPCI:
+          median: 1.0
+          share_high: 0.0069
+        I Fref binary:
+          median: 1.0001
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9999
+          share_high: 0.0041
+        I Uci binary:
+          median: 1.0002
+          share_high: 0.013
+        I modulateur:
+          median: 0.9998
+          share_high: 0.0178
+        I modulateur binary:
+          median: 0.9998
+          share_high: 0.0178
+        IQ:
+          median: 1.0002
+          share_high: 0.0226
+        MODP:
+          median: 1.0002
+          share_high: 0.0137
+        PhaseCav:
+          median: 0.9997
+          share_high: 0.0014
+        PhaseUci:
+          median: 1.0
+          share_high: 0.0096
+        Q Fref binary:
+          median: 1.0005
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9996
+          share_high: 0.0014
+        Q Uci binary:
+          median: 1.0006
+          share_high: 0.0151
+        Q modulateur:
+          median: 1.0003
+          share_high: 0.0144
+        Q modulateur binary:
+          median: 1.0003
+          share_high: 0.0144
+        Ucav:
+          median: 0.9999
+          share_high: 0.0055
+        Uci:
+          median: 0.9997
+          share_high: 0.0233
+        commandes binary:
+          median: 0.8522
+          share_high: 0.0137
+        courant pickup:
+          median: 1.0008
+          share_high: 0.0171
+        courant pickup binary:
+          median: 1.0008
+          share_high: 0.0171
+        frequence DSTF binary:
+          median: 0.9233
+          share_high: 0.0055
+        vide:
+          median: 0.9983
+          share_high: 0.0021
+        vide binary:
+          median: 0.999
+          share_high: 0.0007
+      analog_max_quantiles:
+        '0.5': 1.0609
+        '0.95': 2.0734
+        '0.99': 33.8851
+    unfiltered/criterion/fault/34:
+      per_channel:
+        A Uamp:
+          median: 1.0039
+          share_high: 0.0428
+        A Uamp binary:
+          median: 1.0039
+          share_high: 0.0428
+        A Ucr:
+          median: 1.0014
+          share_high: 0.0417
+        A Ucr binary:
+          median: 1.0014
+          share_high: 0.0417
+        DPCI:
+          median: 0.9991
+          share_high: 0.0407
+        I Fref binary:
+          median: 1.0004
+          share_high: 0.0025
+        I Ucav binary:
+          median: 1.0003
+          share_high: 0.0596
+        I Uci binary:
+          median: 1.0003
+          share_high: 0.0473
+        I modulateur:
+          median: 1.0003
+          share_high: 0.0414
+        I modulateur binary:
+          median: 1.0007
+          share_high: 0.0319
+        IQ:
+          median: 1.0
+          share_high: 0.055
+        MODP:
+          median: 1.0
+          share_high: 0.0459
+        PhaseCav:
+          median: 0.9996
+          share_high: 0.0442
+        PhaseUci:
+          median: 0.9992
+          share_high: 0.0449
+        Q Fref binary:
+          median: 1.0019
+          share_high: 0.0025
+        Q Ucav binary:
+          median: 0.9994
+          share_high: 0.0564
+        Q Uci binary:
+          median: 1.0011
+          share_high: 0.0466
+        Q modulateur:
+          median: 1.0
+          share_high: 0.0487
+        Q modulateur binary:
+          median: 1.0003
+          share_high: 0.0421
+        Ucav:
+          median: 1.0004
+          share_high: 0.0571
+        Uci:
+          median: 1.0019
+          share_high: 0.0445
+        commandes binary:
+          median: 0.0
+          share_high: 0.0004
+        courant pickup:
+          median: 0.9994
+          share_high: 0.0249
+        courant pickup binary:
+          median: 0.9994
+          share_high: 0.0249
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0
+        vide:
+          median: 1.0056
+          share_high: 0.0501
+        vide binary:
+          median: 1.0041
+          share_high: 0.0407
+      analog_max_quantiles:
+        '0.5': 1.076
+        '0.95': 28.4797
+        '0.99': 254469986519816.0
+    unfiltered/criterion/fault/100:
+      per_channel:
+        A Uamp:
+          median: 1.0035
+          share_high: 0.0182
+        A Uamp binary:
+          median: 1.0035
+          share_high: 0.0182
+        A Ucr:
+          median: 1.0001
+          share_high: 0.0179
+        A Ucr binary:
+          median: 1.0001
+          share_high: 0.0179
+        DPCI:
+          median: 0.9992
+          share_high: 0.0158
+        I Fref binary:
+          median: 1.0007
+          share_high: 0.0021
+        I Ucav binary:
+          median: 1.0
+          share_high: 0.0313
+        I Uci binary:
+          median: 0.9999
+          share_high: 0.0216
+        I modulateur:
+          median: 1.0
+          share_high: 0.0227
+        I modulateur binary:
+          median: 1.0003
+          share_high: 0.0161
+        IQ:
+          median: 1.0
+          share_high: 0.0244
+        MODP:
+          median: 1.0
+          share_high: 0.0179
+        PhaseCav:
+          median: 0.9999
+          share_high: 0.0182
+        PhaseUci:
+          median: 0.9991
+          share_high: 0.0213
+        Q Fref binary:
+          median: 1.0022
+          share_high: 0.0021
+        Q Ucav binary:
+          median: 0.9998
+          share_high: 0.0295
+        Q Uci binary:
+          median: 1.0005
+          share_high: 0.0199
+        Q modulateur:
+          median: 1.0
+          share_high: 0.0213
+        Q modulateur binary:
+          median: 0.9998
+          share_high: 0.0182
+        Ucav:
+          median: 1.0001
+          share_high: 0.0323
+        Uci:
+          median: 1.0013
+          share_high: 0.0196
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 1.0004
+          share_high: 0.0137
+        courant pickup binary:
+          median: 1.0004
+          share_high: 0.0137
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0
+        vide:
+          median: 1.005
+          share_high: 0.0598
+        vide binary:
+          median: 1.0025
+          share_high: 0.057
+      analog_max_quantiles:
+        '0.5': 1.0695
+        '0.95': 6.4061
+        '0.99': 451.5563
+    unfiltered/criterion/fault/300:
+      per_channel:
+        A Uamp:
+          median: 1.001
+          share_high: 0.0056
+        A Uamp binary:
+          median: 1.001
+          share_high: 0.0056
+        A Ucr:
+          median: 1.0018
+          share_high: 0.0056
+        A Ucr binary:
+          median: 1.0018
+          share_high: 0.0056
+        DPCI:
+          median: 1.0001
+          share_high: 0.0047
+        I Fref binary:
+          median: 1.0
+          share_high: 0.0009
+        I Ucav binary:
+          median: 1.0004
+          share_high: 0.0075
+        I Uci binary:
+          median: 1.0003
+          share_high: 0.0056
+        I modulateur:
+          median: 1.0
+          share_high: 0.0065
+        I modulateur binary:
+          median: 1.0
+          share_high: 0.0065
+        IQ:
+          median: 1.0
+          share_high: 0.0093
+        MODP:
+          median: 1.0
+          share_high: 0.0103
+        PhaseCav:
+          median: 1.0
+          share_high: 0.0056
+        PhaseUci:
+          median: 1.0
+          share_high: 0.0056
+        Q Fref binary:
+          median: 1.0021
+          share_high: 0.0009
+        Q Ucav binary:
+          median: 0.9999
+          share_high: 0.0075
+        Q Uci binary:
+          median: 1.0004
+          share_high: 0.0047
+        Q modulateur:
+          median: 1.0
+          share_high: 0.0047
+        Q modulateur binary:
+          median: 1.0001
+          share_high: 0.0047
+        Ucav:
+          median: 1.0004
+          share_high: 0.0075
+        Uci:
+          median: 1.0007
+          share_high: 0.0065
+        commandes binary:
+          median: 0.1542
+          share_high: 0.0009
+        courant pickup:
+          median: 1.0008
+          share_high: 0.0084
+        courant pickup binary:
+          median: 1.0008
+          share_high: 0.0084
+        frequence DSTF binary:
+          median: 0.5087
+          share_high: 0.0
+        vide:
+          median: 1.0
+          share_high: 0.0345
+        vide binary:
+          median: 1.0
+          share_high: 0.0345
+      analog_max_quantiles:
+        '0.5': 1.0489
+        '0.95': 2.2152
+        '0.99': 15.4617
+    unfiltered/criterion/normal/34:
+      per_channel:
+        A Uamp:
+          median: 1.0007
+          share_high: 0.0208
+        A Uamp binary:
+          median: 1.0007
+          share_high: 0.0208
+        A Ucr:
+          median: 0.9984
+          share_high: 0.0293
+        A Ucr binary:
+          median: 0.9984
+          share_high: 0.0293
+        DPCI:
+          median: 1.0013
+          share_high: 0.0172
+        I Fref binary:
+          median: 0.9997
+          share_high: 0.0
+        I Ucav binary:
+          median: 1.0002
+          share_high: 0.0091
+        I Uci binary:
+          median: 1.0006
+          share_high: 0.0314
+        I modulateur:
+          median: 1.0001
+          share_high: 0.0285
+        I modulateur binary:
+          median: 1.0001
+          share_high: 0.0282
+        IQ:
+          median: 1.0002
+          share_high: 0.0388
+        MODP:
+          median: 1.0005
+          share_high: 0.0219
+        PhaseCav:
+          median: 1.0
+          share_high: 0.0011
+        PhaseUci:
+          median: 1.0009
+          share_high: 0.0197
+        Q Fref binary:
+          median: 0.999
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9999
+          share_high: 0.0018
+        Q Uci binary:
+          median: 1.0013
+          share_high: 0.0355
+        Q modulateur:
+          median: 1.001
+          share_high: 0.0285
+        Q modulateur binary:
+          median: 1.001
+          share_high: 0.0278
+        Ucav:
+          median: 1.0001
+          share_high: 0.011
+        Uci:
+          median: 1.0005
+          share_high: 0.0402
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 1.0011
+          share_high: 0.0227
+        courant pickup binary:
+          median: 1.0011
+          share_high: 0.0227
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0004
+        vide:
+          median: 0.9966
+          share_high: 0.0241
+        vide binary:
+          median: 0.9993
+          share_high: 0.0256
+      analog_max_quantiles:
+        '0.5': 1.0628
+        '0.95': 3.6882
+        '0.99': 186.4406
+    unfiltered/criterion/normal/100:
+      per_channel:
+        A Uamp:
+          median: 1.0048
+          share_high: 0.0293
+        A Uamp binary:
+          median: 1.0048
+          share_high: 0.0293
+        A Ucr:
+          median: 1.001
+          share_high: 0.0344
+        A Ucr binary:
+          median: 1.001
+          share_high: 0.0344
+        DPCI:
+          median: 1.0001
+          share_high: 0.016
+        I Fref binary:
+          median: 0.9998
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9998
+          share_high: 0.0082
+        I Uci binary:
+          median: 1.0002
+          share_high: 0.0358
+        I modulateur:
+          median: 1.0002
+          share_high: 0.0378
+        I modulateur binary:
+          median: 1.0002
+          share_high: 0.0368
+        IQ:
+          median: 0.9998
+          share_high: 0.0481
+        MODP:
+          median: 1.0002
+          share_high: 0.0208
+        PhaseCav:
+          median: 1.0
+          share_high: 0.0024
+        PhaseUci:
+          median: 0.9999
+          share_high: 0.0191
+        Q Fref binary:
+          median: 0.9987
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9996
+          share_high: 0.0061
+        Q Uci binary:
+          median: 1.0003
+          share_high: 0.0375
+        Q modulateur:
+          median: 1.0004
+          share_high: 0.0365
+        Q modulateur binary:
+          median: 1.0004
+          share_high: 0.0351
+        Ucav:
+          median: 0.9997
+          share_high: 0.0133
+        Uci:
+          median: 1.0002
+          share_high: 0.047
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 0.9996
+          share_high: 0.0211
+        courant pickup binary:
+          median: 0.9996
+          share_high: 0.0211
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0003
+        vide:
+          median: 1.0
+          share_high: 0.0293
+        vide binary:
+          median: 0.9997
+          share_high: 0.0303
+      analog_max_quantiles:
+        '0.5': 1.0648
+        '0.95': 4.9776
+        '0.99': 162.4891
+    unfiltered/criterion/normal/300:
+      per_channel:
+        A Uamp:
+          median: 1.0032
+          share_high: 0.0259
+        A Uamp binary:
+          median: 1.0032
+          share_high: 0.0259
+        A Ucr:
+          median: 1.0008
+          share_high: 0.0253
+        A Ucr binary:
+          median: 1.0008
+          share_high: 0.0253
+        DPCI:
+          median: 1.0006
+          share_high: 0.013
+        I Fref binary:
+          median: 0.9986
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9996
+          share_high: 0.0191
+        I Uci binary:
+          median: 1.0004
+          share_high: 0.0234
+        I modulateur:
+          median: 0.9998
+          share_high: 0.0271
+        I modulateur binary:
+          median: 0.9998
+          share_high: 0.0234
+        IQ:
+          median: 1.0
+          share_high: 0.0364
+        MODP:
+          median: 1.0003
+          share_high: 0.0241
+        PhaseCav:
+          median: 0.9997
+          share_high: 0.0019
+        PhaseUci:
+          median: 1.0005
+          share_high: 0.0179
+        Q Fref binary:
+          median: 0.9977
+          share_high: 0.0
+        Q Ucav binary:
+          median: 1.0005
+          share_high: 0.0123
+        Q Uci binary:
+          median: 1.0002
+          share_high: 0.0284
+        Q modulateur:
+          median: 1.0005
+          share_high: 0.0253
+        Q modulateur binary:
+          median: 1.0004
+          share_high: 0.0197
+        Ucav:
+          median: 1.0001
+          share_high: 0.0204
+        Uci:
+          median: 0.9999
+          share_high: 0.0327
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 1.0011
+          share_high: 0.0136
+        courant pickup binary:
+          median: 1.0011
+          share_high: 0.0136
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0006
+        vide:
+          median: 1.0003
+          share_high: 0.0284
+        vide binary:
+          median: 1.0
+          share_high: 0.0271
+      analog_max_quantiles:
+        '0.5': 1.0555
+        '0.95': 4.9454
+        '0.99': 277.0765
+    unfiltered/onset/fault/0:
+      per_channel:
+        A Uamp:
+          median: 1.0211
+          share_high: 0.16
+        A Uamp binary:
+          median: 1.0211
+          share_high: 0.16
+        A Ucr:
+          median: 1.0105
+          share_high: 0.1592
+        A Ucr binary:
+          median: 1.0105
+          share_high: 0.1592
+        DPCI:
+          median: 1.0022
+          share_high: 0.1454
+        I Fref binary:
+          median: 1.0019
+          share_high: 0.0029
+        I Ucav binary:
+          median: 1.0032
+          share_high: 0.1651
+        I Uci binary:
+          median: 1.0034
+          share_high: 0.1592
+        I modulateur:
+          median: 1.0039
+          share_high: 0.1622
+        I modulateur binary:
+          median: 1.0043
+          share_high: 0.149
+        IQ:
+          median: 1.0039
+          share_high: 0.1819
+        MODP:
+          median: 1.0023
+          share_high: 0.1527
+        PhaseCav:
+          median: 1.0015
+          share_high: 0.141
+        PhaseUci:
+          median: 1.0022
+          share_high: 0.1468
+        Q Fref binary:
+          median: 1.0034
+          share_high: 0.0029
+        Q Ucav binary:
+          median: 1.0022
+          share_high: 0.1563
+        Q Uci binary:
+          median: 1.0043
+          share_high: 0.1563
+        Q modulateur:
+          median: 1.004
+          share_high: 0.1549
+        Q modulateur binary:
+          median: 1.0042
+          share_high: 0.1483
+        Ucav:
+          median: 1.0037
+          share_high: 0.1687
+        Uci:
+          median: 1.0047
+          share_high: 0.1607
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 1.0012
+          share_high: 0.0299
+        courant pickup binary:
+          median: 1.0012
+          share_high: 0.0299
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0
+        vide:
+          median: 1.0053
+          share_high: 0.0446
+        vide binary:
+          median: 1.002
+          share_high: 0.027
+      analog_max_quantiles:
+        '0.5': 1.1122
+        '0.95': 115.6774
+        '0.99': 1070755217560017.6
+    unfiltered/onset/normal/0:
+      per_channel:
+        A Uamp:
+          median: 1.0031
+          share_high: 0.0254
+        A Uamp binary:
+          median: 1.0031
+          share_high: 0.0254
+        A Ucr:
+          median: 0.999
+          share_high: 0.024
+        A Ucr binary:
+          median: 0.999
+          share_high: 0.024
+        DPCI:
+          median: 1.0006
+          share_high: 0.013
+        I Fref binary:
+          median: 1.0003
+          share_high: 0.0
+        I Ucav binary:
+          median: 0.9997
+          share_high: 0.0082
+        I Uci binary:
+          median: 1.0002
+          share_high: 0.0267
+        I modulateur:
+          median: 1.0
+          share_high: 0.0267
+        I modulateur binary:
+          median: 1.0
+          share_high: 0.0254
+        IQ:
+          median: 1.0007
+          share_high: 0.0357
+        MODP:
+          median: 1.0005
+          share_high: 0.0219
+        PhaseCav:
+          median: 0.9996
+          share_high: 0.0021
+        PhaseUci:
+          median: 1.0003
+          share_high: 0.0171
+        Q Fref binary:
+          median: 0.9986
+          share_high: 0.0
+        Q Ucav binary:
+          median: 0.9995
+          share_high: 0.0027
+        Q Uci binary:
+          median: 1.0009
+          share_high: 0.0302
+        Q modulateur:
+          median: 1.0007
+          share_high: 0.0233
+        Q modulateur binary:
+          median: 1.0006
+          share_high: 0.0213
+        Ucav:
+          median: 0.9997
+          share_high: 0.0117
+        Uci:
+          median: 1.0001
+          share_high: 0.035
+        commandes binary:
+          median: 0.0
+          share_high: 0.0
+        courant pickup:
+          median: 1.0011
+          share_high: 0.0192
+        courant pickup binary:
+          median: 1.0011
+          share_high: 0.0192
+        frequence DSTF binary:
+          median: 0.0
+          share_high: 0.0
+        vide:
+          median: 1.0021
+          share_high: 0.0302
+        vide binary:
+          median: 1.0028
+          share_high: 0.0302
+      analog_max_quantiles:
+        '0.5': 1.0658
+        '0.95': 3.8221
+        '0.99': 51.8946
+  refstd_ratio_high: 2.0

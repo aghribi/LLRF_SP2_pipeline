@@ -1,0 +1,77 @@
+phase: 05_precursor_pretrigger_norm
+generated_at: '2026-12-02T11:32:31.206239+00:00'
+pipeline_run:
+  dataset_version: V7
+  dataset_path: $LLRF_STORE/verify_20261202/cooked_data_v7/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_precursor_pretrigger_norm.py
+  code_branch: main
+  code_version: v7.1-35-g13dcb17
+  code_commit: 13dcb17bfdcd7db49231991dc2ecb081c00bd429
+  slurm_job: '65503428'
+  dataset_sha256: f8d71ec1ba02ad8ebff7bb07b3b3382141244cbfbb08a817d75f1b67643edef7
+metrics:
+  n_events:
+    value: 2865
+    fmt: null
+    label: Events re-extracted from raw files
+    display: '2865'
+  n_failed:
+    value: 0
+    fmt: null
+    label: Raw files that failed to re-extract
+    display: '0'
+  n_cols:
+    value: 418
+    fmt: null
+    label: Precursor columns
+    display: '418'
+  whole_recompute_match_fraction:
+    value: 0.9280234140801791
+    fmt: .4%
+    label: Cells of the whole-record recompute equal to the stored V7 features
+    display: 92.8023%
+  whole_auc_mean:
+    value: 0.9998316224878725
+    fmt: .4f
+    label: RF test ROC AUC, whole normalization, mean of 10 splits
+    display: '0.9998'
+  whole_auc_std:
+    value: 0.00014971537577534232
+    fmt: .4f
+    label: RF test ROC AUC, whole normalization, std over 10 splits
+    display: '0.0001'
+  pretrigger_auc_mean:
+    value: 0.8962843251905752
+    fmt: .4f
+    label: RF test ROC AUC, pretrigger normalization, mean of 10 splits
+    display: '0.8963'
+  pretrigger_auc_std:
+    value: 0.011484395349731768
+    fmt: .4f
+    label: RF test ROC AUC, pretrigger normalization, std over 10 splits
+    display: '0.0115'
+meta:
+  auc_values:
+    whole:
+    - 0.9999675155925156
+    - 0.9997942654192653
+    - 0.9995885308385308
+    - 1.0
+    - 0.9995939449064449
+    - 0.9998700623700624
+    - 0.9999079608454609
+    - 1.0
+    - 0.9999025467775468
+    - 0.9996913981288981
+    pretrigger:
+    - 0.9006518537768538
+    - 0.8927202442827442
+    - 0.9115720287595288
+    - 0.9060334372834373
+    - 0.8897641632016632
+    - 0.8924387127512128
+    - 0.9079554313929314
+    - 0.8857848232848233
+    - 0.8718977390852392
+    - 0.904024818087318
+  failed: []

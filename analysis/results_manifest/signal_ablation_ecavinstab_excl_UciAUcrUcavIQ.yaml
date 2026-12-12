@@ -1,0 +1,103 @@
+phase: signal_ablation_ecavinstab_excl_UciAUcrUcavIQ
+generated_at: '2026-12-03T22:59:06.140008+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_category_signal_ablation.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710314'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_category_events:
+    value: 790
+    fmt: null
+    label: Category events
+    display: '790'
+  n_normal_events:
+    value: 1478
+    fmt: null
+    label: Normal events (comparison set)
+    display: '1478'
+  n_features_used:
+    value: 347
+    fmt: null
+    label: Pre-trigger features used
+    display: '347'
+  n_features_excluded:
+    value: 62
+    fmt: null
+    label: Features excluded (channel-derived)
+    display: '62'
+  logistic_regression_accuracy:
+    value: 0.8516886930983847
+    fmt: .1%
+    label: logistic_regression accuracy
+    display: 85.2%
+  logistic_regression_roc_auc:
+    value: 0.8628501919641159
+    fmt: .4f
+    label: logistic_regression ROC AUC
+    display: '0.8629'
+  logistic_regression_f1:
+    value: 0.7577937649880095
+    fmt: .3f
+    label: logistic_regression F1
+    display: '0.758'
+  random_forest_accuracy:
+    value: 0.9030837004405287
+    fmt: .1%
+    label: random_forest accuracy
+    display: 90.3%
+  random_forest_roc_auc:
+    value: 0.9148515604211807
+    fmt: .4f
+    label: random_forest ROC AUC
+    display: '0.9149'
+  random_forest_f1:
+    value: 0.8450704225352113
+    fmt: .3f
+    label: random_forest F1
+    display: '0.845'
+  xgboost_accuracy:
+    value: 0.9016152716593245
+    fmt: .1%
+    label: xgboost accuracy
+    display: 90.2%
+  xgboost_roc_auc:
+    value: 0.9278804120576273
+    fmt: .4f
+    label: xgboost ROC AUC
+    display: '0.9279'
+  xgboost_f1:
+    value: 0.8393285371702638
+    fmt: .3f
+    label: xgboost F1
+    display: '0.839'
+  svm_accuracy:
+    value: 0.8281938325991189
+    fmt: .1%
+    label: svm accuracy
+    display: 82.8%
+  svm_roc_auc:
+    value: 0.8782263275934161
+    fmt: .4f
+    label: svm ROC AUC
+    display: '0.8782'
+  svm_f1:
+    value: 0.6896551724137931
+    fmt: .3f
+    label: svm F1
+    display: '0.690'
+meta:
+  category: Rég signal RF hors tolérance
+  excluded_channels:
+  - Uci
+  - A Ucr
+  - Ucav
+  - IQ
+  purpose: Category-vs-Normal, pre-trigger-only, testing whether early detection survives
+    excluding the raw signal(s) this category's own deterministic classification criterion
+    is based on -- distinguishes a real independent early-warning signal from the
+    model just reading out the same quantity that will trip the deterministic cut.

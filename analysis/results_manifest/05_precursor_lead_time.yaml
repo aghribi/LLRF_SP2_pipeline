@@ -1,0 +1,1139 @@
+phase: 05_precursor_lead_time
+generated_at: '2026-12-04T21:01:41.348885+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_precursor_lead_time.py
+  code_branch: main
+  code_version: v7.1-68-g076682a-dirty
+  code_commit: 076682af4b972006315c0659a43432eab0819b15
+  slurm_job: '65837980'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  n_events_total:
+    value: 277
+    fmt: null
+    label: True-positive fault events evaluated
+    display: '277'
+  n_censored:
+    value: 75
+    fmt: null
+    label: Fault events still >= 0.5 at the start of their pre-trigger buffer
+    display: '75'
+  buffer_ms_median:
+    value: 568.3768206466754
+    fmt: .0f
+    label: Median pre-trigger buffer of the evaluated fault events (ms)
+    display: '568'
+  n_normal_total:
+    value: 444
+    fmt: null
+    label: Normal control events evaluated
+    display: '444'
+  normal_fraction_offsets_ge_0p5_mean:
+    value: 0.09583058780362702
+    fmt: .1%
+    label: 'Normal events: mean fraction of probed offsets scored >= 0.5'
+    display: 9.6%
+  fault_spearman_rho_median:
+    value: -0.43131868131868134
+    fmt: .2f
+    label: Median Spearman rho, offset vs fault probability
+    display: '-0.43'
+  n_failed_reads:
+    value: 0
+    fmt: null
+    label: Raw files that failed to read
+    display: '0'
+  rf_authorization_absent_n_events:
+    value: 28
+    fmt: null
+    label: 'RF authorization absent: events'
+    display: '28'
+  rf_authorization_absent_hold_ms:
+    value: 385.4646432179488
+    fmt: .1f
+    label: 'RF authorization absent: median score >= 0.5 up to (ms)'
+    display: '385.5'
+  rf_authorization_absent_spearman_rho_median:
+    value: -0.14285714285714285
+    fmt: .2f
+    label: 'RF authorization absent: median Spearman rho'
+    display: '-0.14'
+  cavity_quench_breakdown_n_events:
+    value: 3
+    fmt: null
+    label: 'Cavity quench/breakdown: events'
+    display: '3'
+  cavity_quench_breakdown_spearman_rho_median:
+    value: -0.7527472527472527
+    fmt: .2f
+    label: 'Cavity quench/breakdown: median Spearman rho'
+    display: '-0.75'
+  rf_safety_threshold_exceeded_n_events:
+    value: 18
+    fmt: null
+    label: 'RF safety threshold exceeded: events'
+    display: '18'
+  rf_safety_threshold_exceeded_hold_ms:
+    value: 51.10587433632463
+    fmt: .1f
+    label: 'RF safety threshold exceeded: median score >= 0.5 up to (ms)'
+    display: '51.1'
+  rf_safety_threshold_exceeded_spearman_rho_median:
+    value: -0.7857142857142857
+    fmt: .2f
+    label: 'RF safety threshold exceeded: median Spearman rho'
+    display: '-0.79'
+  rf_regulation_out_of_tolerance_n_events:
+    value: 204
+    fmt: null
+    label: 'RF regulation out of tolerance: events'
+    display: '204'
+  rf_regulation_out_of_tolerance_hold_ms:
+    value: 34.07058289088309
+    fmt: .1f
+    label: 'RF regulation out of tolerance: median score >= 0.5 up to (ms)'
+    display: '34.1'
+  rf_regulation_out_of_tolerance_spearman_rho_median:
+    value: -0.45054945054945056
+    fmt: .2f
+    label: 'RF regulation out of tolerance: median Spearman rho'
+    display: '-0.45'
+  vacuum_threshold_n_events:
+    value: 4
+    fmt: null
+    label: 'Vacuum threshold: events'
+    display: '4'
+  vacuum_threshold_spearman_rho_median:
+    value: 0.4340659340659341
+    fmt: .2f
+    label: 'Vacuum threshold: median Spearman rho'
+    display: '0.43'
+  pickup_threshold_n_events:
+    value: 20
+    fmt: null
+    label: 'Pickup threshold: events'
+    display: '20'
+  pickup_threshold_hold_ms:
+    value: 96.3661608044872
+    fmt: .1f
+    label: 'Pickup threshold: median score >= 0.5 up to (ms)'
+    display: '96.4'
+  pickup_threshold_spearman_rho_median:
+    value: -0.4200206398348813
+    fmt: .2f
+    label: 'Pickup threshold: median Spearman rho'
+    display: '-0.42'
+  rf_regulation_out_of_tolerance_ampt_differs_n_events:
+    value: 68
+    fmt: null
+    label: 'RF regulation out of tolerance, ampt differs: events'
+    display: '68'
+  rf_regulation_out_of_tolerance_ampt_differs_hold_ms:
+    value: 34.07058289088309
+    fmt: .1f
+    label: 'RF regulation out of tolerance, ampt differs: median score >= 0.5 up to
+      (ms)'
+    display: '34.1'
+  rf_regulation_out_of_tolerance_ampt_differs_spearman_rho_median:
+    value: -0.7087912087912087
+    fmt: .2f
+    label: 'RF regulation out of tolerance, ampt differs: median Spearman rho'
+    display: '-0.71'
+  rf_regulation_out_of_tolerance_ampt_same_n_events:
+    value: 136
+    fmt: null
+    label: 'RF regulation out of tolerance, ampt same: events'
+    display: '136'
+  rf_regulation_out_of_tolerance_ampt_same_hold_ms:
+    value: 34.07058289088309
+    fmt: .1f
+    label: 'RF regulation out of tolerance, ampt same: median score >= 0.5 up to (ms)'
+    display: '34.1'
+  rf_regulation_out_of_tolerance_ampt_same_spearman_rho_median:
+    value: -0.27197802197802196
+    fmt: .2f
+    label: 'RF regulation out of tolerance, ampt same: median Spearman rho'
+    display: '-0.27'
+meta:
+  method: 'Precursor lead time per fault category, with a normal-event control.
+
+
+    Question: per fault category, does the step 05 fault score fall as the
+
+    34 ms precursor window moves away from the informatic trigger?
+
+
+    Every fault test event that step 05 scores as a fault at offset 0 (true
+
+    positive) and every normal test event: the step 05 feature set is
+
+    recomputed with the trigger index shifted earlier by each offset of a grid
+
+    (fine near the trigger, then geometric) until the file''s pre-trigger
+
+    buffer ends, with pre-trigger normalization as in the V8 extraction, and
+
+    scored with the step 05 RF and scaler.
+
+
+    Metrics, overall and per category: median score per offset; hold, the
+
+    largest offset up to which the median score stays >= 0.5; median Spearman
+
+    rho between offset and score (events with >= 5 offsets); lead time and
+
+    censoring per event. Reading: a drop within one segment (0.2 window,
+
+    ~6.8 ms) puts the signature in the window''s last segment, at the trip; a
+
+    hold beyond it with negative rho is a pre-trigger signature; a flat high
+
+    curve is a constant per-file difference (operating state), not a
+
+    precursor. Normal events at the same offsets check that shifted windows
+
+    alone do not raise the score.
+
+
+    RF regulation events are also split by whether the AMPT onset differs
+
+    from the informatic trigger (y_alignment_refined of the AMPT-onset
+
+    dataset, <dataset>_ampt).'
+  offset_multiples:
+  - 0.0
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.5
+  - 1.0
+  - 1.5
+  - 2.0
+  - 2.8284271247461903
+  - 4.0
+  - 5.656854249492381
+  - 8.0
+  - 11.313708498984761
+  - 16.0
+  - 22.627416997969522
+  - 32.0
+  - 45.254833995939045
+  - 64.0
+  - 90.50966799187809
+  - 128.0
+  - 181.01933598375618
+  - 256.0
+  - 362.03867196751236
+  - 512.0
+  - 724.0773439350247
+  - 1024.0
+  - 1448.1546878700494
+  - 2048.0
+  - 2896.309375740099
+  - 4096.0
+  - 5792.618751480198
+  - 8192.0
+  - 11585.237502960395
+  - 16384.0
+  - 23170.47500592079
+  - 32768.0
+  - 46340.95001184158
+  - 65536.0
+  - 92681.90002368316
+  - 131072.0
+  - 185363.80004736633
+  - 262144.0
+  - 370727.60009473265
+  - 524288.0
+  - 741455.2001894653
+  - 1048576.0
+  - 1482910.4003789306
+  - 2097152.0
+  - 2965820.800757861
+  - 4194304.0
+  - 5931641.601515722
+  - 8388608.0
+  - 11863283.203031445
+  - 16777216.0
+  - 23726566.40606289
+  - 33554432.0
+  - 47453132.81212578
+  - 67108864.0
+  - 94906265.62425156
+  - 134217728.0
+  - 189812531.24850312
+  - 268435456.0
+  - 379625062.49700624
+  - 536870912.0
+  - 759250124.9940125
+  - 1073741824.0
+  window_ms: 34.07058289088309
+  importance:
+    top:
+    - feature: IQ_segment_late_std
+      importance: 0.04206160221129219
+    - feature: DPCI_segment_late_std
+      importance: 0.03286206841343547
+    - feature: PhaseUci_segment_late_std
+      importance: 0.024060276364303048
+    - feature: Uci_segment_late_std
+      importance: 0.02262973638698843
+    - feature: Q Uci binary_segment_late_std
+      importance: 0.018162293078484482
+    - feature: Q modulateur binary_segment_late_std
+      importance: 0.01777262029420396
+    - feature: Uci_var_ratio_late_early
+      importance: 0.01674619375359889
+    - feature: I modulateur binary_segment_late_std
+      importance: 0.016143212879028077
+    - feature: Ucav_cusum_max
+      importance: 0.01530152994251086
+    - feature: MODP_segment_late_std
+      importance: 0.013921268051507616
+    - feature: I Ucav binary_cusum_max
+      importance: 0.013273709197612083
+    - feature: vide binary_segment_early_std
+      importance: 0.011546768516029817
+    - feature: I Uci binary_segment_late_std
+      importance: 0.0108029958181061
+    - feature: Q Ucav binary_cusum_max
+      importance: 0.010702528674673422
+    - feature: vide binary_segment_mid_early_std
+      importance: 0.010676109528766306
+    - feature: I Ucav binary_segment_early_std
+      importance: 0.009975771182562354
+    - feature: I Ucav binary_cusum_min
+      importance: 0.009296029373477467
+    - feature: DPCI_segment_mid_early_std
+      importance: 0.009055802138186065
+    - feature: courant pickup_segment_late_std
+      importance: 0.008474150719305176
+    - feature: courant pickup_segment_early_std
+      importance: 0.007922030981954343
+    by_family:
+      segment_std: 0.49266347147421014
+      window_trend: 0.317069219698738
+      segment_mean: 0.10427261004166616
+      segment_slope: 0.08599469878538565
+    by_signal:
+      Ucav: 0.06422146154708253
+      IQ: 0.06365083630858638
+      DPCI: 0.06261026061347308
+      vide binary: 0.05250115313082739
+      I Ucav binary: 0.05192773315525252
+      courant pickup: 0.049015267910056254
+      PhaseUci: 0.047430793806771204
+      MODP: 0.04525454825386833
+      Uci: 0.04162437623589067
+      Q Uci binary: 0.04091155315314429
+  overall:
+    n_events: 277
+    curve:
+    - offset_multiple: 0.0
+      n_events: 277
+      median: 0.8864776708609026
+      q1: 0.7082934264493786
+      q3: 0.9689580793413799
+      fraction_ge_0p5: 1.0
+    - offset_multiple: 0.05
+      n_events: 277
+      median: 0.7270776955346442
+      q1: 0.5243890201505401
+      q3: 0.8971373497331061
+      fraction_ge_0p5: 0.7617328519855595
+    - offset_multiple: 0.1
+      n_events: 277
+      median: 0.6615348661518005
+      q1: 0.475424792393764
+      q3: 0.8535506303429089
+      fraction_ge_0p5: 0.6931407942238267
+    - offset_multiple: 0.2
+      n_events: 276
+      median: 0.6315790687415195
+      q1: 0.3952300663554864
+      q3: 0.8332072829736905
+      fraction_ge_0p5: 0.6594202898550725
+    - offset_multiple: 0.5
+      n_events: 276
+      median: 0.6027760320032509
+      q1: 0.39742007194094314
+      q3: 0.8054638891345377
+      fraction_ge_0p5: 0.6521739130434783
+    - offset_multiple: 1.0
+      n_events: 275
+      median: 0.5981497406962456
+      q1: 0.4050150246578721
+      q3: 0.7886063065985855
+      fraction_ge_0p5: 0.6618181818181819
+    - offset_multiple: 1.5
+      n_events: 275
+      median: 0.5348442921782872
+      q1: 0.3666012882969275
+      q3: 0.706451287362532
+      fraction_ge_0p5: 0.5563636363636364
+    - offset_multiple: 2.0
+      n_events: 272
+      median: 0.5041052609041337
+      q1: 0.35842336808728986
+      q3: 0.67163463230667
+      fraction_ge_0p5: 0.5110294117647058
+    - offset_multiple: 2.8284271247461903
+      n_events: 271
+      median: 0.5120454551593974
+      q1: 0.36043804001081725
+      q3: 0.6735590280783237
+      fraction_ge_0p5: 0.5166051660516605
+    - offset_multiple: 4.0
+      n_events: 270
+      median: 0.49097103989954816
+      q1: 0.3400472476618024
+      q3: 0.6451438946344972
+      fraction_ge_0p5: 0.48518518518518516
+    - offset_multiple: 5.656854249492381
+      n_events: 269
+      median: 0.4710659090037204
+      q1: 0.35528534263379036
+      q3: 0.6274175796296474
+      fraction_ge_0p5: 0.45353159851301117
+    - offset_multiple: 8.0
+      n_events: 268
+      median: 0.48062526662537536
+      q1: 0.35083373893961906
+      q3: 0.614870754493335
+      fraction_ge_0p5: 0.45149253731343286
+    - offset_multiple: 11.313708498984761
+      n_events: 268
+      median: 0.45693196178494166
+      q1: 0.3576969429567161
+      q3: 0.5819656233218131
+      fraction_ge_0p5: 0.40298507462686567
+    - offset_multiple: 16.0
+      n_events: 21
+      median: 0.43088991231816515
+      q1: 0.23929175938961567
+      q3: 0.6010853161072355
+      fraction_ge_0p5: 0.3333333333333333
+    - offset_multiple: 22.627416997969522
+      n_events: 21
+      median: 0.38614323102339176
+      q1: 0.27019423721404345
+      q3: 0.48227990948019084
+      fraction_ge_0p5: 0.19047619047619047
+    - offset_multiple: 32.0
+      n_events: 8
+      median: 0.5112616049466073
+      q1: 0.4310026326255149
+      q3: 0.5362290295317063
+      fraction_ge_0p5: 0.5
+    - offset_multiple: 45.254833995939045
+      n_events: 5
+      median: 0.6169070718165601
+      q1: 0.4752035296917844
+      q3: 0.6654177371468899
+      fraction_ge_0p5: 0.6
+    hold_ms: 96.3661608044872
+    n_trend: 276
+    spearman_rho_median: -0.43131868131868134
+    n_censored: 75
+    lead_time_ms_median_bounded: 3.407058289088309
+  by_category:
+    Absence autorisation RF:
+      n_events: 28
+      curve:
+      - offset_multiple: 0.0
+        n_events: 28
+        median: 0.6200275289338208
+        q1: 0.5421897263947463
+        q3: 0.7124447435052705
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 28
+        median: 0.6097172130294579
+        q1: 0.4869720302913024
+        q3: 0.6742393912300256
+        fraction_ge_0p5: 0.7142857142857143
+      - offset_multiple: 0.1
+        n_events: 28
+        median: 0.6202559971559909
+        q1: 0.5244071415302389
+        q3: 0.6507763212363866
+        fraction_ge_0p5: 0.8214285714285714
+      - offset_multiple: 0.2
+        n_events: 28
+        median: 0.595509106193244
+        q1: 0.522042400585733
+        q3: 0.6836353783699683
+        fraction_ge_0p5: 0.8214285714285714
+      - offset_multiple: 0.5
+        n_events: 28
+        median: 0.6014604457184313
+        q1: 0.5143160134298169
+        q3: 0.7012520433136097
+        fraction_ge_0p5: 0.8214285714285714
+      - offset_multiple: 1.0
+        n_events: 28
+        median: 0.5974720390584376
+        q1: 0.5308576157377498
+        q3: 0.6544482780769252
+        fraction_ge_0p5: 0.8571428571428571
+      - offset_multiple: 1.5
+        n_events: 28
+        median: 0.6232295918302682
+        q1: 0.5443554425513867
+        q3: 0.7014430266250076
+        fraction_ge_0p5: 0.8571428571428571
+      - offset_multiple: 2.0
+        n_events: 27
+        median: 0.6284328248851488
+        q1: 0.543551462770508
+        q3: 0.6758444263264447
+        fraction_ge_0p5: 0.8518518518518519
+      - offset_multiple: 2.8284271247461903
+        n_events: 27
+        median: 0.59442842236101
+        q1: 0.5228603017820606
+        q3: 0.6474322681543243
+        fraction_ge_0p5: 0.8518518518518519
+      - offset_multiple: 4.0
+        n_events: 27
+        median: 0.5938153659341325
+        q1: 0.5099514666079412
+        q3: 0.6414940328122696
+        fraction_ge_0p5: 0.7777777777777778
+      - offset_multiple: 5.656854249492381
+        n_events: 27
+        median: 0.6027301722274576
+        q1: 0.5152396788722671
+        q3: 0.6616267611519775
+        fraction_ge_0p5: 0.7777777777777778
+      - offset_multiple: 8.0
+        n_events: 27
+        median: 0.5929936237469808
+        q1: 0.5343791618752847
+        q3: 0.6618800275473735
+        fraction_ge_0p5: 0.8148148148148148
+      - offset_multiple: 11.313708498984761
+        n_events: 27
+        median: 0.584824357449881
+        q1: 0.5277568066481217
+        q3: 0.6528243207255384
+        fraction_ge_0p5: 0.7777777777777778
+      hold_ms: 385.4646432179488
+      n_trend: 28
+      spearman_rho_median: -0.14285714285714285
+      n_censored: 14
+      lead_time_ms_median_bounded: 0.0
+    Claquage ou quench cavité:
+      n_events: 3
+      curve: []
+      hold_ms: null
+      n_trend: 3
+      spearman_rho_median: -0.7527472527472527
+      n_censored: 1
+      lead_time_ms_median_bounded: 3.407058289088309
+    Dép seuil de sécurité RF:
+      n_events: 18
+      curve:
+      - offset_multiple: 0.0
+        n_events: 18
+        median: 0.9769429590017826
+        q1: 0.9524999999999999
+        q3: 0.9943786764705882
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 18
+        median: 0.9864625350140056
+        q1: 0.9588625700280111
+        q3: 0.9903932101570709
+        fraction_ge_0p5: 0.8888888888888888
+      - offset_multiple: 0.1
+        n_events: 18
+        median: 0.9877108777015897
+        q1: 0.9788039215686274
+        q3: 0.99
+        fraction_ge_0p5: 0.9444444444444444
+      - offset_multiple: 0.2
+        n_events: 17
+        median: 0.98
+        q1: 0.9524159663865547
+        q3: 0.9892156862745098
+        fraction_ge_0p5: 0.9411764705882353
+      - offset_multiple: 0.5
+        n_events: 17
+        median: 0.9670875350140057
+        q1: 0.89
+        q3: 0.99
+        fraction_ge_0p5: 0.9411764705882353
+      - offset_multiple: 1.0
+        n_events: 16
+        median: 0.9421921224630203
+        q1: 0.8897655904467049
+        q3: 0.9824999999999999
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 1.5
+        n_events: 16
+        median: 0.8905775417260177
+        q1: 0.6680820994635746
+        q3: 0.9248496240601503
+        fraction_ge_0p5: 0.8125
+      - offset_multiple: 2.0
+        n_events: 16
+        median: 0.44572408410955355
+        q1: 0.3887403476881045
+        q3: 0.5631578941899883
+        fraction_ge_0p5: 0.375
+      - offset_multiple: 2.8284271247461903
+        n_events: 16
+        median: 0.45022713067683806
+        q1: 0.3760339642029392
+        q3: 0.5217515435147623
+        fraction_ge_0p5: 0.4375
+      - offset_multiple: 4.0
+        n_events: 16
+        median: 0.4345318344857009
+        q1: 0.35884118195878684
+        q3: 0.5238993873232374
+        fraction_ge_0p5: 0.375
+      - offset_multiple: 5.656854249492381
+        n_events: 16
+        median: 0.4139944025939276
+        q1: 0.36519258065712956
+        q3: 0.4736810170395921
+        fraction_ge_0p5: 0.0625
+      - offset_multiple: 8.0
+        n_events: 16
+        median: 0.4042967340759924
+        q1: 0.36209945950261707
+        q3: 0.5006662860615789
+        fraction_ge_0p5: 0.25
+      - offset_multiple: 11.313708498984761
+        n_events: 16
+        median: 0.42551291284078374
+        q1: 0.3523101132075114
+        q3: 0.4952519974011612
+        fraction_ge_0p5: 0.25
+      hold_ms: 51.10587433632463
+      n_trend: 17
+      spearman_rho_median: -0.7857142857142857
+      n_censored: 1
+      lead_time_ms_median_bounded: 51.10587433632463
+    Rég signal RF hors tolérance:
+      n_events: 204
+      curve:
+      - offset_multiple: 0.0
+        n_events: 204
+        median: 0.9218305927270587
+        q1: 0.7857864853341862
+        q3: 0.97
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 204
+        median: 0.7404696765143144
+        q1: 0.4956822090359974
+        q3: 0.8946813304176382
+        fraction_ge_0p5: 0.7401960784313726
+      - offset_multiple: 0.1
+        n_events: 204
+        median: 0.6618544250313274
+        q1: 0.4202390910010221
+        q3: 0.8345235676245616
+        fraction_ge_0p5: 0.6274509803921569
+      - offset_multiple: 0.2
+        n_events: 204
+        median: 0.576284673616464
+        q1: 0.3421437089709046
+        q3: 0.8015093893282925
+        fraction_ge_0p5: 0.5784313725490197
+      - offset_multiple: 0.5
+        n_events: 204
+        median: 0.5755136539630819
+        q1: 0.3557773848170116
+        q3: 0.7868866245544709
+        fraction_ge_0p5: 0.5833333333333334
+      - offset_multiple: 1.0
+        n_events: 204
+        median: 0.5572861416316398
+        q1: 0.35055908210087017
+        q3: 0.7665806586448062
+        fraction_ge_0p5: 0.5882352941176471
+      - offset_multiple: 1.5
+        n_events: 204
+        median: 0.4795834630912772
+        q1: 0.34234584631342124
+        q3: 0.6935233598242259
+        fraction_ge_0p5: 0.47058823529411764
+      - offset_multiple: 2.0
+        n_events: 202
+        median: 0.46811324676761334
+        q1: 0.323967507845046
+        q3: 0.6696806229127992
+        fraction_ge_0p5: 0.45544554455445546
+      - offset_multiple: 2.8284271247461903
+        n_events: 201
+        median: 0.4710309137586806
+        q1: 0.3360615191771922
+        q3: 0.6838276612535884
+        fraction_ge_0p5: 0.4527363184079602
+      - offset_multiple: 4.0
+        n_events: 200
+        median: 0.4548993366177826
+        q1: 0.3177543206931928
+        q3: 0.6465924849952479
+        fraction_ge_0p5: 0.44
+      - offset_multiple: 5.656854249492381
+        n_events: 199
+        median: 0.4464521030809309
+        q1: 0.3241301068568627
+        q3: 0.6277098212876016
+        fraction_ge_0p5: 0.4120603015075377
+      - offset_multiple: 8.0
+        n_events: 198
+        median: 0.45752846826959415
+        q1: 0.3345899533015132
+        q3: 0.59876689664487
+        fraction_ge_0p5: 0.40404040404040403
+      - offset_multiple: 11.313708498984761
+        n_events: 198
+        median: 0.44180286851137957
+        q1: 0.34146537762316864
+        q3: 0.5381982680573347
+        fraction_ge_0p5: 0.3383838383838384
+      - offset_multiple: 16.0
+        n_events: 18
+        median: 0.38470103172702425
+        q1: 0.23182430123028108
+        q3: 0.5832802447072066
+        fraction_ge_0p5: 0.3333333333333333
+      - offset_multiple: 22.627416997969522
+        n_events: 18
+        median: 0.3057289991449459
+        q1: 0.26100408320667035
+        q3: 0.47771378655652685
+        fraction_ge_0p5: 0.16666666666666666
+      - offset_multiple: 32.0
+        n_events: 6
+        median: 0.529404680548671
+        q1: 0.4644024376986308
+        q3: 0.5496452232974417
+        fraction_ge_0p5: 0.6666666666666666
+      hold_ms: 34.07058289088309
+      n_trend: 204
+      spearman_rho_median: -0.45054945054945056
+      n_censored: 49
+      lead_time_ms_median_bounded: 1.7035291445441545
+    Seuil de vide:
+      n_events: 4
+      curve: []
+      hold_ms: null
+      n_trend: 4
+      spearman_rho_median: 0.4340659340659341
+      n_censored: 3
+      lead_time_ms_median_bounded: 1.7035291445441545
+    Seuil pick-up:
+      n_events: 20
+      curve:
+      - offset_multiple: 0.0
+        n_events: 20
+        median: 0.7039537365248147
+        q1: 0.6744569179864133
+        q3: 0.8613220936364439
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 20
+        median: 0.7153668435606998
+        q1: 0.6348765461974997
+        q3: 0.8661437284617794
+        fraction_ge_0p5: 0.9
+      - offset_multiple: 0.1
+        n_events: 20
+        median: 0.783914033964916
+        q1: 0.61418767615121
+        q3: 0.8827506287856192
+        fraction_ge_0p5: 0.9
+      - offset_multiple: 0.2
+        n_events: 20
+        median: 0.7424073995698833
+        q1: 0.6244408252414816
+        q3: 0.8553372036618028
+        fraction_ge_0p5: 0.9
+      - offset_multiple: 0.5
+        n_events: 20
+        median: 0.6043841633403484
+        q1: 0.5320505442683621
+        q3: 0.7011765038463925
+        fraction_ge_0p5: 0.8
+      - offset_multiple: 1.0
+        n_events: 20
+        median: 0.6651264936075367
+        q1: 0.5077636474792439
+        q3: 0.8108670327298586
+        fraction_ge_0p5: 0.75
+      - offset_multiple: 1.5
+        n_events: 20
+        median: 0.5992527771003215
+        q1: 0.3885923345139846
+        q3: 0.6522585555415458
+        fraction_ge_0p5: 0.65
+      - offset_multiple: 2.0
+        n_events: 20
+        median: 0.590791759100782
+        q1: 0.43519994021253394
+        q3: 0.7213602504804312
+        fraction_ge_0p5: 0.65
+      - offset_multiple: 2.8284271247461903
+        n_events: 20
+        median: 0.5990349044273587
+        q1: 0.430166977327798
+        q3: 0.6942807442422598
+        fraction_ge_0p5: 0.7
+      - offset_multiple: 4.0
+        n_events: 20
+        median: 0.48367290726790635
+        q1: 0.3442813785944116
+        q3: 0.6406260607194713
+        fraction_ge_0p5: 0.5
+      - offset_multiple: 5.656854249492381
+        n_events: 20
+        median: 0.5192982546209087
+        q1: 0.37919996140248485
+        q3: 0.6272651508189939
+        fraction_ge_0p5: 0.6
+      - offset_multiple: 8.0
+        n_events: 20
+        median: 0.41569326708909693
+        q1: 0.3513582833889548
+        q3: 0.624811095599672
+        fraction_ge_0p5: 0.45
+      - offset_multiple: 11.313708498984761
+        n_events: 20
+        median: 0.5204838307970747
+        q1: 0.3900366394969137
+        q3: 0.6613056205313368
+        fraction_ge_0p5: 0.5
+      hold_ms: 96.3661608044872
+      n_trend: 20
+      spearman_rho_median: -0.4200206398348813
+      n_censored: 7
+      lead_time_ms_median_bounded: 34.07058289088309
+  rf_regulation_by_ampt_onset:
+    ampt_differs:
+      n_events: 68
+      curve:
+      - offset_multiple: 0.0
+        n_events: 68
+        median: 0.9392998120300751
+        q1: 0.8010857117090977
+        q3: 0.9798332612105805
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 68
+        median: 0.8463101800044242
+        q1: 0.7485753696298889
+        q3: 0.959545931323103
+        fraction_ge_0p5: 0.8676470588235294
+      - offset_multiple: 0.1
+        n_events: 68
+        median: 0.8258097581532441
+        q1: 0.6809483790919707
+        q3: 0.959390756302521
+        fraction_ge_0p5: 0.7941176470588235
+      - offset_multiple: 0.2
+        n_events: 68
+        median: 0.7679020988372491
+        q1: 0.35002943888345694
+        q3: 0.9424789915966386
+        fraction_ge_0p5: 0.6617647058823529
+      - offset_multiple: 0.5
+        n_events: 68
+        median: 0.749950949352167
+        q1: 0.3948560139182952
+        q3: 0.9124624060150376
+        fraction_ge_0p5: 0.6764705882352942
+      - offset_multiple: 1.0
+        n_events: 68
+        median: 0.7717331440412156
+        q1: 0.3947136425349145
+        q3: 0.934619230909882
+        fraction_ge_0p5: 0.6764705882352942
+      - offset_multiple: 1.5
+        n_events: 68
+        median: 0.45092320715818374
+        q1: 0.28807413648667424
+        q3: 0.7488869111642795
+        fraction_ge_0p5: 0.4411764705882353
+      - offset_multiple: 2.0
+        n_events: 68
+        median: 0.4255214350613152
+        q1: 0.3037051958088093
+        q3: 0.7391145142400601
+        fraction_ge_0p5: 0.4264705882352941
+      - offset_multiple: 2.8284271247461903
+        n_events: 68
+        median: 0.43403042949294796
+        q1: 0.307177758489909
+        q3: 0.697659013950971
+        fraction_ge_0p5: 0.4264705882352941
+      - offset_multiple: 4.0
+        n_events: 68
+        median: 0.4214285661693934
+        q1: 0.2954067635773068
+        q3: 0.6623118021677866
+        fraction_ge_0p5: 0.4264705882352941
+      - offset_multiple: 5.656854249492381
+        n_events: 68
+        median: 0.42657808550314913
+        q1: 0.31019382930097184
+        q3: 0.6167752815878871
+        fraction_ge_0p5: 0.4117647058823529
+      - offset_multiple: 8.0
+        n_events: 68
+        median: 0.4340011596893998
+        q1: 0.3275273238115179
+        q3: 0.566713613562724
+        fraction_ge_0p5: 0.36764705882352944
+      - offset_multiple: 11.313708498984761
+        n_events: 68
+        median: 0.40348994238467983
+        q1: 0.3178438967784357
+        q3: 0.48558969753412473
+        fraction_ge_0p5: 0.22058823529411764
+      - offset_multiple: 16.0
+        n_events: 10
+        median: 0.27750178292089045
+        q1: 0.23182430123028108
+        q3: 0.573740888927426
+        fraction_ge_0p5: 0.3
+      - offset_multiple: 22.627416997969522
+        n_events: 10
+        median: 0.28666785557469165
+        q1: 0.26100408320667035
+        q3: 0.369172239371131
+        fraction_ge_0p5: 0.0
+      hold_ms: 34.07058289088309
+      n_trend: 68
+      spearman_rho_median: -0.7087912087912087
+      n_censored: 13
+      lead_time_ms_median_bounded: 34.07058289088309
+    ampt_same:
+      n_events: 136
+      curve:
+      - offset_multiple: 0.0
+        n_events: 136
+        median: 0.914214048290034
+        q1: 0.7626102678986888
+        q3: 0.9652447145811401
+        fraction_ge_0p5: 1.0
+      - offset_multiple: 0.05
+        n_events: 136
+        median: 0.6737791139739027
+        q1: 0.45008438411770446
+        q3: 0.7924299460446844
+        fraction_ge_0p5: 0.6764705882352942
+      - offset_multiple: 0.1
+        n_events: 136
+        median: 0.5516564740633483
+        q1: 0.36044397206308
+        q3: 0.7533570304518659
+        fraction_ge_0p5: 0.5441176470588235
+      - offset_multiple: 0.2
+        n_events: 136
+        median: 0.5194546861675031
+        q1: 0.3420609833945971
+        q3: 0.7171540159247124
+        fraction_ge_0p5: 0.5367647058823529
+      - offset_multiple: 0.5
+        n_events: 136
+        median: 0.5113243824252985
+        q1: 0.34864423720738924
+        q3: 0.7238477308958365
+        fraction_ge_0p5: 0.5367647058823529
+      - offset_multiple: 1.0
+        n_events: 136
+        median: 0.5123689660996528
+        q1: 0.34470888285531176
+        q3: 0.6890581182699643
+        fraction_ge_0p5: 0.5441176470588235
+      - offset_multiple: 1.5
+        n_events: 136
+        median: 0.4837125497941209
+        q1: 0.3515159909324724
+        q3: 0.653715249470209
+        fraction_ge_0p5: 0.4852941176470588
+      - offset_multiple: 2.0
+        n_events: 134
+        median: 0.4874960762144509
+        q1: 0.3476326128140607
+        q3: 0.6428565493445013
+        fraction_ge_0p5: 0.4701492537313433
+      - offset_multiple: 2.8284271247461903
+        n_events: 133
+        median: 0.4775955657902157
+        q1: 0.3425804307425775
+        q3: 0.6625382758691677
+        fraction_ge_0p5: 0.46616541353383456
+      - offset_multiple: 4.0
+        n_events: 132
+        median: 0.47574687682366024
+        q1: 0.3351839200762341
+        q3: 0.6408557459446065
+        fraction_ge_0p5: 0.44696969696969696
+      - offset_multiple: 5.656854249492381
+        n_events: 131
+        median: 0.45473415030383196
+        q1: 0.34514361554285644
+        q3: 0.6376850150645704
+        fraction_ge_0p5: 0.4122137404580153
+      - offset_multiple: 8.0
+        n_events: 130
+        median: 0.46067343069767097
+        q1: 0.3492835330643783
+        q3: 0.6253910489896722
+        fraction_ge_0p5: 0.4230769230769231
+      - offset_multiple: 11.313708498984761
+        n_events: 130
+        median: 0.4549987490421852
+        q1: 0.371388193881085
+        q3: 0.5935379232110682
+        fraction_ge_0p5: 0.4
+      - offset_multiple: 16.0
+        n_events: 8
+        median: 0.4728069857819047
+        q1: 0.2797800856603314
+        q3: 0.5476701019071489
+        fraction_ge_0p5: 0.375
+      - offset_multiple: 22.627416997969522
+        n_events: 8
+        median: 0.4619358472043221
+        q1: 0.29360383064873957
+        q3: 0.5089696918834128
+        fraction_ge_0p5: 0.375
+      hold_ms: 34.07058289088309
+      n_trend: 136
+      spearman_rho_median: -0.27197802197802196
+      n_censored: 36
+      lead_time_ms_median_bounded: 1.7035291445441545
+  normal_curve:
+  - offset_multiple: 0.0
+    n_events: 444
+    median: 0.2788494754943871
+    q1: 0.18852681721687237
+    q3: 0.3686327364054553
+    fraction_ge_0p5: 0.07657657657657657
+  - offset_multiple: 0.05
+    n_events: 444
+    median: 0.27778252183655017
+    q1: 0.1713371740148853
+    q3: 0.37481474421811223
+    fraction_ge_0p5: 0.07882882882882883
+  - offset_multiple: 0.1
+    n_events: 444
+    median: 0.2907026501731699
+    q1: 0.1744285446150895
+    q3: 0.3755816440415779
+    fraction_ge_0p5: 0.08333333333333333
+  - offset_multiple: 0.2
+    n_events: 444
+    median: 0.2713443770908922
+    q1: 0.17200223149098742
+    q3: 0.37668222850939465
+    fraction_ge_0p5: 0.07657657657657657
+  - offset_multiple: 0.5
+    n_events: 444
+    median: 0.2789360423702965
+    q1: 0.1961461276807926
+    q3: 0.3736963007568323
+    fraction_ge_0p5: 0.0945945945945946
+  - offset_multiple: 1.0
+    n_events: 442
+    median: 0.28451558345012284
+    q1: 0.1884984342740757
+    q3: 0.3695236069442054
+    fraction_ge_0p5: 0.07013574660633484
+  - offset_multiple: 1.5
+    n_events: 442
+    median: 0.29050705931298026
+    q1: 0.18941519449736896
+    q3: 0.381053184681892
+    fraction_ge_0p5: 0.08597285067873303
+  - offset_multiple: 2.0
+    n_events: 442
+    median: 0.2851740473922801
+    q1: 0.18585728165673576
+    q3: 0.38117234405521916
+    fraction_ge_0p5: 0.07918552036199095
+  - offset_multiple: 2.8284271247461903
+    n_events: 442
+    median: 0.28959159443512494
+    q1: 0.20139086733378478
+    q3: 0.3953776656407175
+    fraction_ge_0p5: 0.08597285067873303
+  - offset_multiple: 4.0
+    n_events: 442
+    median: 0.3016829122057335
+    q1: 0.2122409929265928
+    q3: 0.3734979929697706
+    fraction_ge_0p5: 0.09049773755656108
+  - offset_multiple: 5.656854249492381
+    n_events: 442
+    median: 0.29830875692123077
+    q1: 0.22438330580226765
+    q3: 0.38511042497620324
+    fraction_ge_0p5: 0.1085972850678733
+  - offset_multiple: 8.0
+    n_events: 439
+    median: 0.31999216184127816
+    q1: 0.255618449380163
+    q3: 0.3944924158239437
+    fraction_ge_0p5: 0.0979498861047836
+  - offset_multiple: 11.313708498984761
+    n_events: 439
+    median: 0.35653714461703073
+    q1: 0.29908441330970836
+    q3: 0.43789461089910975
+    fraction_ge_0p5: 0.14350797266514806
+  - offset_multiple: 16.0
+    n_events: 157
+    median: 0.349367364414333
+    q1: 0.3059795999754765
+    q3: 0.419829155149455
+    fraction_ge_0p5: 0.10828025477707007
+  - offset_multiple: 22.627416997969522
+    n_events: 157
+    median: 0.37942650923207466
+    q1: 0.32483048326458497
+    q3: 0.43022110770950056
+    fraction_ge_0p5: 0.08917197452229299
+  - offset_multiple: 32.0
+    n_events: 15
+    median: 0.46730095764113144
+    q1: 0.3421573265582868
+    q3: 0.5494287592916494
+    fraction_ge_0p5: 0.3333333333333333
+  - offset_multiple: 45.254833995939045
+    n_events: 11
+    median: 0.3592658009953006
+    q1: 0.29253134019189253
+    q3: 0.6051520931578817
+    fraction_ge_0p5: 0.2727272727272727
+  - offset_multiple: 64.0
+    n_events: 6
+    median: 0.39099428821873916
+    q1: 0.2433121105511013
+    q3: 0.44117227220387145
+    fraction_ge_0p5: 0.16666666666666666
+  - offset_multiple: 90.50966799187809
+    n_events: 6
+    median: 0.41469229021053133
+    q1: 0.3257573435177277
+    q3: 0.43056506369361275
+    fraction_ge_0p5: 0.0
+  - offset_multiple: 128.0
+    n_events: 5
+    median: 0.48199676603514596
+    q1: 0.4628629458485934
+    q3: 0.4897747866938922
+    fraction_ge_0p5: 0.2
+  caveat: Offsets are measured from the acquisition trigger (zero_idx), which can
+    lag the physical onset.

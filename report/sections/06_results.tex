@@ -1,0 +1,231 @@
+% Results and Performance Analysis
+% Author: Adnan Ghribi
+
+\label{sec:results}
+
+This section presents experimental results, including overall pipeline performance, detailed analysis of key phases (root cause identification and fault subtype discovery), the physics-group SHAP breakdown, and a real inference-latency benchmark. Every number in this section is generated from a results manifest (\texttt{analysis/results\_manifest/*.yaml}), reproducible via \texttt{report/code/generate\_macros.py} -- see Sec.~\ref{sec:methodology}.
+
+\subsection{Overall Pipeline Performance}
+
+Table~\ref{tab:pipeline_summary} summarizes headline performance for the steps re-verified against the current V7 dataset. Step 04 (unsupervised anomaly detection) is not included here: its existing numbers have not been re-confirmed against V7. % MANUAL[04]: "04" names the pipeline step, not a result; V6->V7 corrected 2026-09-16 (caption/intro text was still V6 even though every manifest feeding this table is V7 data)
+
+\begin{table*}[t]
+\centering
+\caption{Pipeline Performance Summary (V7 dataset, \MetricZeroSixBinaryClassificationNEventsTotal{} events)}
+\label{tab:pipeline_summary}
+\begin{tabular}{llc} % MANUAL: LaTeX column-width spec, not a result number -- table* (full page width) with plain l/c columns; this table's content is too wide for single-column tabular*/\extracolsep stretching, and any p{}/X column type breaks under revtex4-2's array patches (see git history)
+\toprule
+\textbf{Step} & \textbf{Task} & \textbf{Key Metric} \\
+\midrule
+05 & Early fault-onset detection & \MetricZeroFivePhaseZeroPrecursorRandomForestRocAuc{} ROC AUC \\ % MANUAL[05]: "05" is the pipeline step number (table row label), not a result
+06b & Binary Classification (pre-trigger only) & \MetricZeroSixbPhaseOneBinaryPretriggerStabilityAccuracyMean$\pm$\MetricZeroSixbPhaseOneBinaryPretriggerStabilityAccuracyStd{} accuracy (Random Forest, repeated-split mean $\pm$ std) \\ % MANUAL[06]: step number
+07 & Multi-Label Classification & \MetricZeroNinePhaseCLpStabilityMacroFOneMean$\pm$\MetricZeroNinePhaseCLpStabilityMacroFOneStd{} Macro-F1 (\MetricZeroSevenMultilabelPhaseABCDBestApproach, repeated-split mean $\pm$ std) \\ % MANUAL[07]: step number
+07b & Multi-Label Classification, Unsupervised & clustering-vs-truth K-Means ARI \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansAri{} (full window) vs. \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansAri{} (pre-trigger only) \\ % MANUAL[07]: step number
+08 & Root Cause Identification & \MetricZeroEightPhaseThreeaRootcauseStabilityAccuracyMean$\pm$\MetricZeroEightPhaseThreeaRootcauseStabilityAccuracyStd{} accuracy \\ % MANUAL[08]: step number
+09 & Fault Subtype Clustering & best $k=\MetricZeroNinecEnhancedSubclassDiscoveryRfAuthorizationAbsentBestK$, silhouette \MetricZeroNinecEnhancedSubclassDiscoveryCavityQuenchBreakdownSilhouette--\MetricZeroNinecEnhancedSubclassDiscoveryVacuumThresholdSilhouette \\ % MANUAL[09]: step number
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection{Inference Latency}
+
+We benchmark real single-event, single-threaded inference latency (no batching -- see \texttt{benchmark\_inference\_latency.py}), superseding an earlier, unverified "45ms/event" claim: % MANUAL[45]: quoting the old, now-superseded claim being replaced, not a current result
+
+\begin{itemize}
+    \item Step 06 binary classification (Random Forest): \MetricInferenceLatencyBenchmarkStepZeroSixBinaryRfMeanMs{}ms mean, \MetricInferenceLatencyBenchmarkStepZeroSixBinaryRfPNineFiveMs{}ms p95th percentile % MANUAL[06;5]: "06" is the step number; "p95th" trailing digit is part of that abbreviation, not a bare number
+    \item Step 08 root cause identification (Random Forest): \MetricInferenceLatencyBenchmarkStepZeroEightRootcauseRfMeanMs{}ms mean, \MetricInferenceLatencyBenchmarkStepZeroEightRootcauseRfPNineFiveMs{}ms p95th percentile % MANUAL[08;5]: "08" is the step number; same p95th note as above
+    \item Step 05 early fault-onset detection (Random Forest): \MetricInferenceLatencyBenchmarkStepZeroFivePrecursorRfMeanMs{}ms mean, \MetricInferenceLatencyBenchmarkStepZeroFivePrecursorRfPNineFiveMs{}ms p95th percentile % MANUAL[05;5]: "05" is the step number; same p95th note as above
+\end{itemize}
+
+This measures model inference only (scaler transform + predict), not the offline feature-engineering step that produces the input row. The three Random Forest models take about the same time per event and their p95th-percentile latency is close to the mean, well within the deployment scenario this benchmark targets (one new postmortem file per fault event, not a continuous per-sample control-loop rate). % MANUAL[5]: "p95th" trailing digit is part of the abbreviation
+
+\subsection{Root Cause Identification (Step 08) -- Detailed Analysis} % MANUAL[08]: "08" names the pipeline step, not a result
+
+The Random Forest classifier (class-weighted, Sec.~\ref{sec:methodology}) achieves \MetricZeroEightPhaseThreeaRootcauseStabilityAccuracyMean$\pm$\MetricZeroEightPhaseThreeaRootcauseStabilityAccuracyStd{} accuracy (repeated-split mean $\pm$ std, 10 splits) identifying the primary fault among \MetricZeroEightPhaseThreeaRootcauseNFaultEvents{} fault events (\MetricZeroEightPhaseThreeaRootcauseNTest{} in the reference single split). % MANUAL[10]: n_repeats=10 is a fixed constant in every repeated_leakage_safe_eval() call this session, not a manifest metric
+
+\subsubsection{Per-Category Performance}
+
+Figure~\ref{fig:phase08_confusion} shows the confusion matrix on the reference single split.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/root_cause_confusion_matrix.pdf}
+    \caption{Confusion matrix for root cause identification, single reference split (\MetricZeroEightPhaseThreeaRootcauseNTest{} test events). Color shows the row-normalized fraction; cell labels show raw counts.} % MANUAL: figure caption references an already-cited macro, no separate bare number
+    \label{fig:phase08_confusion}
+\end{figure}
+
+Per-category F1 (repeated-split mean, 10 splits) is far from uniform: % MANUAL[10]: n_repeats=10 is a fixed constant in every repeated_leakage_safe_eval() call this session, not itself a manifest metric
+\begin{itemize}
+    \item \textit{Fast external cutoff} (\MetricZeroZeroDataAttritionChainGtPassingCoupureExterneRapide{} events, the rarest category): F1 $=$ \MetricZeroEightPhaseThreeaRootcauseStabilityPerLabelFOneCoupureExterneRapideMean{} -- exactly zero in every one of the 10 repeated splits, not just an unlucky one; too few events for this classifier to learn this category at all. % MANUAL[10]: "10" is n_repeats (see note above); the event count is already cited via macro earlier in this sentence
+    \item \textit{Pickup threshold} (\MetricZeroZeroDataAttritionChainGtPassingSeuilPickUp{} events): F1 $=$ \MetricZeroEightPhaseThreeaRootcauseStabilityPerLabelFOneSeuilPickUpMean{}.
+    \item \textit{RF safety threshold exceeded} (\MetricZeroZeroDataAttritionChainGtPassingDPSeuilDeSCuritRf{} events): F1 $=$ \MetricZeroEightPhaseThreeaRootcauseStabilityPerLabelFOneDPSeuilDeSCuritRFMean{}, among the best-performing categories.
+\end{itemize}
+
+This spread -- not a single averaged accuracy -- is the real picture of what severe class imbalance (a 72$\times$ ratio between rarest and most common category, Sec.~\ref{sec:introduction}) costs a classifier trained on this dataset, even with class weighting applied. % MANUAL[72]: same ratio already derived/tagged in Sec. 1/3/4/7; corrected 2026-09-16, was stale at 54x
+
+\subsubsection{Confusion Analysis}
+
+The dominant confusion, on the reference split, is between the two largest categories: \textit{RF regulation out of tolerance} events are misclassified as \textit{RF authorization absent} in \MetricOneZeroPhaseThreeWeaknessDiagnosisRootCauseTopPairCount{} of \MetricOneZeroPhaseThreeWeaknessDiagnosisRootCauseNTest{}
+test events -- a real physical overlap between the two largest categories, not a random minority-class artifact. Each of the four rarest categories additionally has a handful of events routed into the majority class, consistent with ordinary class-imbalance bias rather than a distinct error mechanism.
+
+A separate, task-design caveat, not a performance issue: this accuracy measures how well the model reproduces the deterministic-argmax training target described in Sec.~\ref{sec:methodology}, not necessarily the true physical root cause in genuinely simultaneous multi-fault events -- an open question for future work (Sec.~\ref{sec:conclusion}) rather than a solved comparison.
+
+\subsection{Fault Subtype Discovery (Step 09) -- Detailed Analysis} % MANUAL[09]: "09" names the pipeline step, not a result
+
+Unsupervised clustering within each fault category with enough events finds a balanced $k=2$ substructure in five of \MetricZeroNinecEnhancedSubclassDiscoveryNCategoriesAnalyzed{} analyzable categories (of \MetricZeroNinecEnhancedSubclassDiscoveryNCategoriesTotal{} total; \textit{Fast external cutoff}, \MetricZeroZeroDataAttritionChainGtPassingCoupureExterneRapide{} events, remains too few to cluster reliably, below \texttt{prepare\_09c\_enhanced\_subclass\_discovery.py}'s minimum-event threshold -- \textit{Pickup threshold} cleared that threshold once the feed-forward-scope fix (Sec.~\ref{sec:methodology}) recovered enough 2019--2020 events, growing it from 12 to \MetricZeroZeroDataAttritionChainGtPassingSeuilPickUp{} events). % MANUAL[2;09;2019;2020;12]: the specific threshold value is a script constant (cluster_within_fault_type's length guard), not a manifest metric; "12" is the pre-fix count already established in Sec. 3/discussion
+This $k=2$ result required two corrections before it could be trusted -- a near-zero-denominator feature bug and a silhouette-selection bias toward isolating a single extreme outlier rather than finding a genuine population split, both detailed in Sec.~\ref{sec:methodology} -- so the reported cluster sizes and silhouette scores below are the corrected, balanced values (minority cluster 15--42\% of each category), not the original, larger-looking but outlier-driven ones. % MANUAL[2;15;42]: 15-42% cross-referenced from Sec 4's methodology text, not a separate manifest metric here
+The sixth analyzable category, \textit{RF regulation out of tolerance} -- by far the largest, at \MetricZeroZeroDataAttritionChainGtPassingRGSignalRfHorsTolRance{} events -- finds \emph{no} candidate satisfying the balance constraint at any $k=2$--6 (Sec.~\ref{sec:methodology}), a genuine negative result reported as such rather than silently omitted.
+
+\subsubsection{Cluster Quality}
+
+Silhouette scores, for the five categories with a valid balanced split, range from \MetricZeroNinecEnhancedSubclassDiscoveryCavityQuenchBreakdownSilhouette{} (\textit{Cavity quench/breakdown}) to \MetricZeroNinecEnhancedSubclassDiscoveryRfSafetyThresholdExceededSilhouette{} (\textit{RF safety threshold exceeded}) -- by the standard scale~\cite{silhouette_interpretation}, four of the five fall below the threshold usually read as "no substantial structure," with only \textit{RF safety threshold exceeded} clearing into the "weak structure" band (\textit{Vacuum threshold}, at \MetricZeroNinecEnhancedSubclassDiscoveryVacuumThresholdSilhouette, does not). We report this range as evidence of a genuine but weakly-separated bimodal substructure, not a well-isolated multi-cluster picture; a higher silhouette would be required to claim the latter.
+
+For the sixth category, which has no accepted split, the same $k=2$--6 search without the balance constraint shows a minority subgroup found independently by K-Means (\MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceKTwoKmeansMinorityN{} events), Ward linkage (\MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceKTwoAgglomWardMinorityN{}) and complete linkage (\MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceKTwoAgglomCompleteMinorityN{}), with a largest pairwise adjusted Rand index of \MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceKTwoMaxPairwiseAri{} and silhouette \MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceKTwoKmeansSilhouette{}, higher than four of the five accepted categories. % MANUAL[2;6]: k range of the search, code constant
+The unconstrained best pick itself isolates a single event (\MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceUnconstrainedLargest{} against \MetricZeroNinecEnhancedSubclassDiscoveryRfRegulationOutOfToleranceUnconstrainedSmallest{}), the failure mode the balance constraint rejects. The subgroup above falls just below the 15\% floor, a round number chosen before this analysis. We report it as an open methodological point and keep the floor unchanged. % MANUAL[15]: MIN_CLUSTER_FRACTION in prepare_09c_enhanced_subclass_discovery.py
+
+Fig.~\ref{fig:phase09_profiles} (Sec.~\ref{sec:methodology}) shows the top differentiating features per category between the two corrected clusters (Cohen's $d$ effect size) -- a first step toward a systematic per-subtype physical characterization, though not yet a complete one: attributing a specific subtype to a specific physical mechanism (e.g. microphonics vs. an amplifier trip) would require pairing this with targeted expert review, which is future work (Sec.~\ref{sec:conclusion}).
+
+\subsection{Physics-Group SHAP Analysis}
+
+Table~\ref{tab:physics_group_shap} summarizes the physics-group SHAP breakdown introduced in Sec.~\ref{sec:explainability}: which feature group (Effective Decay, Detuning, Microphonics, RF Mismatch, Modulator Command, Phase Stability, RF Power Flow, Statistical, Temporal, or Metadata/Status -- Sec.~\ref{sec:methodology}) dominates SHAP importance for each fault category, computed with a leakage-safe split on the corrected V7 dataset. We report the per-feature-mean dominant group (the fair comparison, controlling for the $\sim$20:1 % MANUAL[20;1]: rounded summary of the real per-group feature counts, macro-cited in Sec. 4/5, not a separate manifest metric here
+count imbalance between the physics-informed families and Statistical/Temporal) alongside the naive group-sum dominant group, since the two disagree for \emph{every one} of the seven categories -- Temporal (62\% of all features, Sec.~\ref{sec:methodology}) wins every group-sum comparison outright, and no category's own per-feature-mean winner happens to be Temporal, so the two metrics never coincide -- the discrepancy itself is part of the finding (Sec.~\ref{sec:methodology}).
+
+\begin{table*}[t]
+\centering
+\caption{Dominant SHAP feature group per fault category: per-feature-mean (the primary, count-normalized metric) vs. group-sum (unnormalized)}
+\label{tab:physics_group_shap}
+\begin{tabular}{llcl} % MANUAL: LaTeX column-width spec, not a result number -- table* (full page width) with plain l/c columns; this table's content is too wide for a single column, and any p{}/X column type breaks under revtex4-2's array patches (see git history)
+\toprule
+\textbf{Fault Category} & \textbf{Per-Feature-Mean Group} & \textbf{Share (\%)} & \textbf{Group-Sum Group} \\
+\midrule
+Pickup threshold & \MetricOneZeroPhysicsGroupShapPickupThresholdTopGroup & \MetricOneZeroPhysicsGroupShapPickupThresholdTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapPickupThresholdTopGroupBySum \\
+Fast external cutoff & \MetricOneZeroPhysicsGroupShapFastExternalCutoffTopGroup & \MetricOneZeroPhysicsGroupShapFastExternalCutoffTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapFastExternalCutoffTopGroupBySum \\
+RF authorization absent & \MetricOneZeroPhysicsGroupShapRfAuthorizationAbsentTopGroup & \MetricOneZeroPhysicsGroupShapRfAuthorizationAbsentTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapRfAuthorizationAbsentTopGroupBySum \\
+Vacuum threshold & \MetricOneZeroPhysicsGroupShapVacuumThresholdTopGroup & \MetricOneZeroPhysicsGroupShapVacuumThresholdTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapVacuumThresholdTopGroupBySum \\
+Cavity quench/breakdown & \MetricOneZeroPhysicsGroupShapCavityQuenchBreakdownTopGroup & \MetricOneZeroPhysicsGroupShapCavityQuenchBreakdownTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapCavityQuenchBreakdownTopGroupBySum \\
+RF safety threshold exceeded & \MetricOneZeroPhysicsGroupShapRfSafetyThresholdExceededTopGroup & \MetricOneZeroPhysicsGroupShapRfSafetyThresholdExceededTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapRfSafetyThresholdExceededTopGroupBySum \\
+RF regulation out of tolerance & \MetricOneZeroPhysicsGroupShapRfRegulationOutOfToleranceTopGroup & \MetricOneZeroPhysicsGroupShapRfRegulationOutOfToleranceTopGroupMeanPct & \MetricOneZeroPhysicsGroupShapRfRegulationOutOfToleranceTopGroupBySum \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The per-feature-mean itself is not bias-free: in these small (4--9 feature) physics groups, it can be dominated by a single outlier feature. As a robustness check, the underlying manifest also reports the per-feature \emph{median} importance per group -- far less sensitive to one outlier feature, but correspondingly degenerate (often 0\% or 100\%) at these group sizes. The median-dominant group disagrees with the mean-dominant group reported above for six of the seven categories -- \textit{cavity quench/breakdown} is the sole category where mean and median agree (both Effective Decay) -- which we read as a caution against over-interpreting the exact per-feature-mean percentages in Table~\ref{tab:physics_group_shap} as more precise than they are, rather than as evidence against the mean-based finding itself. That one point of agreement is itself worth noting: it is the category where the mean/median robustness check most reinforces, rather than complicates, the headline claim. % MANUAL[4;9;0;100]: "4-9 feature", "0% or 100%", and the six-of-seven disagreement count are read directly off the per-feature-median manifest table, not separately exposed macros
+
+\subsection{Weakness Diagnosis}
+\label{sec:weakness_diagnosis}
+
+A dedicated diagnostic pass quantifies three sources of weakness raised qualitatively elsewhere in this section: class imbalance, a second independent confusion-matrix cross-check, and whether each supervised task is data-limited or already saturated.
+
+\textbf{Imbalance really does hurt performance}, not just plausibly: Pearson $r$ between category size and mean F1 (averaged across the four multi-label models of Sec.~\ref{sec:multilabel_2x2_results}) is \MetricOneZeroPhaseThreeWeaknessDiagnosisImbalancePearsonR{}, rising to \MetricOneZeroPhaseThreeWeaknessDiagnosisImbalancePearsonRLog{} against $\log_{10}(\text{size})$ -- closer to a logarithmic than a linear relationship, consistent with \textit{RF regulation out of tolerance} (\MetricZeroZeroDataAttritionChainGtPassingRGSignalRfHorsTolRance{} events, mean F1 0.935) and \textit{Fast external cutoff} (\MetricZeroZeroDataAttritionChainGtPassingCoupureExterneRapide{} events, mean F1 0.049) % MANUAL[10;0.935;0.049]: the two per-category mean-F1 values are read from this manifest's meta.imbalance_per_category, not separately exposed as metrics
+sitting at opposite ends. A second, independently-built root-cause confusion matrix (plain unweighted Random Forest, not the class-weighted one of Sec.~\ref{sec:results}) reproduces the same qualitative pattern found there on an independent split: \textit{RF regulation out of tolerance} events are the dominant source of confusion in both directions, primarily misrouted as \textit{RF authorization absent} -- consistent, not identical, cross-validation of Sec.~\ref{sec:results}'s own confusion analysis.
+
+\textbf{Real subtype structure exists within \textit{RF regulation out of tolerance} -- unsupervised clustering (Sec.~\ref{sec:results}) simply could not discover it without labels.} This dataset separately carries a rule-based \MetricOneZeroPhaseThreeWeaknessDiagnosisPhysicsSubtypeNSubtypes{}-way physics subtype label for this category (decoded from the ALM bits: \textit{Fausse alerte}, \textit{Gain chaîne de puissance}, \textit{Oscillation Ucav}, \textit{Perte faisceau}, \textit{Quench}, \textit{Quench adjacent}, \textit{Anomalie de la présence faisceau}, \textit{Erreur de contrôle d'accord}, \textit{Autre}), not discovered by any clustering search. A supervised Random Forest predicting these 9 labels from features reaches macro-F1 $=0.812$ on all \MetricZeroZeroDataAttritionChainGtPassingRGSignalRfHorsTolRance{} events of this category % MANUAL[9;0.812]: n_subtypes=9 and macro_f1=0.812 are read from this manifest's meta.confusion.physics_subtype, not separately exposed as metrics
+-- a strong, confident result despite the smallest subtype having a single test-set event. This directly resolves the open question left by Sec.~\ref{sec:results}'s subtype-clustering discussion: the absence of a valid \emph{unsupervised} split for this category does not mean no real subtype structure exists, only that unsupervised geometry cannot discover named physics categories it was never given labels for.
+
+\textbf{Learning curves distinguish a data-limited task from an already-saturated one.} 5-fold cross-validated macro-F1 vs.\ training-set fraction (10\%--100\%, 8 points) shows opposite behavior for the two supervised tasks benchmarked in this way: binary classification (Sec.~\ref{sec:binary_ablation_results}) is already at ceiling with just 10\% of its training data (CV macro-F1 $\approx$0.999) and gains essentially nothing from the rest (final train-CV gap \MetricOneZeroPhaseThreeWeaknessDiagnosisBinaryLearningCurveFinalGap{}) -- more data would not move this number. Root cause identification (Sec.~\ref{sec:results}) is the opposite: CV macro-F1 climbs from 0.228 at 10\% of its training data to 0.693 at 100\%, % MANUAL[5;10;100;8;0.999;0.228;0.693]: the two curve endpoint values are read from this manifest's meta.learning_curves.root_cause, not separately exposed as metrics
+still rising, not flattened, at the end of the tested range (slope \MetricOneZeroPhaseThreeWeaknessDiagnosisRootCauseLearningCurveCvSlope{} over the full range, final train-CV gap \MetricOneZeroPhaseThreeWeaknessDiagnosisRootCauseLearningCurveFinalGap{}) -- a genuinely data-limited task, unlike binary classification, and a concrete argument that more labeled fault events, not a different model, is the more promising lever for improving this specific number further.
+
+\subsection{Early Fault-Onset Detection Analysis}
+
+The corrected precursor model (Sec.~\ref{sec:methodology} -- trained only on a fixed pre-trigger window, excluding whole-signal and unbounded steady-state features that were found to confound the task) reaches \MetricZeroFivePhaseZeroPrecursorRandomForestRocAuc{} ROC AUC, against \MetricZeroFivePrecursorWindowLeakInvestigationTruePrecursorIsolationForestAuc{} for a genuinely unsupervised Isolation Forest baseline on the same features -- the gap between the two measures how much of this task's separability requires labels versus how much is detectable as a generic anomaly.
+
+We probed the detection lead time directly: for \MetricZeroFivePrecursorLeadTimeNEventsTotal{} true-positive fault test events and \MetricZeroFivePrecursorLeadTimeNNormalTotal{} \textit{Normal} events, the same fixed-duration window slides progressively earlier and the model probability is recorded at each offset.
+The fault score falls with the offset (median Spearman $\rho=\MetricZeroFivePrecursorLeadTimeFaultSpearmanRhoMedian{}$), and the largest offset at which the median score stays at or above 0.5 depends on the category: \MetricZeroFivePrecursorLeadTimeRfRegulationOutOfToleranceHoldMs{}ms for \textit{RF regulation out of tolerance} (\MetricZeroFivePrecursorLeadTimeRfRegulationOutOfToleranceNEvents{} events), \MetricZeroFivePrecursorLeadTimeRfSafetyThresholdExceededHoldMs{}ms for \textit{RF safety threshold exceeded} (\MetricZeroFivePrecursorLeadTimeRfSafetyThresholdExceededNEvents{}), \MetricZeroFivePrecursorLeadTimePickupThresholdHoldMs{}ms for \textit{Pickup threshold} (\MetricZeroFivePrecursorLeadTimePickupThresholdNEvents{}) and \MetricZeroFivePrecursorLeadTimeRfAuthorizationAbsentHoldMs{}ms for \textit{RF authorization absent} (\MetricZeroFivePrecursorLeadTimeRfAuthorizationAbsentNEvents{}), whose score barely trends ($\rho=\MetricZeroFivePrecursorLeadTimeRfAuthorizationAbsentSpearmanRhoMedian{}$). % MANUAL[0.5]: binary decision threshold, not a manifest metric
+\MetricZeroFivePrecursorLeadTimeNCensored{} fault events still score at or above 0.5 at the start of their pre-trigger buffer (median \MetricZeroFivePrecursorLeadTimeBufferMsMedian{}ms); \textit{Normal} events score at or above 0.5 at \MetricZeroFivePrecursorLeadTimeNormalFractionOffsetsGeZeropFiveMean{} of the probed offsets. % MANUAL[0.5]: binary decision threshold
+A control keeps the feature window at the trigger and cuts the start of the record by the same offset, so that only the pre-trigger normalization reference shrinks: the fault median stays at \MetricZeroFivePrecursorLeadTimeControlsFaultMedianOffsetZero{} to \MetricZeroFivePrecursorLeadTimeControlsFaultMedianOffsetLast{}, while the \textit{Normal} median rises from \MetricZeroFivePrecursorLeadTimeControlsNormalMedianOffsetZero{} to \MetricZeroFivePrecursorLeadTimeControlsNormalMedianOffsetLast{}.
+The fault decline therefore comes from moving the window away from the trigger, and the rise of \textit{Normal} scores at large offsets from the shorter reference.
+A stable per-capture characteristic would not decline as the window moves away from the trigger; it remains a candidate only for \textit{RF authorization absent}, whose flat score points to an operating-state difference.
+Elsewhere the score holds for one to three 34\,ms windows, consistent with early detection of a fault already under way; Sec.~\ref{sec:precursor_negative} tests whether any of this separability is a precursor and cannot separate the two. % MANUAL[34]: step 05 window width (Sec. 4)
+
+\subsection{Binary Classification: Pre-Trigger-Only and Signal-Ablation Results}
+\label{sec:binary_ablation_results}
+
+Restricted to the pre-trigger-only \MetricZeroSixbPhaseOneBinaryPretriggerNFeatures{}-feature subset (Sec.~\ref{sec:binary_classification}), fault-vs-normal classification stays near-ceiling: Random Forest \MetricZeroSixbPhaseOneBinaryPretriggerRandomForestAccuracy{} (ROC AUC \MetricZeroSixbPhaseOneBinaryPretriggerRandomForestRocAuc), XGBoost \MetricZeroSixbPhaseOneBinaryPretriggerXgboostAccuracy{} (ROC AUC \MetricZeroSixbPhaseOneBinaryPretriggerXgboostRocAuc), Logistic Regression \MetricZeroSixbPhaseOneBinaryPretriggerLogisticRegressionAccuracy{} (ROC AUC \MetricZeroSixbPhaseOneBinaryPretriggerLogisticRegressionRocAuc), SVM (RBF) \MetricZeroSixbPhaseOneBinaryPretriggerSvmRbfAccuracy{} (ROC AUC \MetricZeroSixbPhaseOneBinaryPretriggerSvmRbfRocAuc), on \MetricZeroSixbPhaseOneBinaryPretriggerNEventsTotal{} events (\MetricZeroSixbPhaseOneBinaryPretriggerNEventsTest{} test). For reference only, the naive full-window version (Sec.~\ref{sec:binary_classification}) reaches: Random Forest \MetricZeroSixBinaryClassificationRandomForestAccuracy{} (AUC \MetricZeroSixBinaryClassificationRandomForestRocAuc), XGBoost \MetricZeroSixBinaryClassificationXgboostAccuracy{} (AUC \MetricZeroSixBinaryClassificationXgboostRocAuc), Logistic Regression \MetricZeroSixBinaryClassificationLogisticRegressionAccuracy{} (AUC \MetricZeroSixBinaryClassificationLogisticRegressionRocAuc), SVM (RBF) \MetricZeroSixBinaryClassificationSvmRbfAccuracy{} (AUC \MetricZeroSixBinaryClassificationSvmRbfRocAuc) -- essentially the same near-ceiling result, on a task that trivially sees the interlock trip itself. Restricting to pre-trigger-only barely moves the numbers, which is itself informative (Sec.~\ref{sec:discussion}), not a sign the full-window formulation was more meaningful.
+
+\subsubsection{Signal-Ablation Results}
+
+Table~\ref{tab:signal_ablation} reports Random Forest accuracy for each fault category, with and without the features derived from that category's own deterministic-classifier defining signal (Sec.~\ref{sec:signal_ablation}).
+
+\begin{table*}[t]
+\centering
+\caption{Category-vs-normal, pre-trigger-only Random Forest accuracy, with and without the category's own defining signal(s)}
+\label{tab:signal_ablation}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Category} & \textbf{Excluded signal(s)} & \textbf{Features removed} & \textbf{RF accuracy: with $\rightarrow$ without} \\
+\midrule
+Cavity quench/breakdown & Ucav & \MetricSignalAblationQuenchExclUcavNFeaturesExcluded{} & \MetricSignalAblationQuenchBaselineRandomForestAccuracy{} $\rightarrow$ \MetricSignalAblationQuenchExclUcavRandomForestAccuracy \\
+RF safety threshold exceeded & Ucav, A Ucr & \MetricSignalAblationRfsafetyExclUcavAUcrNFeaturesExcluded{} & \MetricSignalAblationRfsafetyBaselineRandomForestAccuracy{} $\rightarrow$ \MetricSignalAblationRfsafetyExclUcavAUcrRandomForestAccuracy \\
+Vacuum threshold & vide, courant pickup & \MetricSignalAblationVacuumExclVidePickupNFeaturesExcluded{} & \MetricSignalAblationVacuumBaselineRandomForestAccuracy{} $\rightarrow$ \MetricSignalAblationVacuumExclVidePickupRandomForestAccuracy \\
+RF regulation out of tolerance & Uci, A Ucr, Ucav, IQ & \MetricSignalAblationEcavinstabExclUciAUcrUcavIQNFeaturesExcluded{} & \MetricSignalAblationEcavinstabBaselineRandomForestAccuracy{} $\rightarrow$ \MetricSignalAblationEcavinstabExclUciAUcrUcavIQRandomForestAccuracy \\
+Pickup threshold & courant pickup & \MetricSignalAblationPickupthreshExclPickupNFeaturesExcluded{} & \MetricSignalAblationPickupthreshBaselineRandomForestAccuracy{} $\rightarrow$ \MetricSignalAblationPickupthreshExclPickupRandomForestAccuracy \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Excluding the category's own defining signal barely changes accuracy for four of the five categories with a clear defining signal in the classifier code -- even removing \MetricSignalAblationEcavinstabExclUciAUcrUcavIQNFeaturesExcluded{} of \MetricZeroSixbPhaseOneBinaryPretriggerNFeatures{} pre-trigger features (four entire raw channels) for \textit{RF regulation out of tolerance} leaves accuracy unchanged. The one exception is \textit{RF safety threshold exceeded}, which drops from \MetricSignalAblationRfsafetyBaselineRandomForestAccuracy{} to \MetricSignalAblationRfsafetyExclUcavAUcrRandomForestAccuracy{} once its own Ucav/A~Ucr ratio is removed -- the only category tested where that signal carries real, non-redundant predictive weight.
+
+The remaining two categories (\textit{Fast external cutoff}, \textit{RF authorization absent}) have no single defining continuous-threshold signal in the classifier code (Sec.~\ref{sec:signal_ablation}); each of the pipeline's monitored raw signal channels was excluded one at a time instead. For \textit{RF authorization absent} (\MetricZeroZeroDataAttritionChainGtPassingAbsenceAutorisationRf{} events, the larger and more statistically meaningful of the two), Random Forest accuracy stayed within a \MetricSignalAblationRfauthExclPhaseCavRandomForestAccuracy{}--\MetricSignalAblationRfauthExclDPCIRandomForestAccuracy{} band across every one of the 27 single-channel exclusions (baseline \MetricSignalAblationRfauthBaselineRandomForestAccuracy) % MANUAL[27]: "27" is the same monitored-channel count already established in Sec. 1/3/4, not a separate manifest metric; the two cited macros are the empirical min/max across all 27 individual per-channel manifests, not a separately-computed aggregate metric
+-- no single channel matters much on its own. \textit{Fast external cutoff} stayed flat at exactly 100.0\% for every one of the 27 exclusions as well, but with only \MetricZeroZeroDataAttritionChainGtPassingCoupureExterneRapide{} events (a $\sim$3-event test fold under the same 70/30 split), we read this as sample-size triviality rather than a robustness finding, and do not draw a conclusion from it. % MANUAL[100.0;27;3;70;30]: "100.0" is the literal, unrounded observed accuracy (identical across all 27 runs); "27" is the same monitored-channel count as above; "3" is derived from the already-cited event count times the 70/30 split fraction; "70/30" is the standard train/test split ratio used throughout this pipeline (Appendix~\ref{appendix:hyperparameters})
+
+Read together with the pre-trigger-only result above, this is broad, category-by-category evidence that the early pre-trigger separability is not a disguised readout of each fault's own "obvious" physical quantity -- it is genuinely redundant across many other pre-trigger channels too, for nearly every category tested.
+
+\subsection{Multi-Label Classification: Pre-Trigger-Only and Unsupervised Results}
+\label{sec:multilabel_2x2_results}
+
+We complete the supervised/unsupervised $\times$ full-window/pre-trigger-only evaluation grid described in Sec.~\ref{sec:multilabel_2x2}.
+
+\subsubsection{Supervised, Pre-Trigger-Only}
+
+Restricted to the \MetricZeroSixbPhaseOneBinaryPretriggerNFeatures{}-feature pre-trigger-only subset, repeated-split Macro-F1 (mean $\pm$ std, 10 splits) is: MultiOutput Random Forest \MetricZeroSevenPhaseTwoMultilabelStabilityPretriggerStabilityMacroFOneMean$\pm$\MetricZeroSevenPhaseTwoMultilabelStabilityPretriggerStabilityMacroFOneStd, Binary Relevance \MetricZeroSevenAPhaseABrCcStabilityPretriggerStabilityMacroFOneMean$\pm$\MetricZeroSevenAPhaseABrCcStabilityPretriggerStabilityMacroFOneStd, Classifier Chain \MetricZeroEightPhaseBCcStabilityPretriggerStabilityMacroFOneMean$\pm$\MetricZeroEightPhaseBCcStabilityPretriggerStabilityMacroFOneStd, Label Powerset \MetricZeroNinePhaseCLpStabilityPretriggerStabilityMacroFOneMean$\pm$\MetricZeroNinePhaseCLpStabilityPretriggerStabilityMacroFOneStd. % MANUAL[10]: "10 splits" is the same fixed n_repeats constant used in every repeated_leakage_safe_eval() call in this pipeline, not a manifest metric
+Against the full-window comparison run of record (\MetricZeroSevenMultilabelPhaseABCDBestApproach{}, \MetricZeroNinePhaseCLpStabilityMacroFOneMean$\pm$\MetricZeroNinePhaseCLpStabilityMacroFOneStd{} Macro-F1), the pre-trigger-only numbers sit in a broadly similar band rather than collapsing toward a near-chance level -- as with binary classification (Sec.~\ref{sec:binary_ablation_results}), multi-label separability is not concentrated in the post-trigger window. All four approaches still show the same rarest-category pattern already established for the full-window comparison (Sec.~\ref{sec:discussion}): \textit{Fast external cutoff} (\MetricZeroZeroDataAttritionChainGtPassingCoupureExterneRapide{} events) scores 0.000 F1 across every approach and every repeated split, a sample-size floor rather than a pre-trigger-specific weakness. % MANUAL[0.000]: "0.000" is the literal, unrounded observed per-label F1 (identical across every approach/split for this category), same convention as the "100.0" callout in Sec. 6.6
+
+\subsubsection{Unsupervised: Anomaly-Detection AUC per Category}
+
+Table~\ref{tab:multilabel_unsupervised_auc} reports one-vs-rest ROC AUC (single-split headline, full-window features) for each of the four continuous-score anomaly-detection methods against each fault category independently.
+
+\begin{table*}[t]
+\centering
+\caption{Unsupervised anomaly-detection methods: one-vs-rest ROC AUC per fault category (full window, single split)}
+\label{tab:multilabel_unsupervised_auc}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Category} & \textbf{Isolation Forest} & \textbf{LOF} & \textbf{Mahalanobis} & \textbf{PCA Reconstruction} \\
+\midrule
+Pickup threshold & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucSeuilPickUp{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucSeuilPickUp{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucSeuilPickUp{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucSeuilPickUp \\
+Fast external cutoff & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucCoupureExterneRapide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucCoupureExterneRapide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucCoupureExterneRapide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucCoupureExterneRapide \\
+RF authorization absent & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucAbsenceAutorisationRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucAbsenceAutorisationRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucAbsenceAutorisationRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucAbsenceAutorisationRF \\
+Vacuum threshold & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucSeuilDeVide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucSeuilDeVide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucSeuilDeVide{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucSeuilDeVide \\
+Cavity quench/breakdown & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucClaquageOuQuenchCavit{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucClaquageOuQuenchCavit{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucClaquageOuQuenchCavit{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucClaquageOuQuenchCavit \\
+RF safety threshold exceeded & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucDPSeuilDeSCuritRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucDPSeuilDeSCuritRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucDPSeuilDeSCuritRF{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucDPSeuilDeSCuritRF \\
+RF regulation out of tolerance & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucRGSignalRFHorsTolRance{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedLofAucRGSignalRFHorsTolRance{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucRGSignalRFHorsTolRance{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPcaReconstructionAucRGSignalRFHorsTolRance \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+No single method dominates: Mahalanobis distance is generally strongest (e.g. \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucDPSeuilDeSCuritRF{} for \textit{RF safety threshold exceeded}), but \textit{RF authorization absent} stays weak across every method (\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedIsolationForestAucAbsenceAutorisationRF{}--\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucAbsenceAutorisationRF{}) -- consistent with this category having no single defining physical signal in the classifier code either (Sec.~\ref{sec:signal_ablation}), and unlike the supervised results, unsupervised scoring has no labels to exploit that redundancy with. Restricted to the pre-trigger-only subset, the same per-category pattern holds broadly, though not uniformly: Mahalanobis for \textit{RF safety threshold exceeded} is \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerMahalanobisAucDPSeuilDeSCuritRF{} (full window \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucDPSeuilDeSCuritRF{}, essentially unchanged), while for \textit{Cavity quench/breakdown} it drops from \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedMahalanobisAucClaquageOuQuenchCavit{} (full window) to \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerMahalanobisAucClaquageOuQuenchCavit{} (pre-trigger) -- a real category-specific gap, not the uniform "barely moves" pattern the supervised, labeled comparison showed above. DBSCAN, evaluated separately as a binary outlier flag rather than a continuous score (Sec.~\ref{sec:multilabel_2x2}), flags \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedDbscanOverallOutlierFraction{} of test events overall in the full-window condition (auto-tuned $\epsilon=$\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedDbscanEps{}) and \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerDbscanOverallOutlierFraction{} pre-trigger ($\epsilon=$\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerDbscanEps{}).
+
+\subsubsection{Unsupervised: Clustering-vs-Truth Alignment}
+
+Table~\ref{tab:multilabel_clustering_alignment} compares K-Means, Agglomerative clustering, and a Gaussian Mixture Model against the primary-category ground truth (Sec.~\ref{sec:multilabel_2x2}), at $k=\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedClusteringK{}$ clusters, in both window conditions.
+
+\begin{table*}[t]
+\centering
+\caption{Clustering-vs-truth alignment against the primary fault category, $k=\protect\MetricZeroSevenbPhaseTwoMultilabelUnsupervisedClusteringK$}
+\label{tab:multilabel_clustering_alignment}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Method} & \textbf{Window} & \textbf{ARI} & \textbf{NMI} & \textbf{Purity} \\
+\midrule
+K-Means & Full window & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansPurity \\
+K-Means & Pre-trigger only & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansPurity \\
+Agglomerative & Full window & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedAgglomerativeAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedAgglomerativeNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedAgglomerativePurity \\
+Agglomerative & Pre-trigger only & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerAgglomerativeAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerAgglomerativeNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerAgglomerativePurity \\
+GMM & Full window & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedGmmAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedGmmNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedGmmPurity \\
+GMM & Pre-trigger only & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerGmmAri{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerGmmNmi{} & \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerGmmPurity \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+This is the sharpest contrast in the entire 2$\times$2 grid, % MANUAL[2]: "2x2" is the literal shape of the supervised/unsupervised x full-window/pre-trigger evaluation grid described in Sec. 4.5/6.6, not a result number
+and it runs the opposite direction from every other pre-trigger-vs-full-window comparison in this paper: full-window clustering recovers real fault-category structure (K-Means ARI \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansAri{}, purity \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedKmeansPurity{}), while pre-trigger-only clustering is substantially weaker across all three methods (K-Means ARI drops to \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansAri{}, purity \MetricZeroSevenbPhaseTwoMultilabelUnsupervisedPretriggerKmeansPurity{}). We read this as informative rather than contradictory: the supervised and per-category-AUC results above show real, learnable pre-trigger structure exists and survives labeled training, but recovering that same structure with no labels at all, purely from unsupervised geometry, is a substantially harder task, and post-trigger content (the interlock-trip transient itself, closely tied to each category's own deterministic threshold -- Sec.~\ref{sec:signal_ablation}) makes the categories far easier to separate geometrically without needing any labels. This qualifies, rather than undermines, the pre-trigger-only early-warning claims elsewhere in this paper (Sec.~\ref{sec:discussion}): genuine pre-trigger separability is present and learnable, but is not yet strong enough to self-organize into the right categories unsupervised.

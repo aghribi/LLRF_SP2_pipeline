@@ -1,0 +1,247 @@
+phase: 00_data_attrition_chain
+generated_at: '2026-12-03T22:58:31.771903+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/data_attrition_chain.py
+  code_branch: main
+  code_version: v7.1-66-g5571358
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710308'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  raw_files:
+    value: 14232
+    fmt: ','
+    label: Raw postmortem files scanned
+    display: 14,232
+  raw_size_gb:
+    value: 66.829424574
+    fmt: .1f
+    label: Raw postmortem corpus size (GB, sum of file sizes)
+    display: '66.8'
+  processing_errors:
+    value: 102
+    fmt: null
+    label: Classifier processing errors ('Fichier ignoré')
+    display: '102'
+  zero_byte_files:
+    value: 20
+    fmt: null
+    label: Zero-byte raw files
+    display: '20'
+  ground_truth_rows:
+    value: 14109
+    fmt: ','
+    label: Ground-truth CSV rows (LLRF_result.csv)
+    display: 14,109
+  filtre_rejected:
+    value: 11243
+    fmt: ','
+    label: Rows rejected by quality filter (Label == 'Filtré')
+    display: 11,243
+  gt_passing:
+    value: 2866
+    fmt: ','
+    label: Rows passing ground-truth quality filter
+    display: 2,866
+  feature_extraction_errors:
+    value: 1
+    fmt: null
+    label: Events dropped by feature-extraction failure
+    display: '1'
+  total_events:
+    value: 2865
+    fmt: ','
+    label: Final dataset event count
+    display: 2,865
+  normal_events:
+    value: 1478
+    fmt: ','
+    label: Normal events
+    display: 1,478
+  fault_events:
+    value: 1387
+    fmt: ','
+    label: Fault events (all 7 categories)
+    display: 1,387
+  raw_seuil_pick-up:
+    value: 509
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Seuil pick-up'
+    display: '509'
+  gt_passing_seuil_pick-up:
+    value: 94
+    fmt: null
+    label: 'Ground-truth-passing count: Seuil pick-up'
+    display: '94'
+  raw_coupure_externe_rapide:
+    value: 33
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Coupure externe rapide'
+    display: '33'
+  gt_passing_coupure_externe_rapide:
+    value: 11
+    fmt: null
+    label: 'Ground-truth-passing count: Coupure externe rapide'
+    display: '11'
+  raw_absence_autorisation_rf:
+    value: 6152
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Absence autorisation RF'
+    display: 6,152
+  gt_passing_absence_autorisation_rf:
+    value: 329
+    fmt: null
+    label: 'Ground-truth-passing count: Absence autorisation RF'
+    display: '329'
+  raw_claquage_ou_quench_cavité:
+    value: 101
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Claquage ou quench cavité'
+    display: '101'
+  gt_passing_claquage_ou_quench_cavité:
+    value: 31
+    fmt: null
+    label: 'Ground-truth-passing count: Claquage ou quench cavité'
+    display: '31'
+  raw_seuil_de_vide:
+    value: 197
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Seuil de vide'
+    display: '197'
+  gt_passing_seuil_de_vide:
+    value: 46
+    fmt: null
+    label: 'Ground-truth-passing count: Seuil de vide'
+    display: '46'
+  raw_dép_seuil_de_sécurité_rf:
+    value: 419
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Dép seuil de sécurité RF'
+    display: '419'
+  gt_passing_dép_seuil_de_sécurité_rf:
+    value: 86
+    fmt: null
+    label: 'Ground-truth-passing count: Dép seuil de sécurité RF'
+    display: '86'
+  raw_rég_signal_rf_hors_tolérance:
+    value: 3433
+    fmt: ','
+    label: 'Raw ''Defaut'' count: Rég signal RF hors tolérance'
+    display: 3,433
+  gt_passing_rég_signal_rf_hors_tolérance:
+    value: 790
+    fmt: null
+    label: 'Ground-truth-passing count: Rég signal RF hors tolérance'
+    display: '790'
+  filtre_reason_feed_forward_non:
+    value: 3229
+    fmt: ','
+    label: 'Quality-filter rejections: Feed-forward NON'
+    display: 3,229
+  filtre_reason_kpi_10_0:
+    value: 3168
+    fmt: ','
+    label: 'Quality-filter rejections: KPI < 10.0'
+    display: 3,168
+  filtre_reason_loop_off:
+    value: 2878
+    fmt: ','
+    label: 'Quality-filter rejections: Loop OFF'
+    display: 2,878
+  filtre_reason_ampt_10_0:
+    value: 1187
+    fmt: ','
+    label: 'Quality-filter rejections: AMPT > 10.0%'
+    display: 1,187
+  filtre_reason_ucav_moyenne_0_1_mv_m:
+    value: 579
+    fmt: ','
+    label: 'Quality-filter rejections: Ucav moyenne < 0.1 MV/m'
+    display: '579'
+  filtre_reason_ucav_0_1_mv_m_avant_t0:
+    value: 174
+    fmt: ','
+    label: 'Quality-filter rejections: Ucav < 0.1 MV/m avant t0'
+    display: '174'
+  filtre_reason_probl_me_de_masque:
+    value: 28
+    fmt: ','
+    label: 'Quality-filter rejections: Problème de masque'
+    display: '28'
+  gt_passing_before_ff_fix:
+    value: 2110
+    fmt: ','
+    label: Rows passing the quality filter before the feed-forward fix
+    display: 2,110
+  gt_passing_gain_ff_fix:
+    value: 756
+    fmt: ','
+    label: Rows gained by the feed-forward fix
+    display: '756'
+  gt_passing_gain_ff_fix_pct:
+    value: 0.3582938388625592
+    fmt: .1%
+    label: Relative gain from the feed-forward fix
+    display: 35.8%
+  ff_rejections_before_fix:
+    value: 8205
+    fmt: ','
+    label: Rows rejected as 'Beam NON' before the fix
+    display: 8,205
+  ff_rejections_after_fix:
+    value: 3229
+    fmt: ','
+    label: Rows rejected as 'Feed-forward NON' after the fix
+    display: 3,229
+  ff_rejections_released:
+    value: 4976
+    fmt: ','
+    label: Feed-forward rejections released by the fix
+    display: 4,976
+  years_unchanged_by_ff_fix:
+    value: 5
+    fmt: null
+    label: Acquisition years whose passing count did not change
+    display: '5'
+  gt_passing_gain_ff_fix_2019:
+    value: 73
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2019
+    display: '+73'
+  gt_passing_gain_ff_fix_2020:
+    value: 683
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2020
+    display: '+683'
+  gt_passing_gain_ff_fix_2021:
+    value: 0
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2021
+    display: '+0'
+  gt_passing_gain_ff_fix_2022:
+    value: 0
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2022
+    display: '+0'
+  gt_passing_gain_ff_fix_2023:
+    value: 0
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2023
+    display: '+0'
+  gt_passing_gain_ff_fix_2024:
+    value: 0
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2024
+    display: '+0'
+  gt_passing_gain_ff_fix_2025:
+    value: 0
+    fmt: +d
+    label: Rows gained by the feed-forward fix, acquisitions from 2025
+    display: '+0'
+meta:
+  unreconciled_count: -1
+  unreconciled_note: raw_files - processing_errors - zero_byte_files - ground_truth_rows
+    is off by -1; likely a zero-byte file also caught by the processing-error logging
+    (double-counted across both buckets), not yet root-caused further.

@@ -1,0 +1,14 @@
+# GPU environment for investigate_tabular_fm*.py (CRIANN). The first six
+# pins match the CC-IN2P3 environment, so the RF reproduces step 08.
+scikit-learn==1.6.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+xgboost==3.1.2
+pyyaml==6.0.2
+# CRIANN GPU driver is CUDA 12.7: torch built for CUDA 12.6.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+tabpfn==10.3.0
+tabicl==2.2.1
+shap==0.49.1

@@ -1,0 +1,86 @@
+phase: 06_phase1_binary_stability
+generated_at: '2026-12-03T22:58:47.403171+00:00'
+pipeline_run:
+  dataset_version: V8_AMPT
+  dataset_path: $LLRF_STORE/cooked_data_v8_ampt/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_06_phase1_binary.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710318'
+  dataset_sha256: cd1fe6fd66b57a4406cfe4ecdc6ce946c43c04f9e13fa156746f857c83ba1957
+metrics:
+  single_split_rf_roc_auc:
+    value: 1.0
+    fmt: .4f
+    label: Single-split (seed=42) RF ROC AUC
+    display: '1.0000'
+meta:
+  xgboost_stability:
+    accuracy:
+      mean: 0.9995348837209302
+      std: 0.0009302325581395543
+      min: 0.9976744186046511
+      max: 1.0
+      values:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 0.9976744186046511
+      - 1.0
+      - 1.0
+      - 1.0
+      - 0.9976744186046511
+      - 1.0
+    f1:
+      mean: 0.9995203836930455
+      std: 0.000959232613908867
+      min: 0.9976019184652278
+      max: 1.0
+      values:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 0.9976019184652278
+      - 1.0
+      - 1.0
+      - 1.0
+      - 0.9976019184652278
+      - 1.0
+stability:
+  n_repeats: 10
+  metrics:
+    accuracy:
+      mean: 1.0
+      std: 0.0
+      min: 1.0
+      max: 1.0
+      values:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+    f1:
+      mean: 1.0
+      std: 0.0
+      min: 1.0
+      max: 1.0
+      values:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0

@@ -1,0 +1,352 @@
+phase: 05_precursor_feature_groups
+generated_at: '2026-12-02T10:29:59.874250+00:00'
+pipeline_run:
+  dataset_version: V7
+  dataset_path: $LLRF_STORE/verify_20261202/cooked_data_v7/features_engineered.pkl
+  script: pipeline/00_scripts/investigate_precursor_feature_groups.py
+  code_branch: main
+  code_version: v7.1-30-g6baca7a
+  code_commit: 6baca7a5ec4b369f36a01c6fd938add562df668a
+  slurm_job: '65503287'
+  dataset_sha256: f8d71ec1ba02ad8ebff7bb07b3b3382141244cbfbb08a817d75f1b67643edef7
+metrics:
+  all_n_cols:
+    value: 418
+    fmt: null
+    label: Precursor columns in group all
+    display: '418'
+  all_auc_mean:
+    value: 0.9998381193693694
+    fmt: .4f
+    label: RF test ROC AUC, group all, mean of 10 splits
+    display: '0.9998'
+  all_auc_std:
+    value: 0.00014794281117630476
+    fmt: .4f
+    label: RF test ROC AUC, group all, std over 10 splits
+    display: '0.0001'
+  segment_mean_n_cols:
+    value: 117
+    fmt: null
+    label: Precursor columns in group segment_mean
+    display: '117'
+  segment_mean_auc_mean:
+    value: 0.98089213011088
+    fmt: .4f
+    label: RF test ROC AUC, group segment_mean, mean of 10 splits
+    display: '0.9809'
+  segment_mean_auc_std:
+    value: 0.003143947932430327
+    fmt: .4f
+    label: RF test ROC AUC, group segment_mean, std over 10 splits
+    display: '0.0031'
+  segment_std_n_cols:
+    value: 78
+    fmt: null
+    label: Precursor columns in group segment_std
+    display: '78'
+  segment_std_auc_mean:
+    value: 0.99989415497228
+    fmt: .4f
+    label: RF test ROC AUC, group segment_std, mean of 10 splits
+    display: '0.9999'
+  segment_std_auc_std:
+    value: 9.109038538470905e-05
+    fmt: .4f
+    label: RF test ROC AUC, group segment_std, std over 10 splits
+    display: '0.0001'
+  segment_slope_n_cols:
+    value: 80
+    fmt: null
+    label: Precursor columns in group segment_slope
+    display: '80'
+  segment_slope_auc_mean:
+    value: 0.9882926195426196
+    fmt: .4f
+    label: RF test ROC AUC, group segment_slope, mean of 10 splits
+    display: '0.9883'
+  segment_slope_auc_std:
+    value: 0.0024101849374292533
+    fmt: .4f
+    label: RF test ROC AUC, group segment_slope, std over 10 splits
+    display: '0.0024'
+  window_trend_n_cols:
+    value: 143
+    fmt: null
+    label: Precursor columns in group window_trend
+    display: '143'
+  window_trend_auc_mean:
+    value: 0.9989334286209287
+    fmt: .4f
+    label: RF test ROC AUC, group window_trend, mean of 10 splits
+    display: '0.9989'
+  window_trend_auc_std:
+    value: 0.0002778741018452394
+    fmt: .4f
+    label: RF test ROC AUC, group window_trend, std over 10 splits
+    display: '0.0003'
+  scale_free_n_cols:
+    value: 38
+    fmt: null
+    label: Precursor columns in group scale_free
+    display: '38'
+  scale_free_auc_mean:
+    value: 0.7913293702356203
+    fmt: .4f
+    label: RF test ROC AUC, group scale_free, mean of 10 splits
+    display: '0.7913'
+  scale_free_auc_std:
+    value: 0.01826513730962653
+    fmt: .4f
+    label: RF test ROC AUC, group scale_free, std over 10 splits
+    display: '0.0183'
+  segment_std_ratio_median:
+    value: 1.007618108157685
+    fmt: .2f
+    label: Median over signals of fault/normal median segment std
+    display: '1.01'
+  segment_mean_gap_median:
+    value: 5.192181457796101e-06
+    fmt: .2f
+    label: Median over signals of |fault - normal| median segment mean (z-scored units)
+    display: '0.00'
+meta:
+  groups:
+    all:
+      auc_values:
+      - 0.9999783437283436
+      - 0.9998484060984061
+      - 0.9996859840609841
+      - 1.0
+      - 0.9995181479556479
+      - 0.9998754764379765
+      - 0.9998484060984062
+      - 0.9999891718641719
+      - 0.999924203049203
+      - 0.9997130544005544
+    segment_mean:
+      auc_values:
+      - 0.9791341822591823
+      - 0.9805797383922383
+      - 0.9838227650727651
+      - 0.976800718988219
+      - 0.9793399168399168
+      - 0.984288374913375
+      - 0.9788580647955648
+      - 0.9864215176715176
+      - 0.9767195079695079
+      - 0.9829565142065142
+    segment_std:
+      auc_values:
+      - 0.9999945859320858
+      - 0.9998944256756757
+      - 0.9998321638946639
+      - 1.0
+      - 0.9997103473665974
+      - 0.9998456990644491
+      - 0.9999350311850312
+      - 1.0
+      - 0.999924203049203
+      - 0.9998050935550936
+    segment_slope:
+      auc_values:
+      - 0.9922199844074844
+      - 0.9899839743589745
+      - 0.9861670564795565
+      - 0.9909964050589051
+      - 0.9844886954261954
+      - 0.988522176022176
+      - 0.9892097626472627
+      - 0.9892855595980595
+      - 0.9852033523908523
+      - 0.9868492290367291
+    window_trend:
+      auc_values:
+      - 0.9994694213444214
+      - 0.9984136781011782
+      - 0.9989983974358975
+      - 0.9987276940401941
+      - 0.9991878898128899
+      - 0.9990633662508663
+      - 0.9986735533610532
+      - 0.9990308818433818
+      - 0.9988359753984755
+      - 0.9989334286209286
+    scale_free:
+      auc_values:
+      - 0.8047822461884963
+      - 0.8220991424116425
+      - 0.7858411295911296
+      - 0.804284151940402
+      - 0.7621410472972974
+      - 0.7823057432432432
+      - 0.8139130717255718
+      - 0.7698831644144145
+      - 0.7836321898821899
+      - 0.7844118156618156
+  segment_mean_offsets:
+    A Uamp binary:
+      fault_median: 1.6689780411652777e-05
+      normal_median: 1.8322569216046563e-05
+    A Ucr:
+      fault_median: 0.00028821095602071193
+      normal_median: 7.065962698961936e-05
+    A Ucr binary:
+      fault_median: 5.213733095063922e-05
+      normal_median: 1.9005871618126265e-05
+    DPCI:
+      fault_median: 8.227807906047205e-06
+      normal_median: -4.280683306313368e-05
+    I Fref binary:
+      fault_median: -3.298679665642212e-06
+      normal_median: -5.558461510072646e-07
+    I Ucav binary:
+      fault_median: 3.517147441870231e-06
+      normal_median: 6.253519975154338e-07
+    I Uci binary:
+      fault_median: 8.293010122428486e-06
+      normal_median: 8.868841538281253e-06
+    I modulateur binary:
+      fault_median: 5.710642527670605e-17
+      normal_median: 5.271539835368722e-06
+    IQ:
+      fault_median: 3.5926502293842426e-05
+      normal_median: -6.585523758550343e-07
+    MODP:
+      fault_median: 2.4575836842458815e-06
+      normal_median: -4.783333841079303e-07
+    PhaseCav:
+      fault_median: 1.151305251000132e-06
+      normal_median: -5.281071676319833e-07
+    PhaseUci:
+      fault_median: -5.631683133883406e-06
+      normal_median: 3.0180490521617732e-05
+    Q Fref binary:
+      fault_median: 3.7333103023851203e-06
+      normal_median: 1.072033464146482e-06
+    Q Ucav binary:
+      fault_median: -7.490845732624081e-07
+      normal_median: 9.540663076242575e-07
+    Q Uci binary:
+      fault_median: -7.722479245504492e-07
+      normal_median: 1.430521711159405e-06
+    Q modulateur binary:
+      fault_median: -5.847735272620506e-06
+      normal_median: 9.981270581501539e-06
+    Ucav:
+      fault_median: -4.801702514131661e-06
+      normal_median: 3.1112056614892537e-07
+    Uci:
+      fault_median: -5.555390182264754e-05
+      normal_median: 2.039990402884093e-06
+    commandes binary:
+      fault_median: 6.088649681972164e-16
+      normal_median: 6.423980493749553e-16
+    courant pickup:
+      fault_median: -1.2715724568443235e-05
+      normal_median: 8.307770865432703e-06
+    courant pickup binary:
+      fault_median: -4.589602156921425e-05
+      normal_median: 1.2902795611942586e-05
+    frequence DSTF binary:
+      fault_median: 0.0
+      normal_median: 0.0
+    vide:
+      fault_median: 4.511972000373491e-05
+      normal_median: -4.722891793978723e-05
+    vide binary:
+      fault_median: 9.069640975622643e-06
+      normal_median: -8.188320514862196e-06
+  segment_std_scales:
+    A Uamp:
+      fault_median: 0.2874921488296785
+      normal_median: 0.6712626483552647
+      ratio: 0.4282856338485315
+    A Uamp binary:
+      fault_median: 0.22533611099240142
+      normal_median: 0.23906738557047627
+      ratio: 0.9425631624936689
+    A Ucr:
+      fault_median: 0.8676348167457961
+      normal_median: 0.8622814973220608
+      ratio: 1.0062083199516176
+    A Ucr binary:
+      fault_median: 0.09775844113275602
+      normal_median: 0.10900499740286913
+      ratio: 0.896825315003245
+    DPCI:
+      fault_median: 0.11170582460201314
+      normal_median: 0.9927927065756832
+      ratio: 0.1125167659493654
+    I Ucav binary:
+      fault_median: 0.07309623084860434
+      normal_median: 0.041785246342232574
+      ratio: 1.74933109763016
+    I Uci binary:
+      fault_median: 1.2218582254533352
+      normal_median: 0.9331744296657338
+      ratio: 1.30935673611525
+    I modulateur binary:
+      fault_median: 1.2514547034670966
+      normal_median: 0.8769428136092714
+      ratio: 1.4270653502666046
+    IQ:
+      fault_median: 0.8659114420407821
+      normal_median: 0.6396977088187795
+      ratio: 1.3536259863111169
+    MODP:
+      fault_median: 1.1520371954780888
+      normal_median: 0.8765343472047049
+      ratio: 1.3143092443005469
+    PhaseCav:
+      fault_median: 0.004266015149379307
+      normal_median: 0.03328711563536518
+      ratio: 0.12815814972105816
+    PhaseUci:
+      fault_median: 0.08613727728875648
+      normal_median: 0.8354261205041871
+      ratio: 0.10310579855555853
+    Q Ucav binary:
+      fault_median: 0.13161411411123963
+      normal_median: 0.05930873204037174
+      ratio: 2.219135523275886
+    Q Uci binary:
+      fault_median: 1.26822110556284
+      normal_median: 0.868510565883003
+      ratio: 1.460225304540143
+    Q modulateur binary:
+      fault_median: 1.3586805592875129
+      normal_median: 0.9225325612803947
+      ratio: 1.4727724703849832
+    Ucav:
+      fault_median: 0.02662706675056168
+      normal_median: 0.013247549323590055
+      ratio: 2.0099616993421248
+    Uci:
+      fault_median: 1.1388116716133165
+      normal_median: 0.82380068893195
+      ratio: 1.382387374657061
+    commandes binary:
+      fault_median: 7.280977944176785e-14
+      normal_median: 7.281447052758727e-14
+      ratio: 0.9999355748138327
+    courant pickup:
+      fault_median: 0.06166978101905006
+      normal_median: 0.061289876591267375
+      ratio: 1.0061984857681507
+    courant pickup binary:
+      fault_median: 0.4052421345755097
+      normal_median: 0.4016163834874004
+      ratio: 1.0090278963637525
+    frequence DSTF binary:
+      fault_median: 0.0
+      normal_median: 0.0
+      ratio: .nan
+    vide:
+      fault_median: 0.37791440743098254
+      normal_median: 0.3833322782748244
+      ratio: 0.9858663849853061
+    vide binary:
+      fault_median: 0.04413021120783586
+      normal_median: 0.04494574010931966
+      ratio: 0.9818552570388156

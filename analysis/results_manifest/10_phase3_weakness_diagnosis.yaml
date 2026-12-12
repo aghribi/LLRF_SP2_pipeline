@@ -1,0 +1,411 @@
+phase: 10_phase3_weakness_diagnosis
+generated_at: '2026-12-03T22:59:44.334308+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/phase3_weakness_diagnosis.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710322'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  root_cause_n_test:
+    value: 417
+    fmt: null
+    label: Root-cause test events (single split)
+    display: '417'
+  root_cause_top_pair_count:
+    value: 8
+    fmt: null
+    label: 'Most frequent confusion: RF regulation out of tolerance predicted as RF
+      authorization absent'
+    display: '8'
+  root_cause_pickup_threshold_n_test:
+    value: 21
+    fmt: null
+    label: 'Pickup threshold: test events'
+    display: '21'
+  root_cause_pickup_threshold_into_majority:
+    value: 0
+    fmt: null
+    label: 'Pickup threshold: test events predicted as RF regulation out of tolerance'
+    display: '0'
+  root_cause_fast_external_cutoff_n_test:
+    value: 2
+    fmt: null
+    label: 'Fast external cutoff: test events'
+    display: '2'
+  root_cause_fast_external_cutoff_into_majority:
+    value: 1
+    fmt: null
+    label: 'Fast external cutoff: test events predicted as RF regulation out of tolerance'
+    display: '1'
+  root_cause_rf_authorization_absent_n_test:
+    value: 99
+    fmt: null
+    label: 'RF authorization absent: test events'
+    display: '99'
+  root_cause_rf_authorization_absent_into_majority:
+    value: 5
+    fmt: null
+    label: 'RF authorization absent: test events predicted as RF regulation out of
+      tolerance'
+    display: '5'
+  root_cause_vacuum_threshold_n_test:
+    value: 14
+    fmt: null
+    label: 'Vacuum threshold: test events'
+    display: '14'
+  root_cause_vacuum_threshold_into_majority:
+    value: 0
+    fmt: null
+    label: 'Vacuum threshold: test events predicted as RF regulation out of tolerance'
+    display: '0'
+  root_cause_cavity_quench_breakdown_n_test:
+    value: 6
+    fmt: null
+    label: 'Cavity quench/breakdown: test events'
+    display: '6'
+  root_cause_cavity_quench_breakdown_into_majority:
+    value: 0
+    fmt: null
+    label: 'Cavity quench/breakdown: test events predicted as RF regulation out of
+      tolerance'
+    display: '0'
+  root_cause_rf_safety_threshold_exceeded_n_test:
+    value: 25
+    fmt: null
+    label: 'RF safety threshold exceeded: test events'
+    display: '25'
+  root_cause_rf_safety_threshold_exceeded_into_majority:
+    value: 4
+    fmt: null
+    label: 'RF safety threshold exceeded: test events predicted as RF regulation out
+      of tolerance'
+    display: '4'
+  physics_subtype_n_subtypes:
+    value: 9
+    fmt: null
+    label: Rule-based physics subtypes
+    display: '9'
+  physics_subtype_macro_f1:
+    value: 0.7960866292474992
+    fmt: .3f
+    label: Physics-subtype classifier macro-F1 (single split)
+    display: '0.796'
+  imbalance_pearson_r:
+    value: 0.3236294608539601
+    fmt: .3f
+    label: 'Pearson r: category size vs mean F1'
+    display: '0.324'
+  imbalance_pearson_r_log:
+    value: 0.6588253713707958
+    fmt: .3f
+    label: 'Pearson r: log10(category size) vs mean F1'
+    display: '0.659'
+  feature_to_train_row_ratio:
+    value: 0.39600997506234414
+    fmt: .3f
+    label: Feature-to-train-row ratio (p/n)
+    display: '0.396'
+  binary_learning_curve_final_gap:
+    value: 0.0
+    fmt: .3f
+    label: 'Step 06 binary: final train-CV F1 gap'
+    display: '0.000'
+  root_cause_learning_curve_final_gap:
+    value: 0.3076293593834748
+    fmt: .3f
+    label: 'Step 08 root-cause: final train-CV F1 gap'
+    display: '0.308'
+  root_cause_learning_curve_cv_slope:
+    value: 0.4664487732320066
+    fmt: .3f
+    label: 'Step 08 root-cause: CV F1 gain from 10% to 100% of data'
+    display: '0.466'
+meta:
+  imbalance_per_category:
+    Seuil pick-up:
+      n_events: 94
+      mean_f1: 0.9773666607060006
+    Coupure externe rapide:
+      n_events: 11
+      mean_f1: 0.0
+    Absence autorisation RF:
+      n_events: 329
+      mean_f1: 0.8924785579408857
+    Seuil de vide:
+      n_events: 46
+      mean_f1: 0.970604881379075
+    Claquage ou quench cavité:
+      n_events: 31
+      mean_f1: 0.8059051552163009
+    Dép seuil de sécurité RF:
+      n_events: 86
+      mean_f1: 0.8785283685745966
+    Rég signal RF hors tolérance:
+      n_events: 790
+      mean_f1: 0.9414694348131306
+  confusion:
+    root_cause:
+      confusion_matrix:
+      - - 21
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+        - 1
+      - - 0
+        - 0
+        - 94
+        - 0
+        - 0
+        - 0
+        - 5
+      - - 3
+        - 0
+        - 0
+        - 11
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 0
+        - 0
+        - 6
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 21
+        - 4
+      - - 0
+        - 0
+        - 8
+        - 0
+        - 0
+        - 1
+        - 241
+      label_names:
+      - Seuil pick-up
+      - Coupure externe rapide
+      - Absence autorisation RF
+      - Seuil de vide
+      - Claquage ou quench cavité
+      - Dép seuil de sécurité RF
+      - Rég signal RF hors tolérance
+      top_confused_pairs:
+      - 'true': Rég signal RF hors tolérance
+        pred: Absence autorisation RF
+        count: 8
+      - 'true': Absence autorisation RF
+        pred: Rég signal RF hors tolérance
+        count: 5
+      - 'true': Dép seuil de sécurité RF
+        pred: Rég signal RF hors tolérance
+        count: 4
+      - 'true': Seuil de vide
+        pred: Seuil pick-up
+        count: 3
+      - 'true': Coupure externe rapide
+        pred: Absence autorisation RF
+        count: 1
+      - 'true': Coupure externe rapide
+        pred: Rég signal RF hors tolérance
+        count: 1
+      - 'true': Rég signal RF hors tolérance
+        pred: Dép seuil de sécurité RF
+        count: 1
+    physics_subtype:
+      n_events: 790
+      n_subtypes: 9
+      subtype_names:
+      - Anomalie de la présence faisceau
+      - Autre
+      - Erreur de contrôle d'accord
+      - Fausse alerte
+      - Gain chaîne de puissance
+      - Oscillation Ucav
+      - Perte faisceau
+      - Quench
+      - Quench adjacent
+      macro_f1: 0.7960866292474992
+      confusion_matrix:
+      - - 12
+        - 0
+        - 0
+        - 1
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 9
+        - 0
+        - 4
+        - 3
+        - 1
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      - - 1
+        - 0
+        - 0
+        - 67
+        - 1
+        - 1
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 4
+        - 0
+        - 2
+        - 50
+        - 0
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 0
+        - 1
+        - 0
+        - 49
+        - 0
+        - 0
+        - 0
+      - - 2
+        - 0
+        - 0
+        - 3
+        - 0
+        - 0
+        - 10
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 11
+        - 0
+      - - 0
+        - 0
+        - 1
+        - 1
+        - 0
+        - 0
+        - 0
+        - 0
+        - 1
+  learning_curves:
+    binary:
+      train_sizes:
+      - 229
+      - 523
+      - 818
+      - 1113
+      - 1407
+      - 1702
+      - 1997
+      - 2292
+      train_f1_mean:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      cv_f1_mean:
+      - 0.99860158633313
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      cv_f1_std:
+      - 0.0027968273337401154
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      final_train_cv_gap: 0.0
+      cv_f1_slope_over_range: 0.001398413666869991
+    root_cause:
+      train_sizes:
+      - 110
+      - 253
+      - 396
+      - 538
+      - 681
+      - 823
+      - 966
+      - 1109
+      train_f1_mean:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      cv_f1_mean:
+      - 0.2259218673845186
+      - 0.319086808988186
+      - 0.4604571990029127
+      - 0.5203922834793702
+      - 0.6143708779632613
+      - 0.6457697825947925
+      - 0.692301171242098
+      - 0.6923706406165252
+      cv_f1_std:
+      - 0.062035098418187565
+      - 0.046601345560916475
+      - 0.10911136782865215
+      - 0.14963407540605828
+      - 0.03432024285442238
+      - 0.057983419191884406
+      - 0.08754665558783234
+      - 0.08657829462042348
+      final_train_cv_gap: 0.3076293593834748
+      cv_f1_slope_over_range: 0.4664487732320066
+  dimensionality:
+    n_features: 794
+    n_events: 2865
+    n_train_approx: 2005
+    feature_to_train_row_ratio: 0.39600997506234414

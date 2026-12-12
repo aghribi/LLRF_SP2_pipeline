@@ -1,0 +1,5892 @@
+{
+ "Absence autorisation RF | ALL": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 264,
+  "n_normal": 571,
+  "auc": 0.6371331528949743,
+  "confusion_matrix": [
+   [
+    425,
+    146
+   ],
+   [
+    147,
+    117
+   ]
+  ],
+  "attn_fault": [
+   0.03334202766806508,
+   0.03267197826679683,
+   0.03537552462269863,
+   0.0406803369317486,
+   0.047867645608317674,
+   0.05520756347246016,
+   0.0609705043801417,
+   0.06723684860590959,
+   0.07111997869938161,
+   0.07410985553129153,
+   0.07540671713650227,
+   0.07763468749313192,
+   0.07875610066747124,
+   0.0821668770813355,
+   0.08210825227257429,
+   0.0853450987064703
+  ],
+  "attn_normal": [
+   0.023127762856852467,
+   0.025283228110150154,
+   0.02890667601711983,
+   0.03400726638727816,
+   0.04086293489386812,
+   0.04954051549486072,
+   0.057669741220628734,
+   0.06461466950953215,
+   0.07109977083766732,
+   0.07553791926093986,
+   0.07971989778367942,
+   0.08370248955101975,
+   0.08698855193687403,
+   0.0903841559098293,
+   0.09257368031634758,
+   0.09598073860444455
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.10040465955527245
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.09667250437828356
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.05582709759592408
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.04923711723186308
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.04454837340126283
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.04364087459534027
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.04120097648994303
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.027642891259353486
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.02582125988430717
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.025286578570291263
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.018394098604256115
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.01423207557183026
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.00978148384015276
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.009309823276548168
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.00901130393249483
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.008094517858090455
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.007441755559093544
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.007400626227246132
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.007307753542429518
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0067743989810538086
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0061415379716605045
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.005739531921668317
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.00470333810964263
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0035092607334287207
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.003103274425516056
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0026375842487924572
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0022183304144773874
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0008756567425568518
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.000234835217321816
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA",
+  "status": "ok",
+  "n_fault": 151,
+  "n_normal": 341,
+  "auc": 0.6548328834165194,
+  "confusion_matrix": [
+   [
+    278,
+    63
+   ],
+   [
+    88,
+    63
+   ]
+  ],
+  "attn_fault": [
+   0.03138285800074505,
+   0.032077280008881694,
+   0.03583653423540442,
+   0.04074867544634058,
+   0.04709404293102342,
+   0.05495001633485027,
+   0.06117230214622636,
+   0.06487994669437014,
+   0.07159780725738071,
+   0.07526194997477216,
+   0.07607714259466589,
+   0.0799189784520904,
+   0.08106477452528398,
+   0.08283515056188138,
+   0.08226426750026791,
+   0.08283827838716128
+  ],
+  "attn_normal": [
+   0.02484035629320267,
+   0.02674059642757401,
+   0.030340226896959317,
+   0.03639933811309488,
+   0.043100606535405706,
+   0.05114956225249425,
+   0.05973436347211648,
+   0.06597482783943852,
+   0.07108647270876467,
+   0.07195507389250214,
+   0.07612867758246111,
+   0.08002601745278955,
+   0.0853550730606328,
+   0.08847613887222282,
+   0.09301669162607962,
+   0.09567597839446011
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.14567205919481063
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.11711561243712498
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.09683634033131994
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.041552892738536795
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.03839505933075682
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.026707579965430828
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.019797634538074593
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.015404633819502411
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.01472878755510676
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.014270455030976126
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.014150045639043651
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.014150045639043651
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.013909226855178591
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.013629566331980425
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.009935716921403714
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.009675477267872101
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.009170534656542051
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.00704200734108873
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.007026470645355443
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.006370045250626344
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0058340292478296085
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.005119341244100961
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0044007690664387145
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.004121108543240548
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0024819871433842122
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0022489367073856847
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0015225961818570166
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.00036122817579764543
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.00017478782699886786
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 113,
+  "n_normal": 230,
+  "auc": 0.6350904193920739,
+  "confusion_matrix": [
+   [
+    138,
+    92
+   ],
+   [
+    43,
+    70
+   ]
+  ],
+  "attn_fault": [
+   0.029892841485881172,
+   0.03486572520032657,
+   0.040319877388203036,
+   0.047533116608330636,
+   0.055544599742356655,
+   0.06278638894447183,
+   0.06722281652346121,
+   0.07061087877481384,
+   0.07045658651442654,
+   0.0713892009735635,
+   0.07302940020387151,
+   0.07757606993602441,
+   0.07495586511439982,
+   0.07549662228706663,
+   0.07423404712988212,
+   0.07408596258775323
+  ],
+  "attn_normal": [
+   0.02381680934973385,
+   0.028973175961848185,
+   0.033467001848570675,
+   0.03617765441455919,
+   0.044159934070447215,
+   0.05432581402685331,
+   0.061529534423480865,
+   0.06868765779325496,
+   0.0741049560677746,
+   0.07796260960724043,
+   0.08113647036902283,
+   0.08337111944413704,
+   0.08397624921863493,
+   0.08161225098630656,
+   0.08247413563177637,
+   0.0842246264219284
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.11340130819545968
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.09178145440554064
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.054013081954597864
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0530242400923433
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.047472104655637004
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.04473258945748382
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.044209311273566754
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.04325509811465955
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.02682570219315128
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.026186994998076307
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.023770681031165863
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.012743362831858507
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.011766063870719656
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.009380530973451484
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.008464794151596733
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.006825702193151151
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.006071565986918159
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0045325125048094606
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0031319738360908733
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0030088495575221197
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0014928818776454023
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0011004232397077152
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0002154674874953466
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA01": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA01",
+  "status": "ok",
+  "n_fault": 17,
+  "n_normal": 48,
+  "auc": 0.6507352941176471,
+  "confusion_matrix": [
+   [
+    26,
+    22
+   ],
+   [
+    5,
+    12
+   ]
+  ],
+  "attn_fault": [
+   0.0491169257199063,
+   0.049545688828562987,
+   0.050854866776396244,
+   0.052970225648844946,
+   0.05625415702953058,
+   0.05945952236652374,
+   0.061869461089372635,
+   0.06344176565899569,
+   0.06475037161041708,
+   0.06754183484350934,
+   0.06954026419450254,
+   0.07125532210749738,
+   0.07234303434105481,
+   0.07234663603936925,
+   0.0711979210815009,
+   0.06751199614475756
+  ],
+  "attn_normal": [
+   0.042718876618891954,
+   0.0438989230315201,
+   0.046501307418414704,
+   0.04905085444139937,
+   0.05224343893739084,
+   0.056320168737632535,
+   0.06055236763010422,
+   0.06481459861000378,
+   0.06818177721773584,
+   0.07045162368255357,
+   0.07174462840581934,
+   0.07229995122179389,
+   0.07355565601028502,
+   0.07482171058654785,
+   0.07509385313217838,
+   0.07775025744922459
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.2950980392156862
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.17549019607843142
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.16127450980392166
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.08921568627450971
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.07990196078431377
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.07034313725490182
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.05147058823529416
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.02720588235294119
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.02671568627450971
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.023774509803921484
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.023284313725490224
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.02132352941176474
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.020588235294117685
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.019117647058823684
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.015686274509804088
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.012009803921568585
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.009803921568627527
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.00955882352941173
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.008823529411764786
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0063725490196078205
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.004166666666666652
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0004901960784313708
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": -1.1102230246251565e-16
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": -0.0004901960784313708
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA06": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA06",
+  "status": "ok",
+  "n_fault": 16,
+  "n_normal": 31,
+  "auc": 0.8326612903225806,
+  "confusion_matrix": [
+   [
+    15,
+    16
+   ],
+   [
+    2,
+    14
+   ]
+  ],
+  "attn_fault": [
+   0.04052126780152321,
+   0.045271395007148385,
+   0.05100565520115197,
+   0.05652748001739383,
+   0.058793322183191776,
+   0.06440082797780633,
+   0.06376869743689895,
+   0.06715628877282143,
+   0.06724705384112895,
+   0.06988359172828496,
+   0.06818779604509473,
+   0.06978607457131147,
+   0.06882749707438052,
+   0.06915979227051139,
+   0.06870779395103455,
+   0.07075546262785792
+  ],
+  "attn_normal": [
+   0.05029616787308647,
+   0.0531237288828819,
+   0.05616715995054091,
+   0.05852088224022619,
+   0.060869148181330775,
+   0.06259548652075952,
+   0.0628351077677742,
+   0.06382710210257961,
+   0.06441267027008918,
+   0.0651639511267985,
+   0.06621016826360457,
+   0.06619651447380742,
+   0.066171366961733,
+   0.06828809541559988,
+   0.06728171617273361,
+   0.06804072376220457
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.12862903225806455
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.10403225806451621
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.06370967741935485
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.059677419354838834
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.05241935483870963
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.039516129032257985
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.03387096774193554
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.020967741935483786
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.020967741935483786
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.015322580645161232
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.014516129032257963
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.001612903225806428
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0008064516129031585
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0008064516129031585
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0008064516129031585
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.00040322580645157924
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMA11": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMA11",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 20,
+  "auc": 0.8916666666666666,
+  "confusion_matrix": [
+   [
+    9,
+    11
+   ],
+   [
+    1,
+    17
+   ]
+  ],
+  "attn_fault": [
+   0.05214108982019954,
+   0.05542499551342593,
+   0.057369162483761706,
+   0.05908301415749722,
+   0.058762418727080025,
+   0.05943563590861029,
+   0.06270128954201937,
+   0.06389912569688426,
+   0.06472620616356532,
+   0.06526961819165283,
+   0.06711110845208168,
+   0.06626708453728093,
+   0.0664481609645817,
+   0.06721669207844469,
+   0.06629788792795605,
+   0.06784649172590838
+  ],
+  "attn_normal": [
+   0.06453713811933995,
+   0.062478124536573885,
+   0.06238781660795212,
+   0.06262118369340897,
+   0.06181238368153572,
+   0.062280151434242724,
+   0.06293941717594861,
+   0.06253508552908897,
+   0.06179151590913534,
+   0.0618356604129076,
+   0.06084883101284504,
+   0.059811857715249064,
+   0.060347635112702844,
+   0.06395702920854092,
+   0.06442057639360428,
+   0.06539559569209814
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.05222222222222239
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.04888888888888887
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.03166666666666684
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.03166666666666662
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.02722222222222226
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.015000000000000013
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.010000000000000009
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.007777777777777772
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.006111111111110956
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0038888888888888307
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0033333333333332993
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0033333333333332993
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0033333333333332993
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.002777777777777879
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0016666666666665941
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0011111111111110628
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0011111111111110628
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0011111111111110628
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0011111111111110628
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0011111111111110628
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0005555555555556424
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0005555555555556424
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB01": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 33,
+  "n_normal": 42,
+  "auc": 0.5483405483405484,
+  "confusion_matrix": [
+   [
+    20,
+    22
+   ],
+   [
+    14,
+    19
+   ]
+  ],
+  "attn_fault": [
+   0.02595358214933764,
+   0.02744934202708078,
+   0.03280916270997488,
+   0.04066660695455291,
+   0.04905866729942235,
+   0.05912460431908116,
+   0.06945083803977027,
+   0.07405770530529095,
+   0.07258187516620665,
+   0.072232922256896,
+   0.07398434728384018,
+   0.08249510677926468,
+   0.0785536477060029,
+   0.07959167828614061,
+   0.08099941344875278,
+   0.08099049047538728
+  ],
+  "attn_normal": [
+   0.02879445223758618,
+   0.03155562977883078,
+   0.03331082669042405,
+   0.0365797509661033,
+   0.042029867259164654,
+   0.04786839553465446,
+   0.05418082016209761,
+   0.0630965998751067,
+   0.0698587599964369,
+   0.07624101434789952,
+   0.08135508533035006,
+   0.08386886891509805,
+   0.0865068720387561,
+   0.08708796082507997,
+   0.0879806097419489,
+   0.08968450359645344
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.08787878787878789
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.038672438672438636
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.03203463203463208
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.02857142857142847
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.02366522366522361
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.019336219336219207
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.015584415584415479
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.01255411255411254
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.011544011544011523
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.010678210678210731
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.008225108225108357
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.007792207792207684
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.007070707070707005
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.006204906204906102
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.005772005772005762
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.005627705627705537
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0051948051948051965
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0031746031746031633
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0017316017316018062
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0017316017316015841
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0011544011544012411
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0008658008658007921
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.00043290043290045155
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB02": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 24,
+  "n_normal": 43,
+  "auc": 0.8081395348837209,
+  "confusion_matrix": [
+   [
+    38,
+    5
+   ],
+   [
+    6,
+    18
+   ]
+  ],
+  "attn_fault": [
+   0.02515727902452151,
+   0.031996201180542506,
+   0.04267411337544521,
+   0.05211188419101139,
+   0.059619644501556955,
+   0.06461582418220739,
+   0.06811236613430083,
+   0.06927379577731092,
+   0.07114306697621942,
+   0.07230312377214432,
+   0.07287289869661133,
+   0.07468020201971133,
+   0.07329944614320993,
+   0.0741640254855156,
+   0.07361609333505233,
+   0.0743600366016229
+  ],
+  "attn_normal": [
+   0.0379517899696217,
+   0.03927353358026161,
+   0.0427522667098877,
+   0.046758396507695664,
+   0.051646677040776544,
+   0.05785068869590759,
+   0.06329670019967612,
+   0.06852483532803003,
+   0.07099596367672432,
+   0.07245594176442124,
+   0.07323532768113669,
+   0.07435384721950043,
+   0.0749385739828265,
+   0.07414450964262319,
+   0.07427904468982718,
+   0.0775419192951779
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.03837209302325584
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.027131782945736482
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.02674418604651163
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.025387596899224762
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.02422480620155043
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0230620155038761
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.01317829457364339
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.011627906976743985
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.00891472868217047
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.008139534883720878
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.007945736434108452
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.004844961240310086
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0009689922480620172
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0007751937984495916
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0003875968992247403
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB03": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB03",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 22,
+  "auc": 0.8636363636363636,
+  "confusion_matrix": [
+   [
+    14,
+    8
+   ],
+   [
+    4,
+    14
+   ]
+  ],
+  "attn_fault": [
+   0.050338069908320904,
+   0.052592723423408136,
+   0.05580431999017795,
+   0.05885014496743679,
+   0.06029973034229544,
+   0.06299136868781513,
+   0.06150111307700475,
+   0.06345074706607395,
+   0.06420059895349874,
+   0.06604050368898445,
+   0.06614682181841797,
+   0.06641890481114388,
+   0.0673110710663928,
+   0.0675101557539569,
+   0.06768719769186443,
+   0.06885652864972751
+  ],
+  "attn_normal": [
+   0.039563672955740585,
+   0.041115425611761486,
+   0.04339692953296683,
+   0.04820182919502258,
+   0.0508015343750065,
+   0.05406328239901499,
+   0.057597171515226364,
+   0.0623920319432562,
+   0.06476726484569637,
+   0.06906158985062079,
+   0.07304400679740039,
+   0.07637665369971232,
+   0.078758489001881,
+   0.07754059762439945,
+   0.08094949834048748,
+   0.08237002011049878
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.24494949494949492
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.09393939393939399
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.06868686868686869
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.05202020202020208
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.04747474747474756
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.01969696969696977
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.01060606060606073
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.010101010101010055
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.009090909090909038
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.007575757575757569
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.003030303030303161
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0010101010101010166
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0005050505050505638
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0005050505050505638
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Absence autorisation RF | CMB04": {
+  "fault_type": "Absence autorisation RF",
+  "scope": "CMB04",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 25,
+  "auc": 0.6111111111111112,
+  "confusion_matrix": [
+   [
+    12,
+    13
+   ],
+   [
+    6,
+    12
+   ]
+  ],
+  "attn_fault": [
+   0.04695180327528053,
+   0.04888014060755571,
+   0.050325427618291646,
+   0.05049634548938937,
+   0.05298238226936923,
+   0.055623041879799634,
+   0.05816232661406199,
+   0.06147703238659435,
+   0.06686336091823047,
+   0.06864648912515905,
+   0.0710543743852112,
+   0.07181955315172672,
+   0.07243607565760612,
+   0.07358270138502121,
+   0.07530777197745112,
+   0.07539116922352049
+  ],
+  "attn_normal": [
+   0.04277054689824581,
+   0.04870796382427216,
+   0.0534550105035305,
+   0.04974271833896637,
+   0.05328382641077042,
+   0.05768187940120697,
+   0.061087853610515594,
+   0.06381743237376213,
+   0.06581466972827911,
+   0.0679274320602417,
+   0.06972793892025947,
+   0.07007240563631058,
+   0.07233814805746079,
+   0.07261532306671142,
+   0.07414929538965226,
+   0.07680756241083145
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.11511111111111116
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.08000000000000007
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0742222222222223
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.014222222222222136
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.013333333333333308
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.01244444444444448
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.010666666666666713
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.009333333333333416
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.008000000000000007
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.007555555555555538
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.003555555555555534
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.003555555555555534
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0004444444444444695
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Claquage ou quench cavité | ALL": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 26,
+  "n_normal": 571,
+  "auc": 0.47985989492119085,
+  "confusion_matrix": [
+   [
+    377,
+    194
+   ],
+   [
+    17,
+    9
+   ]
+  ],
+  "attn_fault": [
+   0.025801993190095976,
+   0.028234044806315348,
+   0.03329283267689439,
+   0.04059247776436118,
+   0.04925928490522962,
+   0.05538784927473618,
+   0.06122711981431796,
+   0.06832552801531094,
+   0.07184552544584641,
+   0.07430659879285556,
+   0.07776322903541419,
+   0.08008615414683636,
+   0.08211551778591596,
+   0.08175194750611599,
+   0.08361559561811961,
+   0.08639430727523106
+  ],
+  "attn_normal": [
+   0.029739739342336584,
+   0.033072999086485436,
+   0.03713479226099526,
+   0.04131761371874089,
+   0.046580795423762186,
+   0.051653888043923055,
+   0.057510424601060914,
+   0.06226287281137423,
+   0.06723417541348162,
+   0.07275989491512082,
+   0.07678189319794942,
+   0.08029681867585499,
+   0.08361666252259198,
+   0.08331420763204896,
+   0.0863369926745023,
+   0.09038622659058579
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.1740401454937357
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.11551933180654728
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.09404553415061301
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.055435807624949596
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.03693924289370876
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.029543311329651267
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.02831739189007143
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.02698369931294642
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.026579550047150846
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.023117338003502685
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.02292873501279802
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.022753603664286692
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.02049036777583202
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.020072746867843327
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.01993803044591147
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.018981543850195348
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.01848309308904772
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.017580493062104408
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.009672639094705615
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.009578337599353337
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.009201131617944225
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.00905294355381936
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.00555031658359173
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.005361713592887063
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.004041492657955059
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.002330594099420713
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.002249764246261776
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.001064259733261519
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 4.041492657969048e-05
+   }
+  ]
+ },
+ "Claquage ou quench cavité | CMB": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 19,
+  "n_normal": 230,
+  "auc": 0.13249427917620138,
+  "confusion_matrix": [
+   [
+    136,
+    94
+   ],
+   [
+    17,
+    2
+   ]
+  ],
+  "attn_fault": [
+   0.023599686542231785,
+   0.02461729384958744,
+   0.02845323149506983,
+   0.03352323370544534,
+   0.04174429751736553,
+   0.05213337229858888,
+   0.06023289420102772,
+   0.06722802286477465,
+   0.07180539008818175,
+   0.0773735462050689,
+   0.08117291252864034,
+   0.08476944189322622,
+   0.08640528274209876,
+   0.08929992153456337,
+   0.08865802225313689,
+   0.08898345184953589
+  ],
+  "attn_normal": [
+   0.02685001383980979,
+   0.029657844846825238,
+   0.031564598089165015,
+   0.036578143416377516,
+   0.04258715499030507,
+   0.048236325707124626,
+   0.055221728243581625,
+   0.06032354113362406,
+   0.06797426270078058,
+   0.07423521231697953,
+   0.08062578507739565,
+   0.08539550173217836,
+   0.09009787312344364,
+   0.08866206363815328,
+   0.09153860590380171,
+   0.09045134680750577
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.1491533180778033
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.12755148741418765
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.07231121281464536
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.059221967963386746
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.05254004576659044
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.04800915331807776
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.03441647597254005
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.031258581235698024
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0230205949656751
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.018947368421052824
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.01688787185354712
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.014599542334096216
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.01208237986270011
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.010526315789473828
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.007139588100686489
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.006361556064073293
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.004164759725400535
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0026544622425629383
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.002059496567505703
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0012356979405033774
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0001372997711671653
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.00013729977116694325
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Claquage ou quench cavité | CMB07": {
+  "fault_type": "Claquage ou quench cavité",
+  "scope": "CMB07",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 33,
+  "auc": 0.5676767676767677,
+  "confusion_matrix": [
+   [
+    7,
+    26
+   ],
+   [
+    4,
+    11
+   ]
+  ],
+  "attn_fault": [
+   0.047332790493965146,
+   0.04757824713985125,
+   0.04789450565973918,
+   0.048256580531597135,
+   0.05184841615458329,
+   0.054459185277422266,
+   0.056845675905545553,
+   0.06001487548152606,
+   0.0644812079767386,
+   0.06775756453474363,
+   0.0693911445637544,
+   0.07374068846305211,
+   0.07417215257883072,
+   0.07707891191045443,
+   0.0789546291033427,
+   0.08019342248638471
+  ],
+  "attn_normal": [
+   0.05743325479102857,
+   0.05941119609457074,
+   0.05907833914865147,
+   0.05781584820061019,
+   0.06042590522856423,
+   0.060299191172375824,
+   0.06041278464324547,
+   0.06442866305058653,
+   0.06693082968845512,
+   0.06477533879153656,
+   0.06514154927748622,
+   0.0662777576256882,
+   0.0671889412809502,
+   0.06434813390175502,
+   0.06415189289008126,
+   0.061880390188007645
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.17535353535353548
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.1074747474747475
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.08969696969696983
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.07919191919191915
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.05616161616161608
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.04929292929292939
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.043636363636363695
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.04282828282828288
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.036363636363636376
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.035151515151515156
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.014949494949494935
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.014141414141414232
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.008484848484848428
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.005656565656565582
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.00484848484848488
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.004040404040403955
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.002020202020202033
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0016161616161616266
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.00121212121212122
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.00121212121212122
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.00040404040404040664
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.00040404040404040664
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | ALL": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 71,
+  "n_normal": 571,
+  "auc": 0.8127574554155054,
+  "confusion_matrix": [
+   [
+    311,
+    260
+   ],
+   [
+    15,
+    56
+   ]
+  ],
+  "attn_fault": [
+   0.015675343979727214,
+   0.02005633353714792,
+   0.026414326287176406,
+   0.03326449733437367,
+   0.04355581772421867,
+   0.057119367145736455,
+   0.06966268294818805,
+   0.07753771758625205,
+   0.07937178466941269,
+   0.08091480290176163,
+   0.0826679682752616,
+   0.08243151885313048,
+   0.0827437891087062,
+   0.08239716349143378,
+   0.08266348822016112,
+   0.08352339635012855
+  ],
+  "attn_normal": [
+   0.028891810392977217,
+   0.030714330584750284,
+   0.03405593302518443,
+   0.03906274448440862,
+   0.04553788828609704,
+   0.052844728563378865,
+   0.061118007626143105,
+   0.0679287472364677,
+   0.07254136368084288,
+   0.0743017748533218,
+   0.07636765755987,
+   0.07896796445608556,
+   0.08132654673137724,
+   0.08448841557193763,
+   0.08545733237355269,
+   0.08639475428572678
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.12652869934140742
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.08064428603142504
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.036146123677264996
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.028918872252781114
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.01972817641400071
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.011731333711551217
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.01128733874349419
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.01036481586542004
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.007908043708837909
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.007108852766335216
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.005421671887718582
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.005387138945758707
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.004731013048518862
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.004143953035198988
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.003507560247650532
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0033052958733132964
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0027330356922622423
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.002071976517599383
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0018006462593425088
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0014947830591254263
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0012135862460225244
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0008633235489998725
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0006610591746627481
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0006166596778569566
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0004933277422856097
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 4.9332774228583176e-05
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 4.933277422791704e-06
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 69,
+  "n_normal": 230,
+  "auc": 0.8589161940768746,
+  "confusion_matrix": [
+   [
+    102,
+    128
+   ],
+   [
+    8,
+    61
+   ]
+  ],
+  "attn_fault": [
+   0.0239333246389161,
+   0.02802389718430198,
+   0.03582033425893472,
+   0.043936959575807705,
+   0.05400537229750468,
+   0.06207151208882746,
+   0.06880593164891437,
+   0.07249055063163025,
+   0.07378900985139003,
+   0.07514261994240941,
+   0.07572619098684062,
+   0.07540367414122043,
+   0.07734788997449736,
+   0.0771531677008539,
+   0.07834448346841162,
+   0.07800507766829021
+  ],
+  "attn_normal": [
+   0.03618953308171552,
+   0.039347800903994104,
+   0.042935190698050935,
+   0.048347989081040675,
+   0.051615737475778745,
+   0.05628302434216375,
+   0.061829158242629925,
+   0.06625778048258761,
+   0.06995613273719083,
+   0.0717744512402493,
+   0.07319542410904946,
+   0.07437760010361671,
+   0.07470462124632753,
+   0.0785521101206541,
+   0.07755506453306779,
+   0.07707838040331136
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.08623818525519855
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.08519218651543792
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.06849401386263398
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.06712035286704465
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.04911153119092615
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.031027095148078
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.028884688090737187
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.006868304977945661
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.005847511027095131
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0037429111531188664
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.0030245746691871522
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0021424070573410336
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0017013232514176968
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0013988657844989927
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.001159420289855162
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0008821676118462296
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0004410838059232258
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0004032766225583462
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0002646502835539355
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 8.821676118453414e-05
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB01": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 19,
+  "n_normal": 42,
+  "auc": 0.7593984962406015,
+  "confusion_matrix": [
+   [
+    10,
+    32
+   ],
+   [
+    2,
+    17
+   ]
+  ],
+  "attn_fault": [
+   0.025239392428805952,
+   0.028368934008635972,
+   0.0345075083406348,
+   0.043834091409256586,
+   0.05483380509050269,
+   0.06410367728063934,
+   0.06907917637574046,
+   0.07269578838818952,
+   0.07350934767409374,
+   0.07597527809833225,
+   0.07697595459850211,
+   0.07618741691112518,
+   0.07612409834799014,
+   0.07595312320872356,
+   0.07620485695569139,
+   0.07640756176490533
+  ],
+  "attn_normal": [
+   0.03666282396408774,
+   0.04118316957638377,
+   0.046246503435430075,
+   0.050484027802234606,
+   0.054093316108697935,
+   0.05804615441177573,
+   0.06148375242593743,
+   0.06422413601761773,
+   0.0661114388633342,
+   0.0685458504373119,
+   0.07021694133679073,
+   0.07230378297113237,
+   0.07535175775133428,
+   0.07807969035846847,
+   0.07728640415838786,
+   0.0796802504254239
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.05789473684210533
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.044360902255639045
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.03583959899749378
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.024060150375940004
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.015288220551378351
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.01177944862155389
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.01027568922305755
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.004761904761904745
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0025062656641603454
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.0007518796992481702
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0005012531328321135
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0002506265664159457
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Dép seuil de sécurité RF | CMB02": {
+  "fault_type": "Dép seuil de sécurité RF",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 48,
+  "n_normal": 43,
+  "auc": 1.0,
+  "confusion_matrix": [
+   [
+    19,
+    24
+   ],
+   [
+    0,
+    48
+   ]
+  ],
+  "attn_fault": [
+   0.03352087511060139,
+   0.04182525479700416,
+   0.05715611856430769,
+   0.06268139850969116,
+   0.06403110416916509,
+   0.0647891634143889,
+   0.06614630032951634,
+   0.0677927560172975,
+   0.06835295554871361,
+   0.06832850739980738,
+   0.0677809043166538,
+   0.06840554423009355,
+   0.06852615190049012,
+   0.06739260349422693,
+   0.0667730135222276,
+   0.06649734949072202
+  ],
+  "attn_normal": [
+   0.051149237164577775,
+   0.05286010835579662,
+   0.05452160649867945,
+   0.056091385048835776,
+   0.05801995852312376,
+   0.05976242390136386,
+   0.062498227454895194,
+   0.064289772146663,
+   0.0663296990096569,
+   0.06680816741183747,
+   0.06701786694831627,
+   0.06731632256577182,
+   0.06751983465496884,
+   0.06804184251746466,
+   0.06787841091322344,
+   0.0698951394405476
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | ALL": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "ALL",
+  "status": "ok",
+  "n_fault": 474,
+  "n_normal": 571,
+  "auc": 0.6345333894935969,
+  "confusion_matrix": [
+   [
+    383,
+    188
+   ],
+   [
+    217,
+    257
+   ]
+  ],
+  "attn_fault": [
+   0.02526789391511572,
+   0.030304251284876894,
+   0.034282427978650803,
+   0.03914230533596521,
+   0.045688473733479965,
+   0.05260445146510998,
+   0.059627351995541825,
+   0.06608993301898995,
+   0.071487571065656,
+   0.07609835762986403,
+   0.08037560356914494,
+   0.08263201849684433,
+   0.0819673942724235,
+   0.08383349020364164,
+   0.08363647365997612,
+   0.0869620012645983
+  ],
+  "attn_normal": [
+   0.027236220779161633,
+   0.03007389642966947,
+   0.033623317119562686,
+   0.038026920754638635,
+   0.04448220224467134,
+   0.05228916199098222,
+   0.05884714450380535,
+   0.06568399936469653,
+   0.07001659599330191,
+   0.07489655630079126,
+   0.07798394900069763,
+   0.08016586785193291,
+   0.08327084671438471,
+   0.08505416134675726,
+   0.08646909253518448,
+   0.09188006650623841
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.08006236745069373
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.07226569716316789
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.07155999911325917
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.06921530810555188
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0561041033940014
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.056022079851027584
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.04549905044817382
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0452873410332012
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.04515137407908254
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.03499892852128561
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.032503861018126634
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.03229732425901721
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.03045438087004082
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.028502072757099595
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.027583556865961922
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.025745047182011205
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.01697887339555315
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.01498481456028733
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.012090713604823944
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.008818269820508928
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.00844620807377705
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.008302851611282414
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.00751956372342566
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.007010426596318786
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.00644586815639181
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.004772883460063437
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0027466802633622223
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0013537579344848893
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.000580076407516783
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA",
+  "status": "ok",
+  "n_fault": 205,
+  "n_normal": 341,
+  "auc": 0.6881625062584936,
+  "confusion_matrix": [
+   [
+    187,
+    154
+   ],
+   [
+    59,
+    146
+   ]
+  ],
+  "attn_fault": [
+   0.023637103146260104,
+   0.027256144451477178,
+   0.03150696340357748,
+   0.036329832196053936,
+   0.04350055437989351,
+   0.05178798143638343,
+   0.05771347059436688,
+   0.06483388958362545,
+   0.07106092649443847,
+   0.07629665812341178,
+   0.08215653885428499,
+   0.0827281056199132,
+   0.08467647433280945,
+   0.08639440645531911,
+   0.08996111047340602,
+   0.0901598329405959
+  ],
+  "attn_normal": [
+   0.026053450428102372,
+   0.02927178480727953,
+   0.03381836255930386,
+   0.03899353154172951,
+   0.044184640227459215,
+   0.05111060647670824,
+   0.05863076221481883,
+   0.06549164881148646,
+   0.0709078175854211,
+   0.07439726818342013,
+   0.07769593203172656,
+   0.08152770334062688,
+   0.08397115590023504,
+   0.08622357617965366,
+   0.08707508497224176,
+   0.09064667751122255
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.1533452542736572
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.11378299120234603
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.09143551963378882
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.07748229740361912
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.06641012803089918
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.05800157356412283
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.056425148415707116
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.05285601888276947
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.050743151419783916
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.048693226521708044
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.04556183391745949
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.04344467491595738
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.04184536156212004
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.04044918103139983
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.03149130963450397
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.029597310635862906
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.02596380802517695
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.024287246978041632
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.023832343895286545
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.022195837207638958
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.01730062227308493
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.016585365853658662
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.012597096058937107
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.01205350118017301
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.011418353479722532
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.00983763679279026
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.004262928259781029
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0020141620771046975
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0015621200200270913
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB",
+  "status": "ok",
+  "n_fault": 269,
+  "n_normal": 230,
+  "auc": 0.7304832713754645,
+  "confusion_matrix": [
+   [
+    82,
+    148
+   ],
+   [
+    33,
+    236
+   ]
+  ],
+  "attn_fault": [
+   0.045823013399585694,
+   0.04433938577341878,
+   0.0442077373898827,
+   0.04694140153386558,
+   0.04986485321642519,
+   0.05290320876390296,
+   0.05561442633045207,
+   0.05874955218603842,
+   0.06237167329094667,
+   0.06586409747932924,
+   0.07037704226086575,
+   0.07433317794177169,
+   0.07599600124757973,
+   0.0798295283461592,
+   0.08343332863263925,
+   0.08935157265029432
+  ],
+  "attn_normal": [
+   0.04471041570701029,
+   0.04549902722887371,
+   0.04570926241576671,
+   0.045748255288471346,
+   0.04862396805344717,
+   0.05249611821187579,
+   0.05692641083151102,
+   0.06229689616871917,
+   0.06663737024949945,
+   0.0696857084074746,
+   0.07229010048119919,
+   0.07453440512004106,
+   0.07523471559195415,
+   0.07832042869666349,
+   0.07995574216803779,
+   0.08133117886989014
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.04670114756748023
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.038403103281073214
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0355131727816389
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.03532891546791661
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.033580087279780124
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.03021819945046078
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.02770971391627608
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.026950056570228087
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.02669791498302898
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.018112170680459116
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.01667367059964453
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.010053337643445959
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.010008081461128193
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.00792629707451109
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.0074543397446259485
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.00731210602876986
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.005821884596735161
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.004751899143365157
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.004425408113786999
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0038386940358815513
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0037271698723129187
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.003539679974139176
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0008695652173912327
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA01": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA01",
+  "status": "ok",
+  "n_fault": 22,
+  "n_normal": 48,
+  "auc": 0.4232954545454546,
+  "confusion_matrix": [
+   [
+    24,
+    24
+   ],
+   [
+    11,
+    11
+   ]
+  ],
+  "attn_fault": [
+   0.039216239978982645,
+   0.043782203712246635,
+   0.049152640541168774,
+   0.053230383518067276,
+   0.055685301988639614,
+   0.059724305671724404,
+   0.06114456201480194,
+   0.06298225085166367,
+   0.06490233405069872,
+   0.06801759790290486,
+   0.07076459682800552,
+   0.07309014011513103,
+   0.07334785281934521,
+   0.07434925267642195,
+   0.07562245902690021,
+   0.07498788765885613
+  ],
+  "attn_normal": [
+   0.042080615375501416,
+   0.04283611348364502,
+   0.04551646476223444,
+   0.048595077164160706,
+   0.05230582788741837,
+   0.05683883578361323,
+   0.061006187344901264,
+   0.06423326546791941,
+   0.06660382736784716,
+   0.06894211579735081,
+   0.07010640095298488,
+   0.07178543965953092,
+   0.0739047903722773,
+   0.074994482488061,
+   0.07763266089993219,
+   0.08261789443592231
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.16496212121212128
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.12954545454545452
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.09090909090909105
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.060227272727272685
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.050000000000000044
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.04734848484848497
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.04299242424242422
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.04034090909090904
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.030303030303030276
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.023106060606060574
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.022916666666666807
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.02102272727272736
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.02083333333333337
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.01931818181818179
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.018750000000000044
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.012121212121212088
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.011553030303030232
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.004356060606060752
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0024621212121213043
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0013257575757575912
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0005681818181818565
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA05": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA05",
+  "status": "ok",
+  "n_fault": 22,
+  "n_normal": 20,
+  "auc": 0.8090909090909091,
+  "confusion_matrix": [
+   [
+    1,
+    19
+   ],
+   [
+    1,
+    21
+   ]
+  ],
+  "attn_fault": [
+   0.027322509326040745,
+   0.03181400039995259,
+   0.03787302945486524,
+   0.0434213863177733,
+   0.050566806119274006,
+   0.05568135301159187,
+   0.06118818338621746,
+   0.06740594892339273,
+   0.07307139377702367,
+   0.07687349719080058,
+   0.07775557955557649,
+   0.0792799900201234,
+   0.08076250824061307,
+   0.08069073476574638,
+   0.07785016179762104,
+   0.07844291745939037
+  ],
+  "attn_normal": [
+   0.041851180605590343,
+   0.04506306275725365,
+   0.04826435213908553,
+   0.05098349368199706,
+   0.051764199323952195,
+   0.055138958431780336,
+   0.056147491373121736,
+   0.060103926621377465,
+   0.06414283979684114,
+   0.06713021378964186,
+   0.06973001193255186,
+   0.07154326289892196,
+   0.07457993682473898,
+   0.07803302966058254,
+   0.08158289417624473,
+   0.08394113592803479
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.039090909090909065
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.024090909090909163
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.022272727272727222
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.020454545454545503
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.014090909090909265
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.01181818181818206
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.011363636363636354
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.010909090909090868
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.010454545454545494
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.009545454545454524
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.008636363636363775
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.006818181818181834
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.006363636363636238
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0050000000000000044
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0050000000000000044
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0031818181818182856
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.002272727272727315
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.002272727272727315
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.001818181818181941
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0018181818181817189
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0013636363636363447
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.00045454545454559625
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0004545454545453742
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": -0.0004545454545453742
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": -0.0004545454545453742
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": -0.0009090909090908594
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": -0.0013636363636363447
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": -0.0013636363636363447
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": -0.002272727272727204
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA09": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA09",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 11,
+  "auc": 0.6363636363636364,
+  "confusion_matrix": [
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    14
+   ]
+  ],
+  "attn_fault": [
+   0.059106295514437884,
+   0.057374350312683314,
+   0.057293153264456324,
+   0.05666208970877859,
+   0.05694722653263145,
+   0.059110278677609235,
+   0.05915981696711646,
+   0.060790442758136325,
+   0.06225190394454532,
+   0.06427195999357435,
+   0.0669472376919455,
+   0.06965671438309881,
+   0.06791747899519072,
+   0.06826314764718215,
+   0.06679433770477772,
+   0.06745357956323358
+  ],
+  "attn_normal": [
+   0.05740573528138074,
+   0.05799142474477941,
+   0.058099565519527954,
+   0.05891734869642691,
+   0.05972869287837635,
+   0.06152666902000254,
+   0.0637008784846826,
+   0.06468404558571902,
+   0.06466748700900511,
+   0.06555606797337532,
+   0.06624079563400963,
+   0.06527925926175984,
+   0.06479848819700154,
+   0.06433690339326859,
+   0.06400330500169234,
+   0.0630633370442824
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.04444444444444451
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.02929292929292937
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.025252525252525304
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.02323232323232316
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.022222222222222143
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.013131313131313105
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.011111111111111072
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.009090909090909038
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.007070707070707116
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.005050505050504972
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0010101010101010166
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0010101010101010166
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMA10": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMA10",
+  "status": "ok",
+  "n_fault": 59,
+  "n_normal": 26,
+  "auc": 0.7992177314211213,
+  "confusion_matrix": [
+   [
+    12,
+    14
+   ],
+   [
+    1,
+    58
+   ]
+  ],
+  "attn_fault": [
+   0.035199683285870795,
+   0.03006401459165549,
+   0.03245666023280661,
+   0.03888155406309386,
+   0.04742989386037245,
+   0.057811580850916394,
+   0.06497288343764968,
+   0.07043340650655455,
+   0.07261839584778931,
+   0.0758784802914676,
+   0.07826591579843376,
+   0.079529767382448,
+   0.07642673966238055,
+   0.0799324603404029,
+   0.0803164373767578,
+   0.07978212441933358
+  ],
+  "attn_normal": [
+   0.05248638686652367,
+   0.05282980174972461,
+   0.05552353179798676,
+   0.05757979618815275,
+   0.060124641427626975,
+   0.06245111931975071,
+   0.06354242305342968,
+   0.0645872365969878,
+   0.0655442695491589,
+   0.06585348383165322,
+   0.06608257127495912,
+   0.06652762239369062,
+   0.06659002716724689,
+   0.06734665082051204,
+   0.06600260949478699,
+   0.06692782846780923
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.125554106910039
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.10052151238591911
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.05254237288135588
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.050586701434159
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.025162972620599744
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.005736636245110893
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.004693611473272297
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0016949152542373724
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0016949152542371504
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0005215123859191317
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.00039113428943937656
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.00026075619295951036
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.00013037809647964416
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.00013037809647964416
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB01": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB01",
+  "status": "ok",
+  "n_fault": 135,
+  "n_normal": 42,
+  "auc": 0.6784832451499118,
+  "confusion_matrix": [
+   [
+    24,
+    18
+   ],
+   [
+    28,
+    107
+   ]
+  ],
+  "attn_fault": [
+   0.04946816163482489,
+   0.04694152297107158,
+   0.04954641515871993,
+   0.05102483149341963,
+   0.054362513483674435,
+   0.05761621454385696,
+   0.06141007157663504,
+   0.06429510616041996,
+   0.06634109675608299,
+   0.06780965780770337,
+   0.07096999104100245,
+   0.07025382496692516,
+   0.06933258882275334,
+   0.0699585931720557,
+   0.07264592578565633,
+   0.07802348021003935
+  ],
+  "attn_normal": [
+   0.04691791443509005,
+   0.04614424891769886,
+   0.04665189373883463,
+   0.048321908650298916,
+   0.053522429251599876,
+   0.057541851996488515,
+   0.060935756612923886,
+   0.06486891460649315,
+   0.06515604732114644,
+   0.06305901320385081,
+   0.06133977922477892,
+   0.06497104377264068,
+   0.06988248459640004,
+   0.08099265458683173,
+   0.08461316045196283,
+   0.08508089885470413
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.13340388007054682
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.08183421516754863
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.07555555555555571
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.06380952380952376
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.03760141093474434
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0317107583774251
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.02839506172839512
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.025820105820105854
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.02067019400352743
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.018095238095238053
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.010582010582010692
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.010123456790123608
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.009417989417989325
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.00666666666666671
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0037742504409172817
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0034567901234568987
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0022222222222222365
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0011287477954144975
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0008818342151676317
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0008465608465608732
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0006701940035273024
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0005996472663138963
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": -3.5273368606536515e-05
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB02": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB02",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 43,
+  "auc": 0.8496124031007752,
+  "confusion_matrix": [
+   [
+    14,
+    29
+   ],
+   [
+    0,
+    15
+   ]
+  ],
+  "attn_fault": [
+   0.04532730827728907,
+   0.04711390833059947,
+   0.05105069875717163,
+   0.05834056561191877,
+   0.06268928398688635,
+   0.06444888338446617,
+   0.06672772293289503,
+   0.06456851363182067,
+   0.06668389861782392,
+   0.06795252288381258,
+   0.06750358591477076,
+   0.06624230394760768,
+   0.06768120129903157,
+   0.06646299759546916,
+   0.06765529761711757,
+   0.06955128783981006
+  ],
+  "attn_normal": [
+   0.04967350010261979,
+   0.05206125740741575,
+   0.05504673416184824,
+   0.06012423405813616,
+   0.06034743915810142,
+   0.06094461497525836,
+   0.06152216215119805,
+   0.06187150670691978,
+   0.06345666043980178,
+   0.0649516004635844,
+   0.06759955422129742,
+   0.06884348375159641,
+   0.0701274617120277,
+   0.06837705002967702,
+   0.06761805765157522,
+   0.06743467763759368
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.09054263565891474
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.06728682170542633
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.014883720930232713
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.009612403100775269
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.00558139534883717
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.004031007751938098
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.003410852713178314
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.003410852713178203
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0031007751937984773
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.002480620155038693
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.00031007751937983663
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB03": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB03",
+  "status": "ok",
+  "n_fault": 18,
+  "n_normal": 22,
+  "auc": 0.4116161616161616,
+  "confusion_matrix": [
+   [
+    11,
+    11
+   ],
+   [
+    10,
+    8
+   ]
+  ],
+  "attn_fault": [
+   0.04302114796721273,
+   0.04248219862994221,
+   0.04463003886242708,
+   0.04779952702422937,
+   0.051346750309069954,
+   0.05442111980583933,
+   0.059002584053410426,
+   0.06310496665537357,
+   0.06798090123467976,
+   0.07154207179943721,
+   0.07420112109846538,
+   0.07433699712985092,
+   0.0748948608007696,
+   0.07639211954341994,
+   0.07606188621785906,
+   0.07878172107868725
+  ],
+  "attn_normal": [
+   0.049655851908028126,
+   0.04939883193847808,
+   0.05130469765175472,
+   0.052881948819214646,
+   0.0573700950904326,
+   0.059305387125773865,
+   0.06065270406278697,
+   0.062126887454227966,
+   0.06251586651937528,
+   0.064234323291616,
+   0.06556539034301584,
+   0.06837873855097727,
+   0.07362022877416828,
+   0.0744542506608096,
+   0.07274964892051437,
+   0.07578514770350674
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.09545454545454546
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.06767676767676767
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.054040404040404
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.02171717171717158
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.012626262626262652
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.011111111111111072
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.010101010101010166
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.009595959595959713
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.009595959595959491
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.00909090909090915
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.008080808080808133
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0035353535353535026
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.002020202020202033
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0010101010101010166
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0010101010101010166
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB04": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB04",
+  "status": "ok",
+  "n_fault": 29,
+  "n_normal": 25,
+  "auc": 0.6855172413793104,
+  "confusion_matrix": [
+   [
+    13,
+    12
+   ],
+   [
+    4,
+    25
+   ]
+  ],
+  "attn_fault": [
+   0.03890963778670492,
+   0.04126342636500967,
+   0.04589476173037085,
+   0.051898037565165554,
+   0.058020078801903234,
+   0.06152743948944684,
+   0.0651855831002367,
+   0.06769929248197325,
+   0.06767799332737923,
+   0.06970765608651884,
+   0.07046803266837678,
+   0.07058199739147877,
+   0.07213408859639332,
+   0.07263325578693686,
+   0.07365867649686747,
+   0.07274004059105084
+  ],
+  "attn_normal": [
+   0.03886571861803532,
+   0.04373350754380226,
+   0.04669007912278175,
+   0.051434343531727794,
+   0.05665727630257607,
+   0.06229936987161636,
+   0.06659486278891563,
+   0.06863846480846406,
+   0.0698187330365181,
+   0.07063878864049912,
+   0.07063699930906296,
+   0.07068488121032715,
+   0.07130826205015182,
+   0.06950493484735489,
+   0.07112096473574639,
+   0.07137282058596611
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.034758620689655184
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.027310344827585986
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.01875862068965517
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.011310344827586194
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.00965517241379299
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.00882758620689672
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.007448275862068976
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.004137931034482789
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.003310344827586187
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.003034482758620727
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0027586206896552667
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0024827586206896957
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0016551724137932045
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0013793103448275223
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0013793103448275223
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0011034482758621733
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0011034482758621733
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.0008275862068964912
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0002758620689656821
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": -0.0002758620689655711
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": -0.0016551724137930934
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": -0.0027586206896550447
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB05": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB05",
+  "status": "ok",
+  "n_fault": 15,
+  "n_normal": 34,
+  "auc": 0.29803921568627456,
+  "confusion_matrix": [
+   [
+    20,
+    14
+   ],
+   [
+    15,
+    0
+   ]
+  ],
+  "attn_fault": [
+   0.04077154758075873,
+   0.04262205685178439,
+   0.04678596605857213,
+   0.053625455250342687,
+   0.05786731715003649,
+   0.06215644876162211,
+   0.06636785219113032,
+   0.06777930284539858,
+   0.06906520078579585,
+   0.06977436517675718,
+   0.07063104758659998,
+   0.07122382298111915,
+   0.07103864053885142,
+   0.0701035680870215,
+   0.06980778848131498,
+   0.07037961706519127
+  ],
+  "attn_normal": [
+   0.03302078743410461,
+   0.03421174997792525,
+   0.03882940168328145,
+   0.04390060797552852,
+   0.04980269348358407,
+   0.05619240212528145,
+   0.06087756452753263,
+   0.0663534986841328,
+   0.0699012909522828,
+   0.07278342041022637,
+   0.07393039324704338,
+   0.07587932641891872,
+   0.07940141758059754,
+   0.08276052225162,
+   0.08036847719374825,
+   0.0817864373435869
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.3258823529411765
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.14666666666666672
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.11607843137254914
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.06941176470588228
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.04862745098039212
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.02117647058823524
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.012156862745097974
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.01019607843137249
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.009411764705882342
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.009019607843137267
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.008235294117647007
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.005098039215686301
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0023529411764705577
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.0007843137254901489
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB06": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB06",
+  "status": "ok",
+  "n_fault": 23,
+  "n_normal": 31,
+  "auc": 0.2173913043478261,
+  "confusion_matrix": [
+   [
+    25,
+    6
+   ],
+   [
+    22,
+    1
+   ]
+  ],
+  "attn_fault": [
+   0.039818131405374275,
+   0.043818041196335915,
+   0.047999314963817596,
+   0.05044858109043992,
+   0.05240262145905391,
+   0.056081213380979454,
+   0.059354412166968636,
+   0.06188090469526208,
+   0.0653115198340105,
+   0.06850322919047397,
+   0.07004164450842401,
+   0.07148263668236525,
+   0.073743288607701,
+   0.07635571159746336,
+   0.0795529453974703,
+   0.08320581378496211
+  ],
+  "attn_normal": [
+   0.052375088776311564,
+   0.05424429818747505,
+   0.05577193945646286,
+   0.05703401030792344,
+   0.05778507263429703,
+   0.06103379027016701,
+   0.0641031703881679,
+   0.06706332992161473,
+   0.06810690714947638,
+   0.0680703704635943,
+   0.06759703195383472,
+   0.06666317329772058,
+   0.06575339311553587,
+   0.06502785353410628,
+   0.06480382442955047,
+   0.06456674647427374
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.0931276297335204
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.06844319775596086
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.05497896213183728
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.03983169705469847
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.032258064516129004
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.012903225806451646
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.011500701262272095
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.010378681626928454
+   },
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.008976157082749125
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.008134642356241173
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.0011220196353436407
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.0008415147265076195
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0005610098176717093
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.00028050490883591017
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ },
+ "Rég signal RF hors tolérance | CMB07": {
+  "fault_type": "Rég signal RF hors tolérance",
+  "scope": "CMB07",
+  "status": "ok",
+  "n_fault": 34,
+  "n_normal": 33,
+  "auc": 0.7023172905525846,
+  "confusion_matrix": [
+   [
+    14,
+    19
+   ],
+   [
+    7,
+    27
+   ]
+  ],
+  "attn_fault": [
+   0.02680222350446617,
+   0.02950295523795135,
+   0.03503168774220873,
+   0.04119740279994028,
+   0.04666703479254947,
+   0.05301743189749472,
+   0.059497115257031774,
+   0.0659433466327541,
+   0.07094400759567232,
+   0.07402680693742107,
+   0.07526972199625828,
+   0.07841032666756827,
+   0.08080222830176353,
+   0.08428112976253033,
+   0.08870995767852839,
+   0.08989662819487207
+  ],
+  "attn_normal": [
+   0.043642020586765175,
+   0.04854274580650257,
+   0.05114127187566324,
+   0.05148374198964148,
+   0.056722684452931084,
+   0.061711910886294914,
+   0.06312676733641913,
+   0.06285683065652847,
+   0.06726836322834998,
+   0.06936878654541391,
+   0.06984465162862431,
+   0.07053001766855066,
+   0.07195574993436987,
+   0.07175060948639204,
+   0.07016960644360745,
+   0.06988424977118318
+  ],
+  "bin_hours": [
+   -3.875,
+   -3.625,
+   -3.375,
+   -3.125,
+   -2.875,
+   -2.625,
+   -2.375,
+   -2.125,
+   -1.875,
+   -1.625,
+   -1.375,
+   -1.125,
+   -0.875,
+   -0.625,
+   -0.375,
+   -0.125
+  ],
+  "feature_importance": [
+   {
+    "pattern": "OBSCHARGE#:ChargeEstime",
+    "auc_drop": 0.07807486631016036
+   },
+   {
+    "pattern": "AMP#:ToutChMes",
+    "auc_drop": 0.06452762923351152
+   },
+   {
+    "pattern": "SLV#:Llrf.UAMA",
+    "auc_drop": 0.04955436720142592
+   },
+   {
+    "pattern": "AMP#:WIncCpMes",
+    "auc_drop": 0.04616755793226379
+   },
+   {
+    "pattern": "PT#:PMes",
+    "auc_drop": 0.04313725490196063
+   },
+   {
+    "pattern": "FCV#:OpenAct",
+    "auc_drop": 0.04064171122994653
+   },
+   {
+    "pattern": "SURV:ICptHard1Mes",
+    "auc_drop": 0.036185383244206726
+   },
+   {
+    "pattern": "MSTR#:Llrf.UAMA",
+    "auc_drop": 0.028698752228164093
+   },
+   {
+    "pattern": "BPM#:Bpm.PHA_VECTORSUM",
+    "auc_drop": 0.027807486631016065
+   },
+   {
+    "pattern": "AMP#:TinChMes",
+    "auc_drop": 0.02602495543672012
+   },
+   {
+    "pattern": "LT#:LevelMes",
+    "auc_drop": 0.022638146167557993
+   },
+   {
+    "pattern": "BPM#:Bpm.AMP_VECTORSUM",
+    "auc_drop": 0.015686274509803866
+   },
+   {
+    "pattern": "EV#:JP1Mes",
+    "auc_drop": 0.01140819964349371
+   },
+   {
+    "pattern": "OBSCHARGE#:Densite",
+    "auc_drop": 0.011051693404634522
+   },
+   {
+    "pattern": "TT#:ResMes",
+    "auc_drop": 0.00891265597147961
+   },
+   {
+    "pattern": "OBSCHARGE#:EnergieInterne",
+    "auc_drop": 0.00588235294117645
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_Y",
+    "auc_drop": 0.004812834224598994
+   },
+   {
+    "pattern": "SURV:IMeanHardMes",
+    "auc_drop": 0.004456327985739694
+   },
+   {
+    "pattern": "THERM:BLamT2Mes",
+    "auc_drop": 0.0037433155080214275
+   },
+   {
+    "pattern": "BPM#:Bpm.POSITION_X",
+    "auc_drop": 0.002317290552584783
+   },
+   {
+    "pattern": "THERM:BEchT3Mes",
+    "auc_drop": 0.0008912655971480277
+   },
+   {
+    "pattern": "AMP#:IAnodeMes",
+    "auc_drop": 0.00017825311942964994
+   },
+   {
+    "pattern": "HEATLOAD_DENSE",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_CNN",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTM",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_LSTMATTENTION",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNER",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "HEATLOAD_METALEARNERWITHINPUT",
+    "auc_drop": 0.0
+   },
+   {
+    "pattern": "THERM:BTubT1Mes",
+    "auc_drop": 0.0
+   }
+  ]
+ }
+}

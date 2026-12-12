@@ -1,0 +1,745 @@
+phase: L_D1_windows
+generated_at: '2026-12-07T09:22:33.489129+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8
+  script: pipeline/00_scripts/extract_time_to_trip_windows.py
+  code_branch: main
+  code_version: v7.1-85-ga8cbc47
+  code_commit: a8cbc47eacc81708dbeabf03f4a7c6b7d00a595e
+  slurm_job: '66092620'
+metrics:
+  n_rows:
+    value: 33904
+    fmt: d
+    label: Window rows
+    display: '33904'
+  n_features:
+    value: 594
+    fmt: d
+    label: Feature columns per row
+    display: '594'
+  n_fault_events:
+    value: 1369
+    fmt: d
+    label: Fault events kept
+    display: '1369'
+  n_normal_events:
+    value: 1458
+    fmt: d
+    label: Normal events kept
+    display: '1458'
+  n_excluded:
+    value: 40
+    fmt: d
+    label: Events excluded or without a criterion window
+    display: '40'
+  n_onset_ampt_earlier:
+    value: 745
+    fmt: d
+    label: Events with the AMPT onset before the trigger
+    display: '745'
+  n_onset_ampt_later:
+    value: 0
+    fmt: d
+    label: Events with the AMPT onset after the trigger
+    display: '0'
+  settle_ms_max:
+    value: 165.24232702078297
+    fmt: .1f
+    label: High-pass settling time, largest dt (ms)
+    display: '165.2'
+  n_nan_cells:
+    value: 0
+    fmt: d
+    label: Feature cells that are NaN
+    display: '0'
+meta:
+  method: 'Pre-onset windows with their time to onset, stage 1 of L-D1.
+
+
+    Design: anomalies_llrf_local/LLRF_SP2_design_L_D1_time_to_trip_20261207.md
+
+    (approved 2026-12-07).
+
+
+    Every fault and normal event of the dataset. Onset: the earlier of the
+
+    informatic trigger and the AMPT-refined onset. Per event, one window
+
+    ending at the onset and 5 windows ending t before it, t log-uniform in
+
+    [window, buffer - settling - reference - window], default_rng(event).
+
+    Signals are z-scored with a fixed reference, the 100 ms after the
+
+    high-pass filter has settled, the same for all windows of the event.
+
+    Two arms: high-pass from the steady state of the first sample
+
+    (''filtered''), no high-pass (''unfiltered''). Features: the step 05
+
+    columns (true_precursor_columns), recomputed on each window.
+
+
+    --chunk i --n-chunks n writes part i; --merge joins the parts into
+
+    d1_windows.parquet and writes the manifest L_D1_windows.'
+  feature_columns:
+  - A Uamp binary_cusum_max
+  - A Uamp binary_cusum_min
+  - A Uamp binary_early_late_diff
+  - A Uamp binary_early_late_ratio
+  - A Uamp binary_segment_early_mean
+  - A Uamp binary_segment_early_slope
+  - A Uamp binary_segment_early_std
+  - A Uamp binary_segment_late_mean
+  - A Uamp binary_segment_late_slope
+  - A Uamp binary_segment_late_std
+  - A Uamp binary_segment_mid_early_mean
+  - A Uamp binary_segment_mid_early_slope
+  - A Uamp binary_segment_mid_early_std
+  - A Uamp binary_segment_mid_late_mean
+  - A Uamp binary_segment_mid_late_slope
+  - A Uamp binary_segment_mid_late_std
+  - A Uamp binary_segment_mid_mean
+  - A Uamp binary_segment_mid_slope
+  - A Uamp binary_segment_mid_std
+  - A Uamp binary_trend_acceleration
+  - A Uamp binary_trend_slope
+  - A Uamp binary_var_ratio_late_early
+  - A Uamp_cusum_max
+  - A Uamp_cusum_min
+  - A Uamp_early_late_diff
+  - A Uamp_early_late_ratio
+  - A Uamp_segment_early_mean
+  - A Uamp_segment_early_slope
+  - A Uamp_segment_early_std
+  - A Uamp_segment_late_mean
+  - A Uamp_segment_late_slope
+  - A Uamp_segment_late_std
+  - A Uamp_segment_mid_early_mean
+  - A Uamp_segment_mid_early_slope
+  - A Uamp_segment_mid_early_std
+  - A Uamp_segment_mid_late_mean
+  - A Uamp_segment_mid_late_slope
+  - A Uamp_segment_mid_late_std
+  - A Uamp_segment_mid_mean
+  - A Uamp_segment_mid_slope
+  - A Uamp_segment_mid_std
+  - A Uamp_trend_acceleration
+  - A Uamp_trend_slope
+  - A Uamp_var_ratio_late_early
+  - A Ucr binary_cusum_max
+  - A Ucr binary_cusum_min
+  - A Ucr binary_early_late_diff
+  - A Ucr binary_early_late_ratio
+  - A Ucr binary_segment_early_mean
+  - A Ucr binary_segment_early_slope
+  - A Ucr binary_segment_early_std
+  - A Ucr binary_segment_late_mean
+  - A Ucr binary_segment_late_slope
+  - A Ucr binary_segment_late_std
+  - A Ucr binary_segment_mid_early_mean
+  - A Ucr binary_segment_mid_early_slope
+  - A Ucr binary_segment_mid_early_std
+  - A Ucr binary_segment_mid_late_mean
+  - A Ucr binary_segment_mid_late_slope
+  - A Ucr binary_segment_mid_late_std
+  - A Ucr binary_segment_mid_mean
+  - A Ucr binary_segment_mid_slope
+  - A Ucr binary_segment_mid_std
+  - A Ucr binary_trend_acceleration
+  - A Ucr binary_trend_slope
+  - A Ucr binary_var_ratio_late_early
+  - A Ucr_cusum_max
+  - A Ucr_cusum_min
+  - A Ucr_early_late_diff
+  - A Ucr_early_late_ratio
+  - A Ucr_segment_early_mean
+  - A Ucr_segment_early_slope
+  - A Ucr_segment_early_std
+  - A Ucr_segment_late_mean
+  - A Ucr_segment_late_slope
+  - A Ucr_segment_late_std
+  - A Ucr_segment_mid_early_mean
+  - A Ucr_segment_mid_early_slope
+  - A Ucr_segment_mid_early_std
+  - A Ucr_segment_mid_late_mean
+  - A Ucr_segment_mid_late_slope
+  - A Ucr_segment_mid_late_std
+  - A Ucr_segment_mid_mean
+  - A Ucr_segment_mid_slope
+  - A Ucr_segment_mid_std
+  - A Ucr_trend_acceleration
+  - A Ucr_trend_slope
+  - A Ucr_var_ratio_late_early
+  - DPCI_cusum_max
+  - DPCI_cusum_min
+  - DPCI_early_late_diff
+  - DPCI_early_late_ratio
+  - DPCI_segment_early_mean
+  - DPCI_segment_early_slope
+  - DPCI_segment_early_std
+  - DPCI_segment_late_mean
+  - DPCI_segment_late_slope
+  - DPCI_segment_late_std
+  - DPCI_segment_mid_early_mean
+  - DPCI_segment_mid_early_slope
+  - DPCI_segment_mid_early_std
+  - DPCI_segment_mid_late_mean
+  - DPCI_segment_mid_late_slope
+  - DPCI_segment_mid_late_std
+  - DPCI_segment_mid_mean
+  - DPCI_segment_mid_slope
+  - DPCI_segment_mid_std
+  - DPCI_trend_acceleration
+  - DPCI_trend_slope
+  - DPCI_var_ratio_late_early
+  - I Fref binary_cusum_max
+  - I Fref binary_cusum_min
+  - I Fref binary_early_late_diff
+  - I Fref binary_early_late_ratio
+  - I Fref binary_segment_early_mean
+  - I Fref binary_segment_early_slope
+  - I Fref binary_segment_early_std
+  - I Fref binary_segment_late_mean
+  - I Fref binary_segment_late_slope
+  - I Fref binary_segment_late_std
+  - I Fref binary_segment_mid_early_mean
+  - I Fref binary_segment_mid_early_slope
+  - I Fref binary_segment_mid_early_std
+  - I Fref binary_segment_mid_late_mean
+  - I Fref binary_segment_mid_late_slope
+  - I Fref binary_segment_mid_late_std
+  - I Fref binary_segment_mid_mean
+  - I Fref binary_segment_mid_slope
+  - I Fref binary_segment_mid_std
+  - I Fref binary_trend_acceleration
+  - I Fref binary_trend_slope
+  - I Fref binary_var_ratio_late_early
+  - I Ucav binary_cusum_max
+  - I Ucav binary_cusum_min
+  - I Ucav binary_early_late_diff
+  - I Ucav binary_early_late_ratio
+  - I Ucav binary_segment_early_mean
+  - I Ucav binary_segment_early_slope
+  - I Ucav binary_segment_early_std
+  - I Ucav binary_segment_late_mean
+  - I Ucav binary_segment_late_slope
+  - I Ucav binary_segment_late_std
+  - I Ucav binary_segment_mid_early_mean
+  - I Ucav binary_segment_mid_early_slope
+  - I Ucav binary_segment_mid_early_std
+  - I Ucav binary_segment_mid_late_mean
+  - I Ucav binary_segment_mid_late_slope
+  - I Ucav binary_segment_mid_late_std
+  - I Ucav binary_segment_mid_mean
+  - I Ucav binary_segment_mid_slope
+  - I Ucav binary_segment_mid_std
+  - I Ucav binary_trend_acceleration
+  - I Ucav binary_trend_slope
+  - I Ucav binary_var_ratio_late_early
+  - I Uci binary_cusum_max
+  - I Uci binary_cusum_min
+  - I Uci binary_early_late_diff
+  - I Uci binary_early_late_ratio
+  - I Uci binary_segment_early_mean
+  - I Uci binary_segment_early_slope
+  - I Uci binary_segment_early_std
+  - I Uci binary_segment_late_mean
+  - I Uci binary_segment_late_slope
+  - I Uci binary_segment_late_std
+  - I Uci binary_segment_mid_early_mean
+  - I Uci binary_segment_mid_early_slope
+  - I Uci binary_segment_mid_early_std
+  - I Uci binary_segment_mid_late_mean
+  - I Uci binary_segment_mid_late_slope
+  - I Uci binary_segment_mid_late_std
+  - I Uci binary_segment_mid_mean
+  - I Uci binary_segment_mid_slope
+  - I Uci binary_segment_mid_std
+  - I Uci binary_trend_acceleration
+  - I Uci binary_trend_slope
+  - I Uci binary_var_ratio_late_early
+  - I modulateur binary_cusum_max
+  - I modulateur binary_cusum_min
+  - I modulateur binary_early_late_diff
+  - I modulateur binary_early_late_ratio
+  - I modulateur binary_segment_early_mean
+  - I modulateur binary_segment_early_slope
+  - I modulateur binary_segment_early_std
+  - I modulateur binary_segment_late_mean
+  - I modulateur binary_segment_late_slope
+  - I modulateur binary_segment_late_std
+  - I modulateur binary_segment_mid_early_mean
+  - I modulateur binary_segment_mid_early_slope
+  - I modulateur binary_segment_mid_early_std
+  - I modulateur binary_segment_mid_late_mean
+  - I modulateur binary_segment_mid_late_slope
+  - I modulateur binary_segment_mid_late_std
+  - I modulateur binary_segment_mid_mean
+  - I modulateur binary_segment_mid_slope
+  - I modulateur binary_segment_mid_std
+  - I modulateur binary_trend_acceleration
+  - I modulateur binary_trend_slope
+  - I modulateur binary_var_ratio_late_early
+  - I modulateur_cusum_max
+  - I modulateur_cusum_min
+  - I modulateur_early_late_diff
+  - I modulateur_early_late_ratio
+  - I modulateur_segment_early_mean
+  - I modulateur_segment_early_slope
+  - I modulateur_segment_early_std
+  - I modulateur_segment_late_mean
+  - I modulateur_segment_late_slope
+  - I modulateur_segment_late_std
+  - I modulateur_segment_mid_early_mean
+  - I modulateur_segment_mid_early_slope
+  - I modulateur_segment_mid_early_std
+  - I modulateur_segment_mid_late_mean
+  - I modulateur_segment_mid_late_slope
+  - I modulateur_segment_mid_late_std
+  - I modulateur_segment_mid_mean
+  - I modulateur_segment_mid_slope
+  - I modulateur_segment_mid_std
+  - I modulateur_trend_acceleration
+  - I modulateur_trend_slope
+  - I modulateur_var_ratio_late_early
+  - IQ_cusum_max
+  - IQ_cusum_min
+  - IQ_early_late_diff
+  - IQ_early_late_ratio
+  - IQ_segment_early_mean
+  - IQ_segment_early_slope
+  - IQ_segment_early_std
+  - IQ_segment_late_mean
+  - IQ_segment_late_slope
+  - IQ_segment_late_std
+  - IQ_segment_mid_early_mean
+  - IQ_segment_mid_early_slope
+  - IQ_segment_mid_early_std
+  - IQ_segment_mid_late_mean
+  - IQ_segment_mid_late_slope
+  - IQ_segment_mid_late_std
+  - IQ_segment_mid_mean
+  - IQ_segment_mid_slope
+  - IQ_segment_mid_std
+  - IQ_trend_acceleration
+  - IQ_trend_slope
+  - IQ_var_ratio_late_early
+  - MODP_cusum_max
+  - MODP_cusum_min
+  - MODP_early_late_diff
+  - MODP_early_late_ratio
+  - MODP_segment_early_mean
+  - MODP_segment_early_slope
+  - MODP_segment_early_std
+  - MODP_segment_late_mean
+  - MODP_segment_late_slope
+  - MODP_segment_late_std
+  - MODP_segment_mid_early_mean
+  - MODP_segment_mid_early_slope
+  - MODP_segment_mid_early_std
+  - MODP_segment_mid_late_mean
+  - MODP_segment_mid_late_slope
+  - MODP_segment_mid_late_std
+  - MODP_segment_mid_mean
+  - MODP_segment_mid_slope
+  - MODP_segment_mid_std
+  - MODP_trend_acceleration
+  - MODP_trend_slope
+  - MODP_var_ratio_late_early
+  - PhaseCav_cusum_max
+  - PhaseCav_cusum_min
+  - PhaseCav_early_late_diff
+  - PhaseCav_early_late_ratio
+  - PhaseCav_segment_early_mean
+  - PhaseCav_segment_early_slope
+  - PhaseCav_segment_early_std
+  - PhaseCav_segment_late_mean
+  - PhaseCav_segment_late_slope
+  - PhaseCav_segment_late_std
+  - PhaseCav_segment_mid_early_mean
+  - PhaseCav_segment_mid_early_slope
+  - PhaseCav_segment_mid_early_std
+  - PhaseCav_segment_mid_late_mean
+  - PhaseCav_segment_mid_late_slope
+  - PhaseCav_segment_mid_late_std
+  - PhaseCav_segment_mid_mean
+  - PhaseCav_segment_mid_slope
+  - PhaseCav_segment_mid_std
+  - PhaseCav_trend_acceleration
+  - PhaseCav_trend_slope
+  - PhaseCav_var_ratio_late_early
+  - PhaseUci_cusum_max
+  - PhaseUci_cusum_min
+  - PhaseUci_early_late_diff
+  - PhaseUci_early_late_ratio
+  - PhaseUci_segment_early_mean
+  - PhaseUci_segment_early_slope
+  - PhaseUci_segment_early_std
+  - PhaseUci_segment_late_mean
+  - PhaseUci_segment_late_slope
+  - PhaseUci_segment_late_std
+  - PhaseUci_segment_mid_early_mean
+  - PhaseUci_segment_mid_early_slope
+  - PhaseUci_segment_mid_early_std
+  - PhaseUci_segment_mid_late_mean
+  - PhaseUci_segment_mid_late_slope
+  - PhaseUci_segment_mid_late_std
+  - PhaseUci_segment_mid_mean
+  - PhaseUci_segment_mid_slope
+  - PhaseUci_segment_mid_std
+  - PhaseUci_trend_acceleration
+  - PhaseUci_trend_slope
+  - PhaseUci_var_ratio_late_early
+  - Q Fref binary_cusum_max
+  - Q Fref binary_cusum_min
+  - Q Fref binary_early_late_diff
+  - Q Fref binary_early_late_ratio
+  - Q Fref binary_segment_early_mean
+  - Q Fref binary_segment_early_slope
+  - Q Fref binary_segment_early_std
+  - Q Fref binary_segment_late_mean
+  - Q Fref binary_segment_late_slope
+  - Q Fref binary_segment_late_std
+  - Q Fref binary_segment_mid_early_mean
+  - Q Fref binary_segment_mid_early_slope
+  - Q Fref binary_segment_mid_early_std
+  - Q Fref binary_segment_mid_late_mean
+  - Q Fref binary_segment_mid_late_slope
+  - Q Fref binary_segment_mid_late_std
+  - Q Fref binary_segment_mid_mean
+  - Q Fref binary_segment_mid_slope
+  - Q Fref binary_segment_mid_std
+  - Q Fref binary_trend_acceleration
+  - Q Fref binary_trend_slope
+  - Q Fref binary_var_ratio_late_early
+  - Q Ucav binary_cusum_max
+  - Q Ucav binary_cusum_min
+  - Q Ucav binary_early_late_diff
+  - Q Ucav binary_early_late_ratio
+  - Q Ucav binary_segment_early_mean
+  - Q Ucav binary_segment_early_slope
+  - Q Ucav binary_segment_early_std
+  - Q Ucav binary_segment_late_mean
+  - Q Ucav binary_segment_late_slope
+  - Q Ucav binary_segment_late_std
+  - Q Ucav binary_segment_mid_early_mean
+  - Q Ucav binary_segment_mid_early_slope
+  - Q Ucav binary_segment_mid_early_std
+  - Q Ucav binary_segment_mid_late_mean
+  - Q Ucav binary_segment_mid_late_slope
+  - Q Ucav binary_segment_mid_late_std
+  - Q Ucav binary_segment_mid_mean
+  - Q Ucav binary_segment_mid_slope
+  - Q Ucav binary_segment_mid_std
+  - Q Ucav binary_trend_acceleration
+  - Q Ucav binary_trend_slope
+  - Q Ucav binary_var_ratio_late_early
+  - Q Uci binary_cusum_max
+  - Q Uci binary_cusum_min
+  - Q Uci binary_early_late_diff
+  - Q Uci binary_early_late_ratio
+  - Q Uci binary_segment_early_mean
+  - Q Uci binary_segment_early_slope
+  - Q Uci binary_segment_early_std
+  - Q Uci binary_segment_late_mean
+  - Q Uci binary_segment_late_slope
+  - Q Uci binary_segment_late_std
+  - Q Uci binary_segment_mid_early_mean
+  - Q Uci binary_segment_mid_early_slope
+  - Q Uci binary_segment_mid_early_std
+  - Q Uci binary_segment_mid_late_mean
+  - Q Uci binary_segment_mid_late_slope
+  - Q Uci binary_segment_mid_late_std
+  - Q Uci binary_segment_mid_mean
+  - Q Uci binary_segment_mid_slope
+  - Q Uci binary_segment_mid_std
+  - Q Uci binary_trend_acceleration
+  - Q Uci binary_trend_slope
+  - Q Uci binary_var_ratio_late_early
+  - Q modulateur binary_cusum_max
+  - Q modulateur binary_cusum_min
+  - Q modulateur binary_early_late_diff
+  - Q modulateur binary_early_late_ratio
+  - Q modulateur binary_segment_early_mean
+  - Q modulateur binary_segment_early_slope
+  - Q modulateur binary_segment_early_std
+  - Q modulateur binary_segment_late_mean
+  - Q modulateur binary_segment_late_slope
+  - Q modulateur binary_segment_late_std
+  - Q modulateur binary_segment_mid_early_mean
+  - Q modulateur binary_segment_mid_early_slope
+  - Q modulateur binary_segment_mid_early_std
+  - Q modulateur binary_segment_mid_late_mean
+  - Q modulateur binary_segment_mid_late_slope
+  - Q modulateur binary_segment_mid_late_std
+  - Q modulateur binary_segment_mid_mean
+  - Q modulateur binary_segment_mid_slope
+  - Q modulateur binary_segment_mid_std
+  - Q modulateur binary_trend_acceleration
+  - Q modulateur binary_trend_slope
+  - Q modulateur binary_var_ratio_late_early
+  - Q modulateur_cusum_max
+  - Q modulateur_cusum_min
+  - Q modulateur_early_late_diff
+  - Q modulateur_early_late_ratio
+  - Q modulateur_segment_early_mean
+  - Q modulateur_segment_early_slope
+  - Q modulateur_segment_early_std
+  - Q modulateur_segment_late_mean
+  - Q modulateur_segment_late_slope
+  - Q modulateur_segment_late_std
+  - Q modulateur_segment_mid_early_mean
+  - Q modulateur_segment_mid_early_slope
+  - Q modulateur_segment_mid_early_std
+  - Q modulateur_segment_mid_late_mean
+  - Q modulateur_segment_mid_late_slope
+  - Q modulateur_segment_mid_late_std
+  - Q modulateur_segment_mid_mean
+  - Q modulateur_segment_mid_slope
+  - Q modulateur_segment_mid_std
+  - Q modulateur_trend_acceleration
+  - Q modulateur_trend_slope
+  - Q modulateur_var_ratio_late_early
+  - Ucav_cusum_max
+  - Ucav_cusum_min
+  - Ucav_early_late_diff
+  - Ucav_early_late_ratio
+  - Ucav_segment_early_mean
+  - Ucav_segment_early_slope
+  - Ucav_segment_early_std
+  - Ucav_segment_late_mean
+  - Ucav_segment_late_slope
+  - Ucav_segment_late_std
+  - Ucav_segment_mid_early_mean
+  - Ucav_segment_mid_early_slope
+  - Ucav_segment_mid_early_std
+  - Ucav_segment_mid_late_mean
+  - Ucav_segment_mid_late_slope
+  - Ucav_segment_mid_late_std
+  - Ucav_segment_mid_mean
+  - Ucav_segment_mid_slope
+  - Ucav_segment_mid_std
+  - Ucav_trend_acceleration
+  - Ucav_trend_slope
+  - Ucav_var_ratio_late_early
+  - Uci_cusum_max
+  - Uci_cusum_min
+  - Uci_early_late_diff
+  - Uci_early_late_ratio
+  - Uci_segment_early_mean
+  - Uci_segment_early_slope
+  - Uci_segment_early_std
+  - Uci_segment_late_mean
+  - Uci_segment_late_slope
+  - Uci_segment_late_std
+  - Uci_segment_mid_early_mean
+  - Uci_segment_mid_early_slope
+  - Uci_segment_mid_early_std
+  - Uci_segment_mid_late_mean
+  - Uci_segment_mid_late_slope
+  - Uci_segment_mid_late_std
+  - Uci_segment_mid_mean
+  - Uci_segment_mid_slope
+  - Uci_segment_mid_std
+  - Uci_trend_acceleration
+  - Uci_trend_slope
+  - Uci_var_ratio_late_early
+  - commandes binary_cusum_max
+  - commandes binary_cusum_min
+  - commandes binary_early_late_diff
+  - commandes binary_early_late_ratio
+  - commandes binary_segment_early_mean
+  - commandes binary_segment_early_slope
+  - commandes binary_segment_early_std
+  - commandes binary_segment_late_mean
+  - commandes binary_segment_late_slope
+  - commandes binary_segment_late_std
+  - commandes binary_segment_mid_early_mean
+  - commandes binary_segment_mid_early_slope
+  - commandes binary_segment_mid_early_std
+  - commandes binary_segment_mid_late_mean
+  - commandes binary_segment_mid_late_slope
+  - commandes binary_segment_mid_late_std
+  - commandes binary_segment_mid_mean
+  - commandes binary_segment_mid_slope
+  - commandes binary_segment_mid_std
+  - commandes binary_trend_acceleration
+  - commandes binary_trend_slope
+  - commandes binary_var_ratio_late_early
+  - courant pickup binary_cusum_max
+  - courant pickup binary_cusum_min
+  - courant pickup binary_early_late_diff
+  - courant pickup binary_early_late_ratio
+  - courant pickup binary_segment_early_mean
+  - courant pickup binary_segment_early_slope
+  - courant pickup binary_segment_early_std
+  - courant pickup binary_segment_late_mean
+  - courant pickup binary_segment_late_slope
+  - courant pickup binary_segment_late_std
+  - courant pickup binary_segment_mid_early_mean
+  - courant pickup binary_segment_mid_early_slope
+  - courant pickup binary_segment_mid_early_std
+  - courant pickup binary_segment_mid_late_mean
+  - courant pickup binary_segment_mid_late_slope
+  - courant pickup binary_segment_mid_late_std
+  - courant pickup binary_segment_mid_mean
+  - courant pickup binary_segment_mid_slope
+  - courant pickup binary_segment_mid_std
+  - courant pickup binary_trend_acceleration
+  - courant pickup binary_trend_slope
+  - courant pickup binary_var_ratio_late_early
+  - courant pickup_cusum_max
+  - courant pickup_cusum_min
+  - courant pickup_early_late_diff
+  - courant pickup_early_late_ratio
+  - courant pickup_segment_early_mean
+  - courant pickup_segment_early_slope
+  - courant pickup_segment_early_std
+  - courant pickup_segment_late_mean
+  - courant pickup_segment_late_slope
+  - courant pickup_segment_late_std
+  - courant pickup_segment_mid_early_mean
+  - courant pickup_segment_mid_early_slope
+  - courant pickup_segment_mid_early_std
+  - courant pickup_segment_mid_late_mean
+  - courant pickup_segment_mid_late_slope
+  - courant pickup_segment_mid_late_std
+  - courant pickup_segment_mid_mean
+  - courant pickup_segment_mid_slope
+  - courant pickup_segment_mid_std
+  - courant pickup_trend_acceleration
+  - courant pickup_trend_slope
+  - courant pickup_var_ratio_late_early
+  - frequence DSTF binary_cusum_max
+  - frequence DSTF binary_cusum_min
+  - frequence DSTF binary_early_late_diff
+  - frequence DSTF binary_early_late_ratio
+  - frequence DSTF binary_segment_early_mean
+  - frequence DSTF binary_segment_early_slope
+  - frequence DSTF binary_segment_early_std
+  - frequence DSTF binary_segment_late_mean
+  - frequence DSTF binary_segment_late_slope
+  - frequence DSTF binary_segment_late_std
+  - frequence DSTF binary_segment_mid_early_mean
+  - frequence DSTF binary_segment_mid_early_slope
+  - frequence DSTF binary_segment_mid_early_std
+  - frequence DSTF binary_segment_mid_late_mean
+  - frequence DSTF binary_segment_mid_late_slope
+  - frequence DSTF binary_segment_mid_late_std
+  - frequence DSTF binary_segment_mid_mean
+  - frequence DSTF binary_segment_mid_slope
+  - frequence DSTF binary_segment_mid_std
+  - frequence DSTF binary_trend_acceleration
+  - frequence DSTF binary_trend_slope
+  - frequence DSTF binary_var_ratio_late_early
+  - vide binary_cusum_max
+  - vide binary_cusum_min
+  - vide binary_early_late_diff
+  - vide binary_early_late_ratio
+  - vide binary_segment_early_mean
+  - vide binary_segment_early_slope
+  - vide binary_segment_early_std
+  - vide binary_segment_late_mean
+  - vide binary_segment_late_slope
+  - vide binary_segment_late_std
+  - vide binary_segment_mid_early_mean
+  - vide binary_segment_mid_early_slope
+  - vide binary_segment_mid_early_std
+  - vide binary_segment_mid_late_mean
+  - vide binary_segment_mid_late_slope
+  - vide binary_segment_mid_late_std
+  - vide binary_segment_mid_mean
+  - vide binary_segment_mid_slope
+  - vide binary_segment_mid_std
+  - vide binary_trend_acceleration
+  - vide binary_trend_slope
+  - vide binary_var_ratio_late_early
+  - vide_cusum_max
+  - vide_cusum_min
+  - vide_early_late_diff
+  - vide_early_late_ratio
+  - vide_segment_early_mean
+  - vide_segment_early_slope
+  - vide_segment_early_std
+  - vide_segment_late_mean
+  - vide_segment_late_slope
+  - vide_segment_late_std
+  - vide_segment_mid_early_mean
+  - vide_segment_mid_early_slope
+  - vide_segment_mid_early_std
+  - vide_segment_mid_late_mean
+  - vide_segment_mid_late_slope
+  - vide_segment_mid_late_std
+  - vide_segment_mid_mean
+  - vide_segment_mid_slope
+  - vide_segment_mid_std
+  - vide_trend_acceleration
+  - vide_trend_slope
+  - vide_var_ratio_late_early
+  bookkeeping_columns:
+  - event
+  - is_fault
+  - category
+  - cavity
+  - dt_us
+  - buffer_ms
+  - onset_lag_ms
+  - settle_ms
+  - arm
+  - kind
+  - t_ms
+  - y
+  - position_ms
+  - t_lo_ms
+  - t_hi_ms
+  events_per_category:
+    Rég signal RF hors tolérance: 779
+    Absence autorisation RF: 328
+    Seuil pick-up: 94
+    Dép seuil de sécurité RF: 81
+    Seuil de vide: 45
+    Claquage ou quench cavité: 31
+    Coupure externe rapide: 11
+  excluded_per_reason:
+  - category: Absence autorisation RF
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  - category: Dép seuil de sécurité RF
+    reason: buffer shorter than settling, reference and window
+    n: 5
+  - category: Normal
+    reason: buffer shorter than settling, reference and window
+    n: 20
+  - category: Rég signal RF hors tolérance
+    reason: buffer shorter than settling, reference and window
+    n: 11
+  - category: Rég signal RF hors tolérance
+    reason: no room for a criterion window
+    n: 2
+  - category: Seuil de vide
+    reason: buffer shorter than settling, reference and window
+    n: 1
+  onset_lag_ms_quantiles:
+    '0.0': -57.749638000046836
+    '0.05': -1.4127935038752852
+    '0.5': -0.011356860963627697
+    '0.95': -0.011356860963627697
+    '1.0': -0.0011356860963860527
+  settle_ms_per_dt_us:
+    1.1356860963860527: 0.3304846540483413
+    2.839215240906924: 0.8262116351039149
+    5.678430481813848: 1.6524232702078299
+    11.356860963627696: 3.3048465404156597
+    17.035291445441544: 4.95726981062349
+    22.713721927255392: 6.6096930808313195
+    28.39215240906924: 8.262116351039149
+    56.78430481813848: 16.524232702078297
+    113.56860963627696: 33.048465404156595
+    283.9215240906924: 82.62116351039148
+    454.27443854510784: 132.19386161662638
+    567.8430481813848: 165.24232702078297
+  output: $LLRF_STORE/d1_windows_v8/d1_windows.parquet

@@ -1,0 +1,36 @@
+phase: 05_phase0_precursor_stability
+generated_at: '2026-12-03T22:59:00.702572+00:00'
+pipeline_run:
+  dataset_version: V8_AMPT
+  dataset_path: $LLRF_STORE/cooked_data_v8_ampt/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_05_phase0_precursor.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710317'
+  dataset_sha256: cd1fe6fd66b57a4406cfe4ecdc6ce946c43c04f9e13fa156746f857c83ba1957
+metrics:
+  n_events:
+    value: 2865
+    fmt: null
+    label: Total events used
+    display: '2865'
+stability:
+  n_repeats: 10
+  metrics:
+    roc_auc:
+      mean: 0.8882980336105335
+      std: 0.010880003923725208
+      min: 0.8681728603603603
+      max: 0.9032397782397783
+      values:
+      - 0.9017238392238394
+      - 0.8791309338184339
+      - 0.8949995668745667
+      - 0.8944148475398475
+      - 0.8843284390159389
+      - 0.8812153499653501
+      - 0.9032397782397783
+      - 0.8794341216216215
+      - 0.8681728603603603
+      - 0.8963205994455994

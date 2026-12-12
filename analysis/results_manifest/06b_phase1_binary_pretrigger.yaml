@@ -1,0 +1,133 @@
+phase: 06b_phase1_binary_pretrigger
+generated_at: '2026-12-03T22:58:42.195341+00:00'
+pipeline_run:
+  dataset_version: V8
+  dataset_path: $LLRF_STORE/cooked_data_v8/features_engineered.pkl
+  script: pipeline/00_scripts/prepare_06b_phase1_binary_pretrigger.py
+  code_branch: main
+  code_version: v7.1-66-g5571358-dirty
+  code_commit: 5571358a8f8c67f2fd1797f4392645f0101d38d3
+  slurm_job: '65710311'
+  dataset_sha256: f56ac9516707bab12a2ce7e72d46186bd40ff1471dc51af517de0cb828d4d662
+metrics:
+  logistic_regression_accuracy:
+    value: 0.763953488372093
+    fmt: .1%
+    label: Logistic Regression accuracy
+    display: 76.4%
+  logistic_regression_roc_auc:
+    value: 0.8098037941787942
+    fmt: .4f
+    label: Logistic Regression ROC AUC
+    display: '0.8098'
+  logistic_regression_precision:
+    value: 0.8160237388724035
+    fmt: .1%
+    label: Logistic Regression precision
+    display: 81.6%
+  logistic_regression_recall:
+    value: 0.6610576923076923
+    fmt: .1%
+    label: Logistic Regression recall
+    display: 66.1%
+  logistic_regression_f1:
+    value: 0.7304116865869854
+    fmt: .3f
+    label: Logistic Regression F1
+    display: '0.730'
+  random_forest_accuracy:
+    value: 0.7988372093023256
+    fmt: .1%
+    label: Random Forest accuracy
+    display: 79.9%
+  random_forest_roc_auc:
+    value: 0.8879937629937631
+    fmt: .4f
+    label: Random Forest ROC AUC
+    display: '0.8880'
+  random_forest_precision:
+    value: 0.8906752411575563
+    fmt: .1%
+    label: Random Forest precision
+    display: 89.1%
+  random_forest_recall:
+    value: 0.6658653846153846
+    fmt: .1%
+    label: Random Forest recall
+    display: 66.6%
+  random_forest_f1:
+    value: 0.7620357634112792
+    fmt: .3f
+    label: Random Forest F1
+    display: '0.762'
+  xgboost_accuracy:
+    value: 0.827906976744186
+    fmt: .1%
+    label: XGBoost accuracy
+    display: 82.8%
+  xgboost_roc_auc:
+    value: 0.8999371968121967
+    fmt: .4f
+    label: XGBoost ROC AUC
+    display: '0.8999'
+  xgboost_precision:
+    value: 0.8701657458563536
+    fmt: .1%
+    label: XGBoost precision
+    display: 87.0%
+  xgboost_recall:
+    value: 0.7572115384615384
+    fmt: .1%
+    label: XGBoost recall
+    display: 75.7%
+  xgboost_f1:
+    value: 0.8097686375321337
+    fmt: .3f
+    label: XGBoost F1
+    display: '0.810'
+  svm_rbf_accuracy:
+    value: 0.7244186046511628
+    fmt: .1%
+    label: SVM (RBF) accuracy
+    display: 72.4%
+  svm_rbf_roc_auc:
+    value: 0.8269609753984755
+    fmt: .4f
+    label: SVM (RBF) ROC AUC
+    display: '0.8270'
+  svm_rbf_precision:
+    value: 0.9365853658536586
+    fmt: .1%
+    label: SVM (RBF) precision
+    display: 93.7%
+  svm_rbf_recall:
+    value: 0.46153846153846156
+    fmt: .1%
+    label: SVM (RBF) recall
+    display: 46.2%
+  svm_rbf_f1:
+    value: 0.6183574879227053
+    fmt: .3f
+    label: SVM (RBF) F1
+    display: '0.618'
+  n_events_total:
+    value: 2865
+    fmt: null
+    label: Total events
+    display: '2865'
+  n_events_test:
+    value: 860
+    fmt: null
+    label: Test-set events
+    display: '860'
+  n_features:
+    value: 409
+    fmt: null
+    label: Pre-trigger-only features used
+    display: '409'
+meta:
+  purpose: Same model comparison as 06_binary_classification, restricted to the pre-trigger-only
+    'true precursor' feature subset (same restriction step 05 uses) instead of the
+    full feature set -- tests whether fault vs. normal is still separable using only
+    information available before the interlock trip, unlike 06's full-window result
+    which trivially sees the trip itself.

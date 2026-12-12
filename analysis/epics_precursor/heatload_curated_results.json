@@ -1,0 +1,138 @@
+{
+ "Absence autorisation RF": {
+  "full_auc": 0.6371331528949743,
+  "full_confusion": [
+   [
+    425,
+    146
+   ],
+   [
+    147,
+    117
+   ]
+  ],
+  "curated_channels": [
+   "SURV:ICptHard1Mes",
+   "BPM#:Bpm.PHA_VECTORSUM",
+   "AMP#:ToutChMes",
+   "AMP#:IAnodeMes",
+   "BPM#:Bpm.AMP_VECTORSUM",
+   "SURV:IMeanHardMes",
+   "MSTR#:Llrf.UAMA",
+   "AMP#:TinChMes"
+  ],
+  "curated_auc": 0.6804118240195298,
+  "curated_confusion": [
+   [
+    387,
+    184
+   ],
+   [
+    132,
+    132
+   ]
+  ]
+ },
+ "Claquage ou quench cavité": {
+  "full_auc": 0.47985989492119085,
+  "full_confusion": [
+   [
+    377,
+    194
+   ],
+   [
+    17,
+    9
+   ]
+  ],
+  "curated_channels": [
+   "OBSCHARGE#:ChargeEstime",
+   "SURV:IMeanHardMes",
+   "PT#:PMes",
+   "TT#:ResMes",
+   "AMP#:IAnodeMes",
+   "HEATLOAD_LSTMATTENTION",
+   "AMP#:TinChMes",
+   "AMP#:ToutChMes"
+  ],
+  "curated_auc": 0.6525663478378013,
+  "curated_confusion": [
+   [
+    478,
+    93
+   ],
+   [
+    14,
+    12
+   ]
+  ]
+ },
+ "Dép seuil de sécurité RF": {
+  "full_auc": 0.8127574554155054,
+  "full_confusion": [
+   [
+    311,
+    260
+   ],
+   [
+    15,
+    56
+   ]
+  ],
+  "curated_channels": [
+   "SURV:ICptHard1Mes",
+   "EV#:JP1Mes",
+   "FCV#:OpenAct",
+   "OBSCHARGE#:ChargeEstime",
+   "TT#:ResMes",
+   "AMP#:IAnodeMes",
+   "HEATLOAD_DENSE",
+   "HEATLOAD_METALEARNERWITHINPUT"
+  ],
+  "curated_auc": 0.7958856466293383,
+  "curated_confusion": [
+   [
+    392,
+    179
+   ],
+   [
+    17,
+    54
+   ]
+  ]
+ },
+ "Rég signal RF hors tolérance": {
+  "full_auc": 0.6345333894935969,
+  "full_confusion": [
+   [
+    383,
+    188
+   ],
+   [
+    217,
+    257
+   ]
+  ],
+  "curated_channels": [
+   "AMP#:TinChMes",
+   "AMP#:WIncCpMes",
+   "SURV:IMeanHardMes",
+   "OBSCHARGE#:ChargeEstime",
+   "PT#:PMes",
+   "AMP#:ToutChMes",
+   "FCV#:OpenAct",
+   "EV#:JP1Mes"
+  ],
+  "curated_auc": 0.6212544429419111,
+  "curated_confusion": [
+   [
+    302,
+    269
+   ],
+   [
+    185,
+    289
+   ]
+  ]
+ }
+}
